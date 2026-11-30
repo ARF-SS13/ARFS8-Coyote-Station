@@ -131,12 +131,6 @@
 	design_ids += list(
 		"pinpointer_vent_cyborg",
 		"adv_xenoarchbag_cyborg",
-		"pka_railgun_cyborg",
-		"pka_repeater_cyborg",
-		"pka_shotgun_cyborg",
-		"pka_pistol_cyborg",
-		"pka_shockwave_cyborg",
-		"pka_m79_cyborg",
 	)
 /datum/techweb_node/mechlaunchpad
 	id = TECHWEB_NODE_MECHLAUNCHPAD
@@ -158,17 +152,7 @@
 	)
 
 /datum/techweb_node/riot_supression/New()
-	design_ids += "s12g_rubber"
-	design_ids += "s12g_bslug"
-	design_ids += "s12g_br"
-	design_ids += "s12g_incinslug"
 	design_ids += "wt550_ammo_normal"
-	design_ids += "m9mm_mag"
-	design_ids += "m45_mag"
-	design_ids += "solgrenade_mag"
-	design_ids += "ntusp_conversion"
-	design_ids += "ntusp_powerpack"
-	design_ids += "ntmp5_powerpack"
 	. = ..()
 
 /datum/techweb_node/exotic_ammo/New()

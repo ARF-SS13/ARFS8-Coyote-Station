@@ -246,14 +246,18 @@
 	ADD_TRAIT(src, TRAIT_GODMODE, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 	AddElement(/datum/element/tiny_mob_hunter)
-	var/static/list/eatable_food = list(
+	var/static/list/eatable_food = string_list(list(
 		/obj/item/food/deadmouse,
 		/obj/item/food/egg,
-	)
+	))
 	AddComponent(/datum/component/tameable, food_types = eatable_food, tame_chance = 70, bonus_tame_chance = 0)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(eatable_food))
 	AddElement(/datum/element/wears_collar)
 	AddComponent(/datum/component/obeys_commands, pet_commands)
+	AddComponent(/datum/component/breed,\
+		can_breed_with = typecacheof(list(/mob/living/basic/stoat)),\
+		baby_paths = list(/mob/living/basic/stoat/kit = 100),\
+	)
 
 	var/static/list/display_emote = list(
 		BB_EMOTE_SAY = list("Chirp chirp chirp!"),

@@ -60,6 +60,7 @@
 	desc = "A low-powered rifle made for hunting hazardous space creatures. To be loaned to volunteering crewmembers to patrol the solar arrays and other external areas of the station. Its underpowered design means it can be carried without a weapons permit and on green alert by civilians and security alike."
 	icon = 'icons/obj/weapons/guns/ballistic.dmi'
 	icon_state = "patrol_rifle_cargo" // decided I like the brown color better with green energy highlights
+	worn_icon_state = "sakhno" // no dedicated back sprite, borrowing the Sakhno's
 	w_class = WEIGHT_CLASS_BULKY
 	bolt_type = BOLT_TYPE_STANDARD
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/boltaction/patrol
@@ -95,7 +96,7 @@
 	icon = 'icons/obj/weapons/guns/ballistic.dmi'
 	icon_state = "mosin"
 	inhand_icon_state = "mosin"
-	worn_icon_state = "mosin"
+	worn_icon_state = "sakhno" // no dedicated back sprite, borrowing the Sakhno's
 	w_class = WEIGHT_CLASS_BULKY
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/boltaction/mosin
 	bolt_type = BOLT_TYPE_STANDARD
@@ -127,7 +128,7 @@
 			name = "pristine mosin nagant"
 			desc = "An ancient rugged bolt action rifle. Its action runs butter smooth without a speck of cosmoline. It's already starting to rust."
 			inhand_icon_state = "mosin"
-			worn_icon_state = "mosin"
+			worn_icon_state = "sakhno"
 			gum_chance = 2 // it's never zero
 			blood_level_per_clean = 0
 			clean_chance = 0
@@ -138,7 +139,7 @@
 			desc = "An ancient rugged bolt action rifle. Its bolt sticks occasionally with leftover cosmoline. You could try to clean it out with a rag but it may take a while."
 			cosmoline_suffix = "gummed"
 			inhand_icon_state = "mosin"
-			worn_icon_state = "mosin"
+			worn_icon_state = "sakhno"
 			gum_chance = 10
 			blood_level_per_clean = 1
 			clean_chance = 5 // good luck getting the last little bit out
@@ -149,7 +150,7 @@
 			desc = "An ancient rugged bolt action rifle. It's smeared with cosmoline inside and out. You could use a rag to wipe a fair bit off without too much trouble."
 			cosmoline_suffix = "smeared"
 			inhand_icon_state = "mosin"
-			worn_icon_state = "mosin"
+			worn_icon_state = "sakhno"
 			gum_chance = 25
 			blood_level_per_clean = 2
 			clean_chance = 30
@@ -160,7 +161,7 @@
 			desc = "An ancient rugged bolt action rifle. It's covered in a thorough coating of cosmoline protecting it from rust. You could remove it with a rag."
 			cosmoline_suffix = "covered"
 			inhand_icon_state = "mosin"
-			worn_icon_state = "mosin"
+			worn_icon_state = "sakhno"
 			gum_chance = 50
 			blood_level_per_clean = 2
 			clean_chance = 30
@@ -171,7 +172,7 @@
 			desc = "An ancient rugged bolt action rifle. It is utterly drenched in an extra helping of cosmoline. You could get a fair bit off with a rag."
 			cosmoline_suffix = "soaked"
 			inhand_icon_state = "mosin"
-			worn_icon_state = "mosin"
+			worn_icon_state = "sakhno"
 			gum_chance = 75
 			blood_level_per_clean = 3
 			clean_chance = 30
@@ -264,7 +265,7 @@
 
 /obj/item/gun/ballistic/rifle/mosin/update_overlays()
 	. = ..()
-	if(cosmoline_level > 0)
+	if(cosmoline_level > 0 && cosmoline_suffix)
 		. += "[initial(icon_state)]_[cosmoline_suffix]"
 
 /obj/item/gun/ballistic/rifle/mosin/rack(mob/user = null)

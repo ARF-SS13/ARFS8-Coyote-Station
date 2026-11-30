@@ -10,41 +10,7 @@
 	abstract_type = /datum/sprite_accessory/undershirt/shapely
 // Shapley Shirts//
 
-/datum/sprite_accessory/bra/shapely/shapelypetite
-	name = "Shapely Shirt Size 1 - Petite"
-	icon_state = "shapely_petite"
-/datum/sprite_accessory/undershirt/shapely/shapelypetite
-	name = "Shapely Shirt Size 1 - Petite"
-	icon_state = "shapely_petite"
-
-/datum/sprite_accessory/bra/shapely/shapelygirlish
-	name = "Shapely Shirt Size 2 - Girlish"
-	icon_state = "shapely_girlish"
-/datum/sprite_accessory/undershirt/shapely/shapelygirlish
-	name = "Shapely Shirt Size 2 - Girlish"
-	icon_state = "shapely_girlish"
-
-/datum/sprite_accessory/bra/shapely/shapelycurvy
-	name = "Shapely Shirt Size 3 - Curvy"
-	icon_state = "shapely_curvy"
-/datum/sprite_accessory/undershirt/shapely/shapelycurvy
-	name = "Shapely Shirt Size 3 - Curvy"
-	icon_state = "shapely_curvy"
-
-/datum/sprite_accessory/bra/shapely/shapelybusty
-	name = "Shapely Shirt Size 4 - Busty"
-	icon_state = "shapely_busty"
-/datum/sprite_accessory/undershirt/shapely/shapelybusty
-	name = "Shapely Shirt Size 4 - Busty"
-	icon_state = "shapely_busty"
-
-/datum/sprite_accessory/bra/shapely/shapelybackbreaker
-	name = "Shapely Shirt Size 5 - Backbreakers"
-	icon_state = "shapely_backbreaker"
-/datum/sprite_accessory/undershirt/shapely/shapelybackbreaker
-	name = "Shapely Shirt Size 5 - Backbreakers"
-	icon_state = "shapely_backbreaker"
-
+// dear fenny, we are missing seceral of these things!!!!!
 /datum/sprite_accessory/bra/shapely/shapelyhumongous
 	name = "Shapely Shirt Size 6 - Humongous"
 	icon_state = "shapely_humongous"
@@ -438,7 +404,6 @@
 /datum/sprite_accessory/undershirt/shapely/shapelyblt_hyper
 	name = "Shapely Belt Size 7 - Hyper"
 	icon_state = "shapelyblt_hyper"
-
 
 
 
