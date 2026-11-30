@@ -35,7 +35,7 @@
 		/datum/episode_event/anomaly/weather,
 		/datum/episode_event/anomaly/weather/thundering,
 		/datum/episode_event/bitrunning_glitch,
-		/datum/episode_event/brain_trauma,
+		// /datum/episode_event/brain_trauma,
 		/datum/episode_event/carp_migration,
 		/datum/episode_event/cme_minimal,
 		/datum/episode_event/gravity_generator_blackout,
