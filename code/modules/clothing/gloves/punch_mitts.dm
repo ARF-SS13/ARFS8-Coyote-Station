@@ -1,9 +1,9 @@
 /obj/item/clothing/gloves/fingerless/punch_mitts
-	name = "punching mitts"
-	desc = "Fingerless gloves with hardened knuckles. Allows the wearer to utilize the ill-reputed fighting technique known as Hunter Boxing. The style \
+	name = "fingerless punching princess sleeves"
+	desc = "Fingerless fucking princess sleeves with hardened knuckles. Allows the wearer to utilize the ill-reputed fighting technique known as Hunter Boxing. The style \
 		allows the user to rapidly punch wildlife into smithereens. Great workout. Extremely ill-advised for ensuring your own personal survival."
 	icon_state = "punch_mitts"
-	body_parts_covered = HANDS //Coyote change - bro these are fingerless GLOVES not fingerless fucking princess sleeves. ~Fenny
+	body_parts_covered = HANDS|ARMS
 	resistance_flags = LAVA_PROOF | FIRE_PROOF
 	armor_type = /datum/armor/gloves_mitts
 

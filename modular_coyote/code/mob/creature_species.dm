@@ -39,6 +39,8 @@
 
 /datum/species/feral
 	name = "REPORT THIS AS A BUG"
+	id = "feral_base"
+	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_PRIDE | MIRROR_MAGIC | RACE_SWAP | ERT_SPAWN
 	inherent_biotypes = MOB_ORGANIC
 	meat = /obj/item/food/meat/slab
 	inherent_biotypes = MOB_ORGANIC|MOB_BEAST
@@ -81,6 +83,7 @@
 
 /datum/species/feral/pokemon
 	name = "Pokemon" // Feral
+	id = "pokemon_category"
 	simple_icon = 'modular_coyote/icons/mob/pokemon64.dmi'
 	roundstart = TRUE // this is a category, so it wont actually be selectable
 	icon_dead_suffix = "_d"
@@ -663,6 +666,7 @@
 
 /datum/species/feral/awakened
 	name = "Critters" // Feral
+	id = "critters_category"
 	simple_icon = 'modular_coyote/icons/mob/vore64x32.dmi'
 	roundstart = TRUE // this is a category, so it wont actually be selectable
 	icon_dead_suffix = "_d"

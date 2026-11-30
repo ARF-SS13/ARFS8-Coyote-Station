@@ -21,6 +21,7 @@
 	icon_state = "water_cup_e"
 	item_flags = DROPDEL | ABSTRACT | HAND_ITEM
 	possible_transfer_amounts = list(5)
+	amount_per_transfer_from_this = 5
 	volume = 5
 	isGlass = FALSE
 	custom_materials = null

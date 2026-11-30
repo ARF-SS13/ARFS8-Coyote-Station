@@ -114,14 +114,6 @@
 /datum/techweb_node/medbay_equip_adv/New()
 	design_ids += list(
 		"monkey_helmet",
-		"brute2medicell",
-		"burn2medicell",
-		"toxin2medicell",
-		"oxy2medicell",
-		"relocatemedicell",
-		"tempmedicell",
-		"bodymedicell",
-		"clotmedicell",
 	)
 	return ..()
 
@@ -129,8 +121,6 @@
 
 /datum/techweb_node/energy_manipulation/New()
 	design_ids += list(
-		"gownmedicell",
-		"bedmedicell",
 		"tray_goggles_prescription",
 	)
 	return ..()
@@ -204,12 +194,6 @@
 	return ..()
 
 ////////////////////////Tools////////////////////////
-
-/datum/techweb_node/hydroponics/New()
-	design_ids += list(
-		"salvemedicell",
-	)
-	return ..()
 
 /datum/techweb_node/sec_equip/New()
 	design_ids += list(

@@ -1527,6 +1527,8 @@ toggle_rumor_specifiable
 
 /datum/rumor_holder/nethack/proc/load_six_hundred_frickin_nethack_rumors()
 	var/rumortext = rustg_file_read("modular_coyote/code/preference_stuff/nethack_rumors.json")
+	if(!rumortext)
+		return // this is gonna get interesting
 	var/list/gigahuge_list = json_decode(rumortext)
 	var/index = 1
 	for(var/probably_a_nethack_rumor in gigahuge_list)

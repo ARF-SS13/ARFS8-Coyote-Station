@@ -3,7 +3,8 @@
 	var/modular_mineral_turf_file = 'modular_skyrat/modules/xenoarch/icons/mining.dmi' //= 'icons/turf/mining.dmi' //MODULARITY SUPPORT - insert your snowflake MAP_SWITCH icon file here if you use that define. // SKYRAT EDIT - Added our modular file here (thanks)
 
 /datum/unit_test/maptest_turf_icons/Run()
-	for(var/turf/turf_path as anything in (subtypesof(/turf) - typesof(/turf/closed/mineral)))
+	var/list/mineral_like_turfs = typesof(/turf/closed/mineral) + typesof(/turf/closed/indestructible/rock/coyote) // coyote's sealed rock copies the mineral MAP_SWITCH icon
+	for(var/turf/turf_path as anything in (subtypesof(/turf) - mineral_like_turfs))
 
 		var/icon_state = initial(turf_path.icon_state)
 		var/icon_file = initial(turf_path.icon)
@@ -12,7 +13,7 @@
 		if(!icon_exists(icon_file, icon_state))
 			TEST_FAIL("[turf_path] using invalid icon_state - \"[icon_state]\" in icon file, '[icon_file]")
 
-	for(var/turf/closed/mineral/turf_path as anything in typesof(/turf/closed/mineral)) //minerals use a special (read: snowflake) MAP_SWITCH definition that changes their icon based on if we're just compiling or if we're actually PLAYING the game.
+	for(var/turf/turf_path as anything in mineral_like_turfs) //minerals use a special (read: snowflake) MAP_SWITCH definition that changes their icon based on if we're just compiling or if we're actually PLAYING the game.
 
 		var/icon_state = initial(turf_path.icon_state)
 		var/icon_file = initial(turf_path.icon)

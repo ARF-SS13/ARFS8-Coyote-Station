@@ -40,10 +40,10 @@
 	. = ..()
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 	AddElement(/datum/element/tiny_mob_hunter)
-	var/static/list/eatable_food = list(
+	var/static/list/eatable_food = string_list(list(
 		/obj/item/food/deadmouse,
 		/obj/item/food/egg,
-	)
+	))
 	AddComponent(/datum/component/tameable, food_types = eatable_food, tame_chance = 70, bonus_tame_chance = 0)
 	ai_controller.set_blackboard_key(BB_BASIC_FOODS, typecacheof(eatable_food))
 	AddElement(/datum/element/wears_collar)

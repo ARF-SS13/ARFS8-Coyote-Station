@@ -78,7 +78,7 @@
 	worn_icon_state = "medical_coat"
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION
 
-/obj/item/clothing/suit/toggle/labcoat/paramedic/Initialize(mapload)
+/obj/item/clothing/suit/armor/vest/blueshirt/skyrat/orderly/Initialize(mapload)
 	. = ..()
 	allowed += /obj/item/lightreplacer
 

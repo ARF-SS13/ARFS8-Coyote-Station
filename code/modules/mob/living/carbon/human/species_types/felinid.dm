@@ -1,5 +1,6 @@
 /datum/species/humaloidagazenolamonachuvaldthumonalontrointavonidithrofanthalondalonamunzarianii
 	name = "Humanid"
+	id = "humanid_category"
 	roundstart = TRUE
 	category = "humanlike"
 	category_master = /datum/species/humaloidagazenolamonachuvaldthumonalontrointavonidithrofanthalondalonamunzarianii

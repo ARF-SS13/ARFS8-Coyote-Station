@@ -52,3 +52,7 @@
 	health = 200
 	faction = list(FACTION_NEUTRAL)
 	gold_core_spawnable = FRIENDLY_SPAWN
+
+/mob/living/basic/pet/syndifox/cyberfox/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/ai_retaliate)

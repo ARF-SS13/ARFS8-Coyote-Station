@@ -70,6 +70,7 @@
 
 	back = /obj/item/mod/control/pre_equipped/medical
 	suit = null
+	suit_store = null
 	head = null
 	uniform = /obj/item/clothing/under/rank/medical/paramedic
 	mask = /obj/item/clothing/mask/breath/medical
