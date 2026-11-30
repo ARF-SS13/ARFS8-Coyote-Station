@@ -1754,7 +1754,7 @@
 /obj/structure/cable,
 /obj/machinery/door/window/brigdoor/right/directional/north{
 	name = "Security Office Desk";
-req_one_access = list("cent_general")
+	req_one_access = list("cent_general")
 	},
 /obj/machinery/door/poddoor/shutters{
 	name = "Tradepost Security Office Shutters";
