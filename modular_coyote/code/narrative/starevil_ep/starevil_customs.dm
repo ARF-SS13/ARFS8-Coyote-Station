@@ -697,7 +697,7 @@
 		else
 			for(var/j in 1 to LAZYLEN(worb))
 				if(blackout || prob(letter_corruption_chance))
-					var/bv = lowertext("[worb[j]]")
+					var/bv = LOWER_TEXT("[worb[j]]")
 					var/list/corrdat = list()
 					if(prob(letter_light_corruption_chance) && !blackout)
 						corrdat = GLOB.corruptions[bv]
