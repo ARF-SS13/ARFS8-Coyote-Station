@@ -61,6 +61,20 @@ jobs:
         run: |
           source $HOME/BYOND/byond/bin/byondsetup
           bash tools/ci/run_server.sh ${{ inputs.map }}
+      - name: Upload DD log
+        if: always() && steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v6
+        with:
+          name: log_artifacts_${{ inputs.map }}_${{ inputs.major }}_${{ inputs.minor }}
+          path: ci.log
+          retention-days: 1
+      - name: Upload CI log
+        if: always() && steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v6
+        with:
+          name: log_artifacts_${{ inputs.map }}_${{ inputs.major }}_${{ inputs.minor }}
+          path: ci/
+          retention-days: 1
       - name: Upload screenshot tests
         if: always()
         uses: actions/upload-artifact@v6
