@@ -17,6 +17,7 @@ cp _maps/$MAP.json ci_test/data/next_map.json
 
 cd ci_test
 ldd "$(which DreamDaemon)"
+pwd
 DreamDaemon tgstation.dmb -close -trusted -verbose -params "log-directory=ci" -log "ci.log"
 
 cd ..
