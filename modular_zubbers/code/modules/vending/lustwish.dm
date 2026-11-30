@@ -30,7 +30,7 @@
 			"icon" = FA_ICON_MAGIC_WAND_SPARKLES,
 			"products" = list(
 				/obj/item/clicker = 6,
-
+				/obj/item/storage/dice/sex = 6,
 			)
 		)
 	)
