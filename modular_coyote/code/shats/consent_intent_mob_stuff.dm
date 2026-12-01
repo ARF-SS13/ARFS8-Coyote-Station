@@ -21,9 +21,9 @@
 		if(CONSENT_INTENT_GREEN)
 			examine_text += span_info("They seem receptive to touching, but you should ask before getting too lewd.")
 		if(CONSENT_INTENT_ORANGE)
-			examine_text += span_warning("They seem like they'd prefer you ask before touching, lewdly or casually.")
+			examine_text += span_engradio("They seem like they'd prefer you ask before touching, lewdly or casually.")
 		if(CONSENT_INTENT_RED)
-			examine_text += span_danger("They don't seem to want to be touched, lewdly or casually.")
+			examine_text += span_warning("They don't seem to want to be touched, lewdly or casually.")
 		else
 			examine_text += span_notice("They seem like they'd prefer you ask before touching, lewdly or casually.")
 	examine_text += ""
