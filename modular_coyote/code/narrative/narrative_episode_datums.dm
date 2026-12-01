@@ -29,7 +29,7 @@
 		/datum/episode_event/stray_cargo_syndicate,
 		/datum/episode_event/anomaly/easy,
 		/datum/episode_event/bitrunning_glitch,
-		/datum/episode_event/brain_trauma,
+		// /datum/episode_event/brain_trauma,
 		/datum/episode_event/grey_tide,
 		/datum/episode_event/grid_check,
 		/datum/episode_event/mass_hallucination,
