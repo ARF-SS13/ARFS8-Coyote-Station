@@ -31,8 +31,7 @@
 		/datum/episode_event/scrubber_overflow/brain_damage/lategame,
 		/datum/episode_event/brain_trauma/brain_damage/earlyround,
 		/datum/episode_event/brain_trauma/brain_damage/lategame,
-		/datum/episode_event/anomaly/hallucination,
-		/datum/episode_event/anomaly/ectoplasm,
+		/datum/episode_event/anomaly/easy,
 	)
 
 ///
