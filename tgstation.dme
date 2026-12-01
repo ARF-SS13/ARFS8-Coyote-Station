@@ -7081,6 +7081,7 @@
 #include "modular_coyote\code\mobs\minnow.dm"
 #include "modular_coyote\code\mobs\mob_ais\minnow_ai_solar_hunter.dm"
 #include "modular_coyote\code\mobs\mob_ais\minnow_controllers.dm"
+#include "modular_coyote\code\narrative\narratibve_event_anomalies.dm"
 #include "modular_coyote\code\narrative\narrative_episode_datums.dm"
 #include "modular_coyote\code\narrative\narrative_episode_thread.dm"
 #include "modular_coyote\code\narrative\narrative_event_announcement.dm"

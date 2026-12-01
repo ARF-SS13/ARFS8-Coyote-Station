@@ -27,7 +27,7 @@
 	/// max time a repeat or the next event can happen
 	var/max_cooldown = 10 MINUTES
 	/// weighted chance to run this
-	var/weight = 1
+	var/weight = 10
 	/// next two are for constant and warmup events, ignored for leadup/main
 	/// phase this event unlocks and can start running in at
 	var/unlock_phase = 1
