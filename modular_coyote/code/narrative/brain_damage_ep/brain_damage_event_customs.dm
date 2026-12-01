@@ -27,5 +27,5 @@
 		/datum/episode_event/brain_damage/hallucinations/phase_5,
 		/datum/episode_event/scrubber_overflow/brain_damage/earlyround,
 		/datum/episode_event/scrubber_overflow/brain_damage/lategame,
-		/datum/episode_event/brain_trauma/brain_damage/earlyround,
-		/datum/episode_event/brain_trauma/brain_damage/lategame,
+		// /datum/episode_event/brain_trauma/brain_damage/earlyround,
+		// /datum/episode_event/brain_trauma/brain_damage/lategame,
