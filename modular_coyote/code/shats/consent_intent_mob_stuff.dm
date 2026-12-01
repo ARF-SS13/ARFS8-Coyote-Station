@@ -17,16 +17,16 @@
 		return
 	switch(consent_intent)
 		if(CONSENT_INTENT_BLUE)
-			examine_text += span_love("[wc["t_He"]] seems open for whatever!")
+			examine_text += span_love("They gives off a vibe that they're open to erotic advances!")
 		if(CONSENT_INTENT_GREEN)
-			examine_text += span_info("[wc["t_He"]] seems receptive and agreeable.")
+			examine_text += span_info("They seem receptive to touching, but you should ask before getting too lewd.")
 		if(CONSENT_INTENT_ORANGE)
-			examine_text += span_warning("[wc["t_He"]] would prefer asking before any advances are made.")
+			examine_text += span_warning("They seem like they'd prefer you ask before touching, lewdly or casually.")
 		if(CONSENT_INTENT_RED)
-			examine_text += span_danger("[wc["t_He"]] is not interested and does not consent to any advances.")
+			examine_text += span_danger("They don't seem to want to be touched, lewdly or casually.")
 		else
-			examine_text += span_notice("[wc["t_He"]] has an undefined consent intent, so uh, probably ask them first.")
-
+			examine_text += span_notice("They seem like they'd prefer you ask before touching, lewdly or casually.")
+	examine_text += ""
 
 
 

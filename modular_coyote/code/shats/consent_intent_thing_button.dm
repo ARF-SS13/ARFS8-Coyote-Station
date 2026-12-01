@@ -3,8 +3,12 @@
 	name = "consent indicator"
 	icon = 'modular_coyote/icons/consent_intent.dmi'
 	icon_state = "con_int-holder"
-	screen_loc = "EAST-4:22,SOUTH:5"
+	screen_loc = "EAST-5:21,SOUTH+1:5"
 	var/hovered_thing = null
+
+/atom/movable/screen/shats_toggle/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	update_icon()
 
 /atom/movable/screen/shats_toggle/Click(location, control, params)
 	var/mob/user = hud.mymob
@@ -61,10 +65,8 @@
 /atom/movable/screen/shats_toggle/MouseMove(location, control, params)
 	var/now_hovering = decode_pixel_moused(params)
 
-	if(hovered_thing == now_hovering)
-		return
 	hovered_thing = now_hovering
-	update_tooltip()
+	update_tooltip(location, control, params)
 	update_overlays()
 
 /atom/movable/screen/shats_toggle/proc/update_tooltip(location, control, params)
@@ -76,16 +78,16 @@
 	switch(hovered_thing)
 		if(CONSENT_INTENT_RED)
 			tooltip_title = "Set Consent Intent to Red"
-			tooltip_text = "Indicates to others that you do not consent to any interactions or activities."
+			tooltip_text = "Shows others that you don't consent to any physical interactions or erotic activities.\n\n\n\n"
 		if(CONSENT_INTENT_ORANGE)
 			tooltip_title = "Set Consent Intent to Orange"
-			tooltip_text = "Indicates to others that you are open to stuff, but to ask first before engaging."
+			tooltip_text = "Shows others that you're open to physical interaction or erotic activies, but to ask first before engaging.\n\n\n\n"
 		if(CONSENT_INTENT_GREEN)
 			tooltip_title = "Set Consent Intent to Green"
-			tooltip_text = "Indicates to others that you are open to do stuff, though you still want to be asked for any horny things!"
+			tooltip_text = "Shows others that you're open to physical interaction, though you still want to be asked for any erotic things!\n\n\n\n"
 		if(CONSENT_INTENT_BLUE)
 			tooltip_title = "Set Consent Intent to Blue"
-			tooltip_text = "Indicates to others that you are open to anything, horny or otherwise!"
+			tooltip_text = "Shows others that you're open to anything, horny or otherwise!\n\n\n\n"
 	openToolTip(usr, src, params, title = tooltip_title, content = tooltip_text)
 
 
