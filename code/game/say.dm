@@ -377,6 +377,9 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	if(!language)
 		return "makes a strange sound."
 
+	if(isnull(message_data))
+		message_data = list()
+
 	if(has_language(language))
 		message_data[SATA_LANGUAGE_UNDERSTOOD] = TRUE
 		return raw_message

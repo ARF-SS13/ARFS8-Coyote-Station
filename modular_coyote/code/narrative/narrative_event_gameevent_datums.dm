@@ -77,45 +77,6 @@
 
 
 // Higher threat, more midroundy events
-/datum/episode_event/anomaly
-	unlock_phase = 2
-
-/datum/episode_event/anomaly/bluespace
-	event = /datum/round_event_control/anomaly/anomaly_bluespace
-
-/datum/episode_event/anomaly/dimensional
-	event = /datum/round_event_control/anomaly/anomaly_dimensional
-
-/datum/episode_event/anomaly/ectoplasm
-	event = /datum/round_event_control/anomaly/anomaly_ectoplasm
-
-/datum/episode_event/anomaly/flux
-	event = /datum/round_event_control/anomaly/anomaly_flux
-	unlock_phase = 3
-
-/datum/episode_event/anomaly/grav
-	event = /datum/round_event_control/anomaly/anomaly_grav
-
-/datum/episode_event/anomaly/grav_high
-	event = /datum/round_event_control/anomaly/anomaly_grav/high
-	unlock_phase = 3
-
-/datum/episode_event/anomaly/hallucination
-	event = /datum/round_event_control/anomaly/anomaly_hallucination
-	unlock_phase = 1
-
-/datum/episode_event/anomaly/pyro
-	event = /datum/round_event_control/anomaly/anomaly_pyro
-
-/datum/episode_event/anomaly/vortex
-	event = /datum/round_event_control/anomaly/anomaly_vortex
-
-/datum/episode_event/anomaly/weather
-	event = /datum/round_event_control/anomaly/anomaly_weather
-
-/datum/episode_event/anomaly/weather/thundering
-	event = /datum/round_event_control/anomaly/anomaly_weather/thundering
-
 /datum/episode_event/bitrunning_glitch
 	event = /datum/round_event_control/bitrunning_glitch
 

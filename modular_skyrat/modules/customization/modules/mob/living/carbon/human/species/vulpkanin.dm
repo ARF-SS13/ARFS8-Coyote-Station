@@ -1,6 +1,7 @@
 /datum/species/vulpkanin
 	name = "Vulpkanin"
 	id = SPECIES_VULP
+	roundstart = TRUE // default species, must be selectable even without the ROUNDSTART_RACES config
 	inherent_traits = list(
 		TRAIT_ADVANCEDTOOLUSER,
 		TRAIT_CAN_STRIP,

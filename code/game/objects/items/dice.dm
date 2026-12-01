@@ -30,6 +30,28 @@
 	))
 	new picked(src)
 
+/obj/item/storage/dice/sex
+	name = "bag of sex dice"
+	desc = "Special dice for foreplay with that special someone."
+	icon_state = "sexdicebag"
+
+/obj/item/storage/dice/sex/PopulateContents()
+	new /obj/item/dice/body(src)
+	new /obj/item/dice/action(src)
+	new /obj/item/dice/location(src)
+	new /obj/item/dice/toy(src)
+
+/obj/item/storage/dice/wholesome
+	name = "bag of activity dice"
+	desc = "Special dice for wholesome activities with that special someone."
+	icon_state = "wholesome_dicebag"
+
+/obj/item/storage/dice/wholesome/PopulateContents()
+	new /obj/item/dice/body_wholesome(src)
+	new /obj/item/dice/action_wholesome(src)
+	new /obj/item/dice/location_wholesome(src)
+	new /obj/item/dice/toy_wholesome(src)
+
 /obj/item/storage/dice/suicide_act(mob/living/user)
 	user.visible_message(span_suicide("[user] is gambling with death! It looks like [user.p_theyre()] trying to commit suicide!"))
 	return OXYLOSS
@@ -240,6 +262,83 @@
 /obj/item/dice/d100/Initialize(mapload)
 	AddElement(/datum/element/update_icon_blocker)
 	return ..()
+
+/obj/item/dice/body
+	name = "body die"
+	desc = "A die with eight sides. For getting frisky!"
+	sides = 8
+	icon_state = "d8_sex"
+	special_faces = list("Neck", "Lips", "Bottom", "Chest", "Tummy", "Inner Thigh", "Tail", "Paws")
+
+/obj/item/dice/action
+	name = "action die"
+	desc = "A die with eight sides. For getting frisky!"
+	sides = 8
+	icon_state = "d8_sex2"
+	special_faces = list("Kiss", "Tickle", "Lick", "Nibble", "Suck", "Rub", "Hump", "Present")
+
+/obj/item/dice/location
+	name = "location die"
+	desc = "A die with eight sides. For getting frisky!"
+	sides = 8
+	icon_state = "d8_sex3"
+	special_faces = list("Bed", "Table", "Sofa", "Floor", "Chair", "Shower", "Wall", "Closet")
+
+/obj/item/dice/toy
+	name = "toy die"
+	desc = "A die with eight sides. For getting frisky!"
+	sides = 8
+	icon_state = "d8_sex4"
+	special_faces = list("Blindfold", "Massager", "Vibrator", "Collar", "Cuffs", "feather", "dildo", "spanking pad")
+
+/obj/item/dice/body_wholesome
+	name = "body die"
+	desc = "A die with eight sides. For more gentle attention and play."
+	sides = 8
+	icon_state = "d8_whole"
+	special_faces = list("Ears", "Shoulders", "Tummy", "Tail", "Legs", "Upper Back", "Lower Back", "Hair")
+
+/obj/item/dice/action_wholesome
+	name = "action die"
+	desc = "A die with eight sides. For more gentle attention and play."
+	sides = 8
+	icon_state = "d8_whole2"
+	special_faces = list("Nuzzle", "Pet", "Brush", "Scritch", "Massage", "lovebite", "Tease", "Cheek Rub")
+
+/obj/item/dice/location_wholesome
+	name = "location die"
+	desc = "A die with eight sides. For more gentle attention and play."
+	sides = 8
+	icon_state = "d8_whole3"
+	special_faces = list("Fireside", "Bedroom", "Bar", "Library", "Sauna", "Pool", "Park", "Hallway Bench")
+
+/obj/item/dice/toy_wholesome
+	name = "activity die"
+	desc = "A die with twenty sides. For deciding what to do with the evening."
+	sides = 20
+	icon_state = "d20_whole"
+	special_faces = list(
+		"Cards",
+		"Truth or Dare",
+		"Spa",
+		"Dress Up" = "Got a script for a play?",
+		"Painting",
+		"Fishing",
+		"Photography",
+		"Carp Hunting",
+		"Creative Writing" = "Perhaps a short story, a poem, or a haiku.",
+		"Write a Song",
+		"Cooking" = "Perhaps a pie!",
+		"Walk in the Park",
+		"Swimming",
+		"Groom a Station Pet" = "Ian needs brushies, just like the rest of us.",
+		"Pizza Party!" = "Time to factionalize over pineapple.",
+		"Laser Tag",
+		"Create a Cult" = "Just a silly club...unless?",
+		"Giant Chess",
+		"Grow Flowers",
+		"Catch Mice"
+	)
 
 /obj/item/dice/eightbd20
 	name = "strange d20"

@@ -144,6 +144,7 @@
 	name = "reload_tgui"
 	full_name = "Reload TGUI"
 	description = "Reload the TGUI interface"
+	keybind_signal = COMSIG_KB_ADMIN_RELOADTGUI_DOWN
 
 /datum/keybinding/admin/reload_tgui/down(client/user, turf/target, mousepos_x, mousepos_y)
 	. = ..()

@@ -1,8 +1,11 @@
 #define MAX_MUTANT_ROWS 4
-#define MUTORMB_A "#CD7921"
-#define MUTORMB_B "#EEDDAA"
-#define MUTORMB_C "#985533"
-GLOBAL_LIST_INIT(cool_mcolors, list(MUTORMB_A, MUTORMB_B, MUTORMB_C))
+// #define MUTORMB_A "#CD7921"
+// #define MUTORMB_B "#EEDDAA"
+// #define MUTORMB_C "#985533"
+// GLOBAL_LIST_INIT(cool_mcolors, list(MUTORMB_A, MUTORMB_B, MUTORMB_C))
+// #undef MUTORMB_A
+// #undef MUTORMB_B
+// #undef MUTORMB_C
 
 /datum/prefs_holder
 	/// Associative list, keyed by language typepath, pointing to UNDERSTOOD_LANGUAGE, or UNDERSTOOD_LANGUAGE | SPOKEN_LANGUAGE, for whether we understand or speak the language

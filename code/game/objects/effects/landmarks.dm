@@ -59,7 +59,7 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 // you are refactoring shitty landmark code.
 /obj/effect/landmark/start/assistant
 	name = JOB_ASSISTANT
-	icon_state = JOB_ASSISTANT //icon_state is case sensitive. why are all of these capitalized? because fuck you that's why
+	icon_state = "Assistant" //icon_state is case sensitive. why are all of these capitalized? because fuck you that's why. goddamn fucking shitty sprite names, I swear to christ, may a horny fucking dragon mount the head dev's goddamn Honda and may the whole bastard thing be streamed live to the shareholders
 
 /obj/effect/landmark/start/assistant/override
 	jobspawn_override = TRUE
