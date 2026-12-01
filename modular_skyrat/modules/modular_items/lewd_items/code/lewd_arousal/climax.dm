@@ -25,6 +25,8 @@
 
 	var/nonhuman_bypass_self = !ishuman(src) && !src.client && !SSinteractions.is_blacklisted(src) // SPLURT EDIT - INTERACTIONS - All mobs should be interactable
 	// var/nonhuman_bypass_partner = !ishuman(partner) && !partner?.client && !SSinteractions.is_blacklisted(partner) // SPLURT EDIT - INTERACTIONS - All mobs should be interactable
+	var/cmax = prob(1) ? "clummox" : "climax"
+	var/ogsm = prob(1) ? "organism" : "orgasm"
 
 	if(!(client?.prefs?.read_preference(/datum/preference/toggle/erp/autocum) || nonhuman_bypass_self) && !manual)
 		return
@@ -41,7 +43,7 @@
 	if(GLOB.mkultra_cum_locks && GLOB.mkultra_cum_locks[src])
 		visible_message(
 			span_purple("[src] strains, but can't finish."),
-			span_purple("You can't climax—you're locked by your owner."))
+			span_purple("You can't [cmax]—you're locked by your owner."))
 		return FALSE
 	//SPLURT ADDITION END
 	refractory_period = REALTIMEOFDAY + 30 SECONDS
@@ -51,7 +53,7 @@
 	if(HAS_TRAIT(src, TRAIT_NEVERBONER) || has_status_effect(/datum/status_effect/climax_cooldown) || (!has_vagina() && !has_penis()))
 		visible_message(
 			span_purple("[src] twitches, trying to cum, but with no result."),
-			span_purple("You can't have an orgasm!"))
+			span_purple("You can't have an [ogsm]!"))
 		return TRUE
 
 	// Reduce pop-ups and make it slightly more frictionless (lewd).
@@ -65,20 +67,40 @@
 			genitals += CLIMAX_VAGINA
 		if(p_n_v)
 			genitals += CLIMAX_BOTH
-		climax_choice = tgui_alert(src, "You are climaxing, choose which genitalia to climax with.", "Genitalia Preference!", genitals)
+		climax_choice = tgui_alert(src, "You are [cmax]ing, choose which genitalia to [cmax] with.", "Genitalia Preference!", genitals)
 	else if(istype(climax_interaction, /datum/interaction) && climax_interaction.cum_genital?.len && climax_interaction.cum_genital[interaction_position])
 		climax_choice = climax_interaction.cum_genital[interaction_position]
 	conditional_pref_sound(get_turf(src), 'modular_zzplurt/sound/interactions/end.ogg', 50, TRUE, pref_to_check = /datum/preference/toggle/erp/sounds)
 	//SPLURT EDIT ADDITION END
-	switch(gender)
-		if(MALE)
-			conditional_pref_sound(get_turf(src), pick('modular_skyrat/modules/modular_items/lewd_items/sounds/final_m1.ogg',
-										'modular_skyrat/modules/modular_items/lewd_items/sounds/final_m2.ogg',
-										'modular_skyrat/modules/modular_items/lewd_items/sounds/final_m3.ogg'), 50, TRUE, pref_to_check = /datum/preference/toggle/erp/sounds)
-		if(FEMALE)
-			conditional_pref_sound(get_turf(src), pick('modular_skyrat/modules/modular_items/lewd_items/sounds/final_f1.ogg',
-										'modular_skyrat/modules/modular_items/lewd_items/sounds/final_f2.ogg',
-										'modular_skyrat/modules/modular_items/lewd_items/sounds/final_f3.ogg'), 50, TRUE, pref_to_check = /datum/preference/toggle/erp/sounds)
+	var/static/list/male_cumming = list(
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_m1.ogg',
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_m2.ogg',
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_m3.ogg'
+	)
+	var/static/list/female_cumming = list(
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_f1.ogg',
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_f2.ogg',
+		'modular_skyrat/modules/modular_items/lewd_items/sounds/final_f3.ogg'
+	)
+	var/static/list/what_it_all_sounds_like_to_me = list(
+		'modular_coyote/sounds/effects/meaty_clummoxes/bodysplat.ogg',
+		'modular_coyote/sounds/effects/meaty_clummoxes/bustflesh1.ogg',
+		'modular_coyote/sounds/effects/meaty_clummoxes/bustflesh2.ogg',
+		'modular_coyote/sounds/effects/meaty_clummoxes/squish.ogg',
+	)
+	var/list/sounds_to_play = list()
+	if(prob(1)) // SQUORRRTCHHH
+		sounds_to_play = what_it_all_sounds_like_to_me
+	else
+		switch(gender)
+			if(MALE)
+				sounds_to_play = male_cumming
+			if(FEMALE)
+				sounds_to_play = female_cumming
+			else
+				sounds_to_play = male_cumming + female_cumming
+	if(LAZYLEN(sounds_to_play))
+		conditional_pref_sound(get_turf(src), pick(sounds_to_play), 50, TRUE, pref_to_check = /datum/preference/toggle/erp/sounds)
 
 	// SPLURT EDIT ADDITION
 	SEND_SIGNAL(src, COMSIG_MOB_POST_CLIMAX, partner, interaction_position, manual)
@@ -94,8 +116,8 @@
 		var/obj/item/organ/genital/penis/penis = get_organ_slot(ORGAN_SLOT_PENIS)
 		if(!(testicles || testicles?.reagents.total_volume < MIN_CUM_THRESHOLD) && ishuman(src)) //If we have no god damn balls, we can't cum anywhere... GET BALLS! , OR theres so little in your balls that nothing comes out... // SPLURT EDIT - Interactions
 			visible_message(
-				span_userlove("[src] orgasms, but nothing comes out of [self_their] penis!"),
-				span_userlove("You orgasm, it feels great, but nothing comes out of your penis!"))
+				span_userlove("[src] [ogsm]s, but nothing comes out of [self_their] penis!"),
+				span_userlove("You [ogsm], it feels great, but nothing comes out of your penis!"))
 
 		else if(is_wearing_condom())
 			var/obj/item/clothing/sextoy/condom/condom = src:penis // bruh 💀⚰️💀⚰️💀⚰️💀⚰️💀

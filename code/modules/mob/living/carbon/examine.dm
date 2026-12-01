@@ -15,6 +15,14 @@
 	var/t_him = p_them()
 	var/t_has = p_have()
 	var/t_is = p_are()
+	var/list/wcs = list(
+		"t_He"  = t_He,
+		"t_His" = t_His,
+		"t_his" = t_his,
+		"t_him" = t_him,
+		"t_has" = t_has,
+		"t_is"  = t_is,
+	)
 
 	. = list()
 	. += get_clothing_examine_info(user)
@@ -307,6 +315,8 @@
 		. += ""
 		. += "[temperments]"
 		. += ""
+
+	get_consent_text(user, ., wcs)
 
 	var/flavor_text_link = get_flavor_text()
 	if(flavor_text_link)
