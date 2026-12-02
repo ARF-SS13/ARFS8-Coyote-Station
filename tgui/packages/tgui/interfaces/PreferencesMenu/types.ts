@@ -71,7 +71,6 @@ export type Species = {
     toxic_food: Food[];
   };
 
-  alt_prefixes: string[];
   order: number;
   category: string;
   sub_category: string;

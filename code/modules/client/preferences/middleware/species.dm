@@ -114,7 +114,6 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 	spedat["perks"]             = species.get_species_perks()
 	spedat["diet"]              = species.get_species_diet()
 	spedat["sort_bottom"]       = species.sort_bottom //BUBBER EDIT ADDITION: Do we sort the species to the bottom?
-	spedat["alt_prefixes"]      = species.alt_prefixes
 	spedat["order"]             = species.ordering
 	spedat["category"]          = species.category
 	spedat["sub_category"]      = species.sub_category
@@ -153,5 +152,3 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 
 	for (var/spritesheet_key in to_insert)
 		Insert(spritesheet_key, to_insert[spritesheet_key])
-
-
