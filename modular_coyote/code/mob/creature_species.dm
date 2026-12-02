@@ -157,9 +157,32 @@
 	ordering = 654
 	sort_key = "Braixen2"
 
+// braixen with flop over action!
+/datum/species/feral/pokemon/fennekin/braixen2
+	name = "Braixen (flop)" // Feral
+	id = "braixen2"
+	rotate_on_lying = TRUE
+	simple_icon_state = "braixen"
+	simple_icon_state_dead = "braixen_d"
+	simple_icon_state_rest = "braixen"
+	ordering = 654
+	sort_key = "Braixen3"
+
 /datum/species/feral/pokemon/fennekin/braixen/delphox
 	name = "Delphox"
 	id = "delphox"
+	simple_icon = 'modular_coyote/icons/mob/delphox.dmi'
+	simple_icon_state = "stand"
+	simple_icon_state_dead = "dead"
+	simple_icon_state_rest = "sleep"
+	ordering = 655
+	simple_icon_pixel_x = -8
+	simple_icon_pixel_y = -40
+	sort_key = "Braixen4"
+
+/datum/species/feral/pokemon/fennekin/braixen/delphox2
+	name = "Delphox (flop)"
+	id = "delphox2"
 	rotate_on_lying = TRUE
 	simple_icon = 'modular_coyote/icons/mob/delphox.dmi'
 	simple_icon_state = "stand"
@@ -168,7 +191,7 @@
 	ordering = 655
 	simple_icon_pixel_x = -8
 	simple_icon_pixel_y = -40
-	sort_key = "Braixen3"
+	sort_key = "Braixen5"
 
 /datum/species/feral/pokemon/eevee
 	name = "Eevee" // Feral
@@ -816,6 +839,19 @@
 	simple_icon_pixel_y = -38
 	sort_key = "Sprigatito2"
 
+/datum/species/feral/pokemon/sprigatito/floragato2
+	name = "Floragato (flop)"
+	id = "floragato2"
+	rotate_on_lying = TRUE
+	simple_icon = 'modular_coyote/icons/mob/floragato.dmi'
+	simple_icon_state = "stand"
+	simple_icon_state_dead = "dead"
+	simple_icon_state_rest = "sleep"
+	ordering = 910
+	simple_icon_pixel_x = -9
+	simple_icon_pixel_y = -38
+	sort_key = "Sprigatito3"
+
 /datum/species/feral/pokemon/sprigatito/floragato/meowscarada
 	name = "Meowscarada"
 	id = "meowscarada"
@@ -827,7 +863,20 @@
 	ordering = 911
 	simple_icon_pixel_x = -13
 	simple_icon_pixel_y = -46
-	sort_key = "Sprigatito3"
+	sort_key = "Sprigatito4"
+
+/datum/species/feral/pokemon/sprigatito/floragato/meowscarada2
+	name = "Meowscarada (flop)"
+	id = "meowscarada2"
+	rotate_on_lying = TRUE
+	simple_icon = 'modular_coyote/icons/mob/meowscarada.dmi'
+	simple_icon_state = "stand"
+	simple_icon_state_dead = "dead"
+	simple_icon_state_rest = "sleep"
+	ordering = 911
+	simple_icon_pixel_x = -13
+	simple_icon_pixel_y = -46
+	sort_key = "Sprigatito5"
 
 /datum/species/feral/pokemon/tentacruel
 	name = "Tentacruel" // Feral
@@ -926,7 +975,7 @@
 	simple_icon_state_rest = "otie_rest"
 
 /datum/species/feral/awakened/hotie
-	name = "Otie (alt)" // Feral
+	name = "Otie (flop)" // Feral
 	id = "hotiec"
 	simple_icon_state = "hotiec"
 	simple_icon_state_dead = "hotiec_d"
@@ -1003,7 +1052,7 @@
 	simple_icon_state_rest = "rykka_rest"
 
 /datum/species/feral/awakened/hscrotie
-	name = "Scrotie (alt)" // Feral
+	name = "Scrotie (flop)" // Feral
 	id = "h_scrotie"
 	simple_icon_state = "h_scrotie"
 	simple_icon_state_dead = "h_scrotie_d"
