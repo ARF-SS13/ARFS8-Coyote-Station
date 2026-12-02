@@ -157,10 +157,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		character_preview_view = create_character_preview_view(user)
+		character_preview_view = DM_PROFILE_CALL("prefs/create_character_preview_view", create_character_preview_view(user))
+		DM_PROFILE_START("prefs/ui_new_and_open")
 		ui = new(user, src, "PreferencesMenu")
 		ui.set_autoupdate(FALSE)
 		ui.open()
+		DM_PROFILE_STOP("prefs/ui_new_and_open")
 		character_preview_view.display_to(user, ui.window)
 
 /datum/prefs_holder/ui_state(mob/user)
@@ -185,12 +187,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	data["positive_quirk_count"] = GetPositiveQuirkCount()
 	//SKYRAT EDIT END
 
-	data["character_preferences"] = compile_character_preferences(user)
+	data["character_preferences"] = DM_PROFILE_CALL("prefs/compile_character_preferences", compile_character_preferences(user))
 
 	data["active_slot"] = default_slot
 
 	for (var/datum/preference_middleware/preference_middleware as anything in middleware)
+		DM_PROFILE_START("prefs/ui_data/[preference_middleware.type]")
 		data += preference_middleware.get_ui_data(user)
+		DM_PROFILE_STOP("prefs/ui_data/[preference_middleware.type]")
 
 	return data
 
@@ -206,7 +210,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	data["background_choices"] = GLOB.background_state_options
 
-	data["character_profiles"] = create_character_profiles()
+	data["character_profiles"] = DM_PROFILE_CALL("prefs/create_character_profiles", create_character_profiles())
 
 	data["character_preview_view"] = character_preview_view.assigned_map
 	data["overflow_role"] = SSjob.get_job_type(SSjob.overflow_role).title
@@ -215,18 +219,22 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	data["content_unlocked"] = unlock_content
 
 	for (var/datum/preference_middleware/preference_middleware as anything in middleware)
+		DM_PROFILE_START("prefs/ui_static_data/[preference_middleware.type]")
 		data += preference_middleware.get_ui_static_data(user)
+		DM_PROFILE_STOP("prefs/ui_static_data/[preference_middleware.type]")
 
 	return data
 
 /datum/prefs_holder/ui_assets(mob/user)
 	var/list/assets = list(
-		get_asset_datum(/datum/asset/spritesheet_batched/preferences),
-		get_asset_datum(/datum/asset/json/preferences),
+		DM_PROFILE_CALL("prefs/assets/preferences_spritesheet", get_asset_datum(/datum/asset/spritesheet_batched/preferences)),
+		DM_PROFILE_CALL("prefs/assets/preferences_json", get_asset_datum(/datum/asset/json/preferences)),
 	)
 
 	for (var/datum/preference_middleware/preference_middleware as anything in middleware)
+		DM_PROFILE_START("prefs/ui_assets/[preference_middleware.type]")
 		assets += preference_middleware.get_ui_assets()
+		DM_PROFILE_STOP("prefs/ui_assets/[preference_middleware.type]")
 
 	return assets
 

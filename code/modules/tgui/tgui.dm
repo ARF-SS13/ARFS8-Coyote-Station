@@ -119,9 +119,13 @@
 	flush_queue |= window.send_asset(get_asset_datum(
 		/datum/asset/json/icon_ref_map))
 	for(var/datum/asset/asset in src_object.ui_assets(user))
+		DM_PROFILE_START("tgui/send_asset/[asset.type]")
 		flush_queue |= window.send_asset(asset)
+		DM_PROFILE_STOP("tgui/send_asset/[asset.type]")
 	if (flush_queue)
+		DM_PROFILE_START("tgui/browse_queue_flush")
 		user.client.browse_queue_flush()
+		DM_PROFILE_STOP("tgui/browse_queue_flush")
 
 /**
  * public
