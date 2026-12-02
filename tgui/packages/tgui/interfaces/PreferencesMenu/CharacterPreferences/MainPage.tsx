@@ -544,6 +544,7 @@ export function MainPage(props: MainPageProps) {
   // BUBBER EDIT ADDITION BEGIN: SWAPPABLE PREF MENUS
   enum PrefPage {
     CharBasics, // Character basics
+    // Hate.  Let me tell you about Hate.
     Visual, // The visual parts
     Lore, // Lore, Flavor Text, Age, Records
     OOCPref, // OOC preferences
