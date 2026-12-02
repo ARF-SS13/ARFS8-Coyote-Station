@@ -174,6 +174,11 @@
 /mob/dead/new_player/Login()
 	. = ..()
 	show_title_screen()
+	// Start downloading the character setup assets while the player sits in the lobby
+	addtimer(CALLBACK(src, PROC_REF(preload_prefs_assets)), 1 SECONDS)
+
+/mob/dead/new_player/proc/preload_prefs_assets()
+	client?.prefs?.preload_ui_assets()
 
 /**
  * Shows the titlescreen to a new player.

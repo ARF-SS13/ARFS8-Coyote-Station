@@ -1,5 +1,7 @@
 /datum/preference_middleware/character_snippets
 	var/modding_something = FALSE
+	var/list/server_snippets_cache
+	var/server_snippets_key
 
 /datum/preference_middleware/character_snippets/New(datum/prefs_holder)
 	. = ..()
@@ -149,34 +151,34 @@
 	data["min_early_backgrounds"] = mins[CSNIP_EARLY_BACKGROUND]
 	data["min_adult_backgrounds"] = mins[CSNIP_ADULT_BACKGROUND]
 
-	data["server_temperaments"]           = list()
-	data["server_builds"]                 = list()
-	data["server_tab_groups"]             = list()
-	data["server_tabs"]                   = list()
-	data["server_backgrounds"]            = list()
-	data["server_backgrounds_paginated"]  = list()
-	var/list/paginated_slugs = list()
-	var/list/current_page = list()
+	// The snippet list is expensive (hundreds of text-replaced examples) and only depends on gender + name
+	var/cache_key = "[gendy]|[namey]"
+	if(cache_key != server_snippets_key || isnull(server_snippets_cache))
+		server_snippets_cache = build_server_snippets(gendy, namey)
+		server_snippets_key = cache_key
+	data += server_snippets_cache
+	return data
+
+/datum/preference_middleware/character_snippets/proc/build_server_snippets(gendy, namey)
+	var/list/data = list()
+	var/list/temperaments = list()
+	var/list/builds = list()
+	var/list/backgrounds = list()
+	var/list/tabs = list()
 	for(var/csnip_string_path in SSdans_cool_prefs.all_snippets)
 		var/list/slug = SSdans_cool_prefs.get_tgui_data_for_snippet(csnip_string_path, gendy, namey)
 		switch(slug["category"])
 			if(CSNIP_TEMPERAMENT)
-				data["server_temperaments"] += list(slug)
+				temperaments += list(slug)
 			if(CSNIP_BUILD)
-				data["server_builds"] += list(slug)
+				builds += list(slug)
 			if(CSNIP_BACKGROUND, CSNIP_EARLY_BACKGROUND, CSNIP_ADULT_BACKGROUND)
-				data["server_backgrounds"] += list(slug)
-				current_page += list(slug)
-				if(LAZYLEN(current_page) >= SSdans_cool_prefs.max_backgrounds_per_page)
-					paginated_slugs += list(current_page)
-					current_page = list()
-				var/tab = slug["subcategory"]
-				LAZYADD(data["server_tab_groups"][tab], slug)
-				data["server_tabs"] |= tab
-	if(LAZYLEN(current_page))
-		paginated_slugs += list(current_page)
-	data["server_tabs"] = sort_list(data["server_tabs"]) || list() // alphebeticalisze
-	data["server_backgrounds_paginated"] += paginated_slugs
+				backgrounds += list(slug)
+				tabs |= slug["subcategory"]
+	data["server_temperaments"] = temperaments
+	data["server_builds"] = builds
+	data["server_backgrounds"] = backgrounds
+	data["server_tabs"] = sort_list(tabs) || list() // alphebeticalisze
 	return data
 
 #define BG_LACKS_IT 0

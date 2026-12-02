@@ -243,10 +243,6 @@ export type CharacterPreferencesData = {
   server_temperaments: TemperamentBuild[];
   server_builds: TemperamentBuild[];
   server_backgrounds: TemperamentBuild[];
-  //format: [[background1, background2, background3], [background4, background5, background6], ...]
-  server_backgrounds_paginated: TemperamentBuild[][];
-  //format: {subcategory1: [background1, background2, background3], subcategory2: [background4, background5, background6], ...}
-  server_tab_groups: Record<string, TemperamentBuild[]>;
   server_tabs: string[]; // coming from inferno, ts makes ts much easier
 
   player_rumor_slot: RumorSlotData;
