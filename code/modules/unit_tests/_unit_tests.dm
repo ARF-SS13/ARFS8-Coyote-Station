@@ -167,7 +167,6 @@
 #include "ensure_subtree_operational_datum.dm"
 #include "ethereal_revival.dm"
 #include "explosion_action.dm"
-#include "feral_icon_states.dm"
 #include "firedoor_regions.dm"
 #include "fish_unit_tests.dm"
 #include "flyperson.dm"
