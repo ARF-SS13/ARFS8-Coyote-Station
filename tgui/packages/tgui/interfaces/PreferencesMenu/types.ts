@@ -120,6 +120,7 @@ export type Marking = {
   name: string;
   color: string;
   marking_id: string;
+  emissive: BooleanLike;
 };
 
 export type MarkingData = {
@@ -211,7 +212,7 @@ export type CharacterPreferencesData = {
   ooc_preferences: Record<string, unknown>; // BUBBER EDIT ADDITION: more character setup tabs
   silicon_preferences: Record<string, unknown>; // BUBBER EDIT ADDITION: more character setup tabs
   supplemental_features: Record<string, unknown>;
-  manually_rendered_features: Record<string, string>;
+  manually_rendered_features: Record<string, unknown>;
 
   names: Record<string, string>;
 

@@ -8,20 +8,21 @@
 		"add_marking" = PROC_REF(add_marking),
 		"change_marking" = PROC_REF(change_marking),
 		"color_marking" = PROC_REF(color_marking),
+		"move_marking" = PROC_REF(move_marking),
 		"remove_marking" = PROC_REF(remove_marking),
 		"set_organ_aug" = PROC_REF(set_organ_aug),
 		"set_preset" = PROC_REF(set_preset),
 		"change_emissive" = PROC_REF(change_emissive_marking),
 	)
 	var/list/limbs_to_process = list(
-		"l_arm" = "Left Arm",
-		"r_arm" = "Right Arm",
-		"l_leg" = "Left Leg",
-		"r_leg" = "Right Leg",
-		"chest" = "Chest",
 		"head" = "Head",
+		"chest" = "Chest",
+		"l_arm" = "Left Arm",
 		"l_hand" = "Left Hand",
-		"r_hand" = "Right Hand"
+		"r_arm" = "Right Arm",
+		"r_hand" = "Right Hand",
+		"l_leg" = "Left Leg",
+		"r_leg" = "Right Leg"
 	)
 
 	var/list/organs_to_process = list(
@@ -156,27 +157,54 @@
 	var/limb_slot = params["limb_slot"]
 	var/marking_id = params["marking_id"]
 	var/list/markings = preferences.body_markings[limb_slot]
-	var/list/new_markings = list()
 	var/marking_count = 0
 	var/marking_entry_name
 	for(var/marking_entry in markings)
 		marking_count++
 		if(marking_id == "[limb_slot]_[marking_count]")
 			marking_entry_name = marking_entry
-		new_markings[marking_entry] = markings[marking_entry]
-	// BUBBERSTATION EDIT START: TGUI COLOR PICKER
-	var/new_color = tgui_color_picker(
-		usr,
-		"Select new color",
-		null,
-		preferences.body_markings[limb_slot][marking_entry_name][1],
-	)  // BUBBERSTATION EDIT END: TGUI COLOR PICKER
-	if(!new_color)
-		return TRUE
-	new_markings[marking_entry_name][1] = sanitize_hexcolor(new_color) // gets the new color from the picker
-	preferences.body_markings[limb_slot] = new_markings
+	if(!marking_entry_name)
+		return FALSE
+	var/new_color = params["color"]
+	if(isnull(new_color))
+		var/original_slot = preferences.default_slot
+		new_color = tgui_color_picker(user, "Select new color", null, markings[marking_entry_name][1], palette = preferences.get_character_picker_palette())
+		if(!new_color || original_slot != preferences.default_slot || preferences.body_markings[limb_slot] != markings || !(marking_entry_name in markings))
+			return FALSE
+	if(!istext(new_color) || !findtext(new_color, GLOB.is_color))
+		return FALSE
+	markings[marking_entry_name][1] = sanitize_hexcolor(new_color)
 	preferences.character_preview_view.update_body()
 	return TRUE
+
+/datum/preference_middleware/limbs_and_markings/proc/move_marking(list/params, mob/user)
+	var/limb_slot = params["limb_slot"]
+	var/marking_id = params["marking_id"]
+	var/direction = params["direction"]
+	var/list/markings = preferences.body_markings[limb_slot]
+	if(!islist(markings) || (direction != -1 && direction != 1))
+		return FALSE
+	var/index = 0
+	for(var/entry in markings)
+		index++
+		if(marking_id == "[limb_slot]_[index]")
+			break
+	if(index < 1 || index > markings.len || marking_id != "[limb_slot]_[index]")
+		return FALSE
+	var/other_index = index + direction
+	if(other_index < 1 || other_index > markings.len)
+		return FALSE
+	preferences.body_markings[limb_slot] = swap_markings(markings, index, other_index)
+	preferences.character_preview_view.update_body()
+	return TRUE
+
+/datum/preference_middleware/limbs_and_markings/proc/swap_markings(list/markings, index, other_index)
+	var/list/reordered = list()
+	for(var/i in 1 to markings.len)
+		var/source_index = i == index ? other_index : (i == other_index ? index : i)
+		var/key = markings[source_index]
+		reordered[key] = markings[key]
+	return reordered
 
 
 /datum/preference_middleware/limbs_and_markings/proc/change_emissive_marking(list/params, mob/user)

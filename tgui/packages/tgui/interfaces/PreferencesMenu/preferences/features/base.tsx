@@ -19,6 +19,10 @@ import {
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import {
+  isPaletteColor,
+  useColorPalette,
+} from '../../CharacterPreferences/ColorPalette';
+import {
   type CharacterPreferencesData,
   createSetPreference,
   type PreferencesMenuData,
@@ -68,36 +72,107 @@ export type FeatureValueProps<
 export function FeatureColorInput(props: FeatureValueProps<string>) {
   const { act } = useBackend<PreferencesMenuData>();
   const { featureId, shrink, value } = props;
+  const palette = useColorPalette();
+  const bgColor = value.startsWith('#') ? value : `#${value}`;
+  const bgColorText = bgColor.toString().toUpperCase();
 
   return (
-    <Button
-      onClick={() => {
-        act('set_color_preference', {
-          preference: featureId,
-        });
-      }}
-    >
-      <Stack align="center" fill>
+    <Stack align="center" wrap>
+      <Stack.Item>
+        <Button
+          onClick={() => {
+            act('set_color_preference', {
+              preference: featureId,
+            });
+          }}
+        >
+          <Stack align="center" fill>
+            <Stack.Item>
+              <Box
+                style={{
+                  background: bgColor,
+                  border: '2px solid white',
+                  boxSizing: 'content-box',
+                  height: '11px',
+                  width: '11px',
+                  ...(shrink
+                    ? {
+                        margin: '1px',
+                      }
+                    : {}),
+                }}
+              />
+            </Stack.Item>
+
+            {!shrink && <Stack.Item>{bgColorText}</Stack.Item>}
+          </Stack>
+        </Button>
+      </Stack.Item>
+      {palette && (
+        <ColorPaletteActions
+          color={value}
+          selectedColor={palette.selectedColor}
+          onCopy={palette.copyColor}
+          canCopy={palette.canCopy}
+          onPaste={props.handleSetValue}
+          resetColor={palette.characterColors[0]}
+          onReset={props.handleSetValue}
+        />
+      )}
+    </Stack>
+  );
+}
+
+function ColorPaletteActions(props: {
+  color: string;
+  selectedColor: string | undefined;
+  onCopy: (color: string) => void;
+  canCopy: boolean;
+  onPaste: (color: string) => void;
+  resetColor?: string;
+  onReset?: (color: string) => void;
+}) {
+  return (
+    <>
+      <Stack.Item>
+        <Button
+          icon="copy"
+          aria-label="Copy color to palette"
+          tooltip="Copy color to palette"
+          disabled={!props.canCopy || !isPaletteColor(props.color)}
+          onClick={() => props.onCopy(props.color)}
+        />
+      </Stack.Item>
+      <Stack.Item>
+        <Button
+          icon="paste"
+          aria-label="Paste selected palette color"
+          tooltip="Paste selected palette color"
+          disabled={!props.selectedColor}
+          onClick={() => {
+            if (props.selectedColor) {
+              props.onPaste(props.selectedColor);
+            }
+          }}
+        />
+      </Stack.Item>
+      {props.onReset && (
         <Stack.Item>
-          <Box
-            style={{
-              background: value.startsWith('#') ? value : `#${value}`,
-              border: '2px solid white',
-              boxSizing: 'content-box',
-              height: '11px',
-              width: '11px',
-              ...(shrink
-                ? {
-                    margin: '1px',
-                  }
-                : {}),
+          <Button.Confirm
+            icon="undo"
+            aria-label="Reset to first character color"
+            tooltip="Reset to the first character color"
+            confirmContent="Reset?"
+            disabled={!props.resetColor}
+            onClick={() => {
+              if (props.resetColor && props.onReset) {
+                props.onReset(props.resetColor);
+              }
             }}
           />
         </Stack.Item>
-
-        {!shrink && <Stack.Item>Change</Stack.Item>}
-      </Stack>
-    </Button>
+      )}
+    </>
   );
 }
 
@@ -287,47 +362,87 @@ export const FeatureTextInput = (
 
 export const FeatureTriColorInput = (props: FeatureValueProps<string[]>) => {
   const { act } = useBackend();
-  const buttonFromValue = (index) => {
+  const palette = useColorPalette();
+  const buttonFromValue = (index: number) => {
+    const bgColor = props.value[index].startsWith('#')
+      ? props.value[index]
+      : `#${props.value[index]}`;
+    const bgColorText = bgColor.toString().toUpperCase();
     return (
-      <Stack.Item>
-        <Button
-          onClick={() => {
-            act('set_tricolor_preference', {
-              preference: props.featureId,
-              value: index + 1,
-            });
-          }}
-        >
-          <Stack align="center" fill>
-            <Stack.Item>
-              <Box
-                style={{
-                  background: props.value[index].startsWith('#')
-                    ? props.value[index]
-                    : `#${props.value[index]}`,
-                  border: '2px solid white',
-                  height: '11px',
-                  width: '11px',
-                  ...(props.shrink
-                    ? {
-                        margin: '1px',
-                      }
-                    : {}),
-                }}
-              />
-            </Stack.Item>
+      <Stack.Item
+        key={index}
+        style={{
+          border: '1px solid',
+          borderColor: 'var(--color-border)',
+          borderRadius: '4px',
+          padding: '4px',
+        }}
+      >
+        <Stack align="center">
+          <Stack.Item>
+            <Button
+              onClick={() => {
+                act('set_tricolor_preference', {
+                  preference: props.featureId,
+                  value: index + 1,
+                });
+              }}
+            >
+              <Stack align="center" fill>
+                <Stack.Item>
+                  <Box
+                    style={{
+                      background: bgColor,
+                      border: '2px solid white',
+                      height: '11px',
+                      width: '11px',
+                      ...(props.shrink
+                        ? {
+                            margin: '1px',
+                          }
+                        : {}),
+                    }}
+                  />
+                </Stack.Item>
 
-            {!props.shrink && <Stack.Item>Change</Stack.Item>}
-          </Stack>
-        </Button>
+                {!props.shrink && <Stack.Item>{bgColorText}</Stack.Item>}
+              </Stack>
+            </Button>
+          </Stack.Item>
+          {palette && (
+            <ColorPaletteActions
+              color={props.value[index]}
+              selectedColor={palette.selectedColor}
+              onCopy={palette.copyColor}
+              canCopy={palette.canCopy}
+              onPaste={(color) => {
+                const colors = [...props.value];
+                colors[index] = color;
+                props.handleSetValue(colors);
+              }}
+            />
+          )}
+        </Stack>
       </Stack.Item>
     );
   };
   return (
-    <Stack align="center" fill>
+    <Stack align="center" fill wrap>
       {buttonFromValue(0)}
       {buttonFromValue(1)}
       {buttonFromValue(2)}
+      {palette && props.featureId !== 'mutant_colors_color' && (
+        <Stack.Item>
+          <Button.Confirm
+            icon="undo"
+            aria-label="Reset to character colors"
+            tooltip="Reset all three colors to character colors"
+            confirmContent="Reset colors?"
+            disabled={palette.characterColors.length !== 3}
+            onClick={() => props.handleSetValue([...palette.characterColors])}
+          />
+        </Stack.Item>
+      )}
     </Stack>
   );
 };

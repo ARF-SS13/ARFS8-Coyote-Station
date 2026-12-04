@@ -34,6 +34,7 @@ import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';
 import { type Interaction, Interactive } from './common/Interactive';
 import { Loader } from './common/Loader';
+import { PickerPalette } from './common/PickerPalette';
 import { Pointer } from './common/Pointer';
 
 interface ColorPickerData {
@@ -45,6 +46,7 @@ interface ColorPickerData {
   timeout: number;
   title: string;
   default_color: string;
+  palette?: string[];
 }
 
 type ColorPickerModalProps = { [k: string]: never };
@@ -68,7 +70,7 @@ export const ColorPickerModal: React.FC<ColorPickerModalProps> = () => {
 
   return (
     <Window
-      height={message ? 400 : 360}
+      height={(message ? 400 : 360) + (data.palette ? 40 : 0)}
       title={title}
       width={600}
       theme="generic"
@@ -84,6 +86,14 @@ export const ColorPickerModal: React.FC<ColorPickerModalProps> = () => {
                   {message}
                 </Box>
               </Section>
+            </Stack.Item>
+          )}
+          {data.palette && (
+            <Stack.Item>
+              <PickerPalette
+                colors={data.palette}
+                onSelect={(color) => setSelectedColor(hexToHsva(color))}
+              />
             </Stack.Item>
           )}
           <Stack.Item grow>

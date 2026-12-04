@@ -148,7 +148,7 @@ export const eyes_opacity: Feature<number> = {
 };
 
 export const mutant_colors_color: Feature<string[]> = {
-  name: 'Mutant Colors',
+  name: 'Character Colors',
   component: FeatureTriColorInput,
   description: 'Body color used for non-human species.',
 };
@@ -379,7 +379,7 @@ export const digitigrade_legs: FeatureChoiced = {
 };
 
 export const caps_toggle: FeatureToggle = {
-  name: 'Cap',
+  name: 'Mushroom Cap',
   component: CheckboxInput,
 };
 
@@ -454,7 +454,7 @@ export const moth_markings_emissive: Feature<boolean[]> = {
 };
 
 export const fluff_toggle: FeatureToggle = {
-  name: 'Fluff',
+  name: 'Neck Fluff',
   component: CheckboxInput,
 };
 

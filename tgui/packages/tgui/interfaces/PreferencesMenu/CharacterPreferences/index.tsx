@@ -9,6 +9,7 @@ import { LanguagesPage } from '../LanguagesMenu'; // BUBBER EDIT ADDITION
 import { LimbsPage } from '../LimbsPage'; // BUBBER EDIT ADDITION
 import type { PreferencesMenuData } from '../types';
 import { AntagsPage } from './AntagsPage';
+import { ColorPaletteBar, ColorPaletteProvider } from './ColorPalette';
 import { JobsPage } from './JobsPage';
 import { LoadoutPage } from './loadout';
 import { MainPage } from './MainPage';
@@ -124,118 +125,122 @@ export function CharacterPreferenceWindow(props) {
   }
 
   return (
-    <Stack vertical fill>
-      <Stack.Item>
-        <Stack>
-          <Stack.Item>
-            <CharacterProfiles
-              activeSlot={data.active_slot - 1}
-              onClick={(slot) => {
-                act('change_slot', {
-                  slot: slot + 1,
-                });
-              }}
-              profiles={data.character_profiles}
-            />
-          </Stack.Item>
-          {/* BUBBER EDIT ADDITION BEGIN */}
-          <Stack.Item>
-            <Button
-              onClick={() => {
-                act('duplicate_current_slot');
-              }}
-              fontSize="13px"
-              icon="copy"
-              tooltip="Duplicate Current Character (Experimental)" //Delete this comment about being experimental before merge
-              tooltipPosition="top"
-            />
-            {/* BUBBER EDIT ADDITION END */}
-          </Stack.Item>
-          {/* Hi fenny */}
-          <Stack.Item>
-            <Button
-              onClick={() => {
-                act('export_char_image');
-              }}
-              fontSize="13px"
-              icon="file-export"
-              tooltip="Export Character Image" //Delete this comment about being experimental before merge
-              tooltipPosition="top"
-            />
-          </Stack.Item>
-          {!data.content_unlocked && (
-            <Stack.Item grow align="center" mb={-1}>
-              <NoticeBox color="grey">
-                <a href="https://www.byond.com/membership">
-                  Become a BYOND Member to unlock more character slots and other
-                  members-only benefits!
-                </a>
-              </NoticeBox>
+    <ColorPaletteProvider key={data.active_slot}>
+      <Stack vertical fill>
+        <Stack.Item>
+          <Stack>
+            <Stack.Item>
+              <CharacterProfiles
+                activeSlot={data.active_slot - 1}
+                onClick={(slot) => {
+                  act('change_slot', {
+                    slot: slot + 1,
+                  });
+                }}
+                profiles={data.character_profiles}
+              />
             </Stack.Item>
-          )}
-        </Stack>
-      </Stack.Item>
-      <Stack.Divider />
-      <Stack.Item>
-        <Stack fill>
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Main}
-              setPage={setCurrentPage}
-              otherActivePages={[Page.Species]}
-            >
-              Character
-            </PageButton>
-          </Stack.Item>
+            <Stack.Item grow style={{ minWidth: 0 }}>
+              <ColorPaletteBar />
+            </Stack.Item>
+            {/* BUBBER EDIT ADDITION BEGIN */}
+            <Stack.Item>
+              <Button
+                onClick={() => {
+                  act('duplicate_current_slot');
+                }}
+                fontSize="13px"
+                icon="copy"
+                tooltip="Duplicate Current Character (Experimental)" //Delete this comment about being experimental before merge
+                tooltipPosition="top"
+              />
+              {/* BUBBER EDIT ADDITION END */}
+            </Stack.Item>
+            {/* Hi fenny */}
+            <Stack.Item>
+              <Button
+                onClick={() => {
+                  act('export_char_image');
+                }}
+                fontSize="13px"
+                icon="file-export"
+                tooltip="Export Character Image" //Delete this comment about being experimental before merge
+                tooltipPosition="top"
+              />
+            </Stack.Item>
+            {!data.content_unlocked && (
+              <Stack.Item grow align="center" mb={-1}>
+                <NoticeBox color="grey">
+                  <a href="https://www.byond.com/membership">
+                    Become a BYOND Member to unlock more character slots and
+                    other members-only benefits!
+                  </a>
+                </NoticeBox>
+              </Stack.Item>
+            )}
+          </Stack>
+        </Stack.Item>
+        <Stack.Divider />
+        <Stack.Item>
+          <Stack fill>
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Main}
+                setPage={setCurrentPage}
+                otherActivePages={[Page.Species]}
+              >
+                Character
+              </PageButton>
+            </Stack.Item>
 
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Loadout}
-              setPage={setCurrentPage}
-            >
-              Loadout
-            </PageButton>
-          </Stack.Item>
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Loadout}
+                setPage={setCurrentPage}
+              >
+                Loadout
+              </PageButton>
+            </Stack.Item>
 
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Jobs}
-              setPage={setCurrentPage}
-            >
-              {/*
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Jobs}
+                setPage={setCurrentPage}
+              >
+                {/*
                     Fun fact: This isn't "Jobs" so that it intentionally
                     catches your eyes, because it's really important!
                   */}
-              Occupations
-            </PageButton>
-          </Stack.Item>
+                Occupations
+              </PageButton>
+            </Stack.Item>
 
-          {/* BUBBER EDIT ADDITION BEGIN */}
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Limbs}
-              setPage={setCurrentPage}
-            >
-              Markings/Organs
-            </PageButton>
-          </Stack.Item>
+            {/* BUBBER EDIT ADDITION BEGIN */}
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Limbs}
+                setPage={setCurrentPage}
+              >
+                Markings/Organs
+              </PageButton>
+            </Stack.Item>
 
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Languages}
-              setPage={setCurrentPage}
-            >
-              Languages
-            </PageButton>
-          </Stack.Item>
-          {/* BUBBER EDIT ADDITION END */}
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Languages}
+                setPage={setCurrentPage}
+              >
+                Languages
+              </PageButton>
+            </Stack.Item>
+            {/* BUBBER EDIT ADDITION END */}
 
-          {/* <Stack.Item grow>
+            {/* <Stack.Item grow>
             <PageButton
               currentPage={currentPage}
               page={Page.Antags}
@@ -245,21 +250,28 @@ export function CharacterPreferenceWindow(props) {
             </PageButton>
           </Stack.Item> */}
 
-          <Stack.Item grow>
-            <PageButton
-              currentPage={currentPage}
-              page={Page.Quirks}
-              setPage={setCurrentPage}
-            >
-              Quirks and Personality
-            </PageButton>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-      <Stack.Divider />
-      <Stack.Item grow position="relative" overflowX="hidden" overflowY="auto">
-        {pageContents}
-      </Stack.Item>
-    </Stack>
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Quirks}
+                setPage={setCurrentPage}
+              >
+                Quirks and Personality
+              </PageButton>
+            </Stack.Item>
+          </Stack>
+        </Stack.Item>
+        <Stack.Divider />
+        <Stack.Item
+          grow
+          position="relative"
+          style={{ minHeight: 0 }}
+          overflowX="hidden"
+          overflowY={currentPage === Page.Limbs ? 'hidden' : 'auto'}
+        >
+          {pageContents}
+        </Stack.Item>
+      </Stack>
+    </ColorPaletteProvider>
   );
 }
