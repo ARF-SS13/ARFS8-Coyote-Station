@@ -140,10 +140,6 @@ export function CharacterPreferenceWindow(props) {
                 profiles={data.character_profiles}
               />
             </Stack.Item>
-            <Stack.Item grow style={{ minWidth: 0 }}>
-              <ColorPaletteBar />
-            </Stack.Item>
-            {/* BUBBER EDIT ADDITION BEGIN */}
             <Stack.Item>
               <Button
                 onClick={() => {
@@ -168,6 +164,10 @@ export function CharacterPreferenceWindow(props) {
                 tooltipPosition="top"
               />
             </Stack.Item>
+            <Stack.Item grow style={{ minWidth: 0 }}>
+              <ColorPaletteBar />
+            </Stack.Item>
+            {/* BUBBER EDIT ADDITION BEGIN */}
             {!data.content_unlocked && (
               <Stack.Item grow align="center" mb={-1}>
                 <NoticeBox color="grey">

@@ -48,7 +48,6 @@ export const preferencePageIds: Partial<Record<PrefPage, readonly string[]>> = {
     'body_size',
     'body_type',
     'display_gender',
-    'allow_mismatched_parts_toggle',
   ],
   [PrefPage.Standard]: [
     'mutant_colors_color',
@@ -259,6 +258,7 @@ export const preferencePageIds: Partial<Record<PrefPage, readonly string[]>> = {
 };
 
 const hiddenPreferenceIds = new Set([
+  'allow_mismatched_parts_toggle',
   'character_ad',
   'erp_lust_tolerance_pref',
   'erp_sexual_potency_pref',

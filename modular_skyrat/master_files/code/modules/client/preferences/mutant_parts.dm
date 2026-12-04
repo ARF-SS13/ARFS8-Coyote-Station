@@ -5,20 +5,18 @@
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	savefile_identifier = PREFERENCE_CHARACTER
 	savefile_key = "allow_mismatched_parts_toggle"
-	default_value = FALSE
+	default_value = TRUE
 
 /datum/preference/toggle/allow_mismatched_parts/apply_to_human(mob/living/carbon/human/target, value, datum/prefs_holder/preferences)
 	return // we dont actually want this to do anything
 
+// Mismatched parts are always allowed, so the preference is hidden and forced on.
 /datum/preference/toggle/allow_mismatched_parts/is_accessible(datum/prefs_holder/preferences)
-	if(CONFIG_GET(flag/disable_mismatched_parts))
-		return FALSE
-	return ..()
+	..() // who cares, its gonna be false anyway
+	return FALSE
 
-/datum/preference/toggle/allow_mismatched_parts/deserialize(input)
-	if(CONFIG_GET(flag/disable_mismatched_parts))
-		return FALSE
-	return ..()
+/datum/preference/toggle/allow_mismatched_parts/deserialize(input, datum/prefs_holder/preferences)
+	return TRUE
 
 /datum/preference/toggle/allow_mismatched_hair_color
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES

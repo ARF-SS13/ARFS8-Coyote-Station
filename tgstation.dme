@@ -7113,6 +7113,7 @@
 #include "modular_coyote\code\preference_stuff\rumormill_subsustem.dm"
 #include "modular_coyote\code\preference_stuff\rumors_middleware.dm"
 #include "modular_coyote\code\preference_stuff\rumors_preference.dm"
+#include "modular_coyote\code\preference_stuff\species_default_parts.dm"
 #include "modular_coyote\code\preference_stuff\temperments_and_builds_builds.dm"
 #include "modular_coyote\code\preference_stuff\temperments_and_builds_datums.dm"
 #include "modular_coyote\code\preference_stuff\temperments_and_builds_middleware.dm"
