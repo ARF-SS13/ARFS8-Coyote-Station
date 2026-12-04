@@ -254,7 +254,7 @@ describe('character color palette', () => {
       />,
     );
     expect(screen.queryByLabelText('Copy color to palette')).toBeNull();
-    expect(screen.getByText('Change')).toBeDefined();
+    expect(screen.getByText('#ABC123')).toBeDefined();
     unmount();
   });
 
