@@ -319,6 +319,38 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					return TRUE
 			//SKYRAT EDIT END
 			return TRUE
+		if ("copy_character_palette_color")
+			return add_character_palette_color(params["color"])
+		if ("add_character_palette_color")
+			var/original_slot = default_slot
+			var/new_color = tgui_color_picker(usr, "Add palette color", null, COLOR_WHITE, palette = get_character_picker_palette())
+			if(!new_color || original_slot != default_slot)
+				return FALSE
+			return add_character_palette_color(new_color)
+		if ("edit_character_palette_color")
+			var/index = params["index"]
+			var/datum/preference/character_color_palette/preference = GLOB.preference_entries[/datum/preference/character_color_palette]
+			var/list/colors = read_preference(preference.type)
+			if(!isnum(index) || index != round(index) || index < 1 || index > colors.len)
+				return FALSE
+			var/original_color = colors[index]
+			var/original_slot = default_slot
+			var/new_color = tgui_color_picker(usr, "Edit palette color", null, original_color, palette = get_character_picker_palette())
+			colors = read_preference(preference.type)
+			if(!new_color || original_slot != default_slot || index > colors.len || colors[index] != original_color)
+				return FALSE
+			colors = colors.Copy()
+			colors[index] = new_color
+			return update_preference(preference, colors)
+		if ("remove_character_palette_color")
+			var/index = params["index"]
+			var/datum/preference/character_color_palette/preference = GLOB.preference_entries[/datum/preference/character_color_palette]
+			var/list/colors = read_preference(preference.type)
+			if(!isnum(index) || index != round(index) || index < 1 || index > colors.len)
+				return FALSE
+			colors = colors.Copy()
+			colors.Cut(index, index + 1)
+			return update_preference(preference, colors)
 		if ("set_color_preference")
 			var/requested_preference_key = params["preference"]
 
@@ -337,6 +369,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				"Select new color",
 				null,
 				default_value || COLOR_WHITE,
+				palette = get_character_picker_palette(),
 			)
 
 			if (!new_color)
@@ -385,6 +418,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				"Select new color",
 				null,
 				default_value || COLOR_WHITE,
+				palette = get_character_picker_palette(),
 			) // BUBBERSTATION EDIT END: TGUI COLOR PICKER
 
 			if (!new_color)

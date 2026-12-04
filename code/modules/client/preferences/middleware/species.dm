@@ -4,6 +4,7 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 /datum/preference_middleware/species
 	action_delegations = list(
 		"handle_species_thing" = PROC_REF(handle_species_thing),
+		"apply_species_default_parts" = PROC_REF(apply_species_default_parts),
 	)
 
 /datum/preference_middleware/species/get_ui_assets()
