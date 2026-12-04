@@ -27,7 +27,7 @@ export const preferencePages: Record<
     { page: PrefPage.Standard, name: 'Standard Body Parts' },
     { page: PrefPage.Exotic, name: 'Exotic Body Parts' },
     { page: PrefPage.Genitals, name: 'Genital Selection' },
-    { page: PrefPage.OtherBody, name: 'Other Body' },
+    // { page: PrefPage.OtherBody, name: 'Other Body' },
   ],
   [PrefGroup.Embellishments]: [
     { page: PrefPage.Sound, name: 'Sound Design' },
