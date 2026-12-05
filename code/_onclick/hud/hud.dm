@@ -122,6 +122,7 @@ GLOBAL_LIST_INIT(available_erp_ui_styles, list(
 	var/atom/movable/screen/stamina
 	var/atom/movable/screen/healthdoll/healthdoll
 	var/atom/movable/screen/posebutton/posebutt
+	var/atom/movable/screen/rolltry/trybutt
 	var/atom/movable/screen/spacesuit
 	var/atom/movable/screen/hunger/hunger
 

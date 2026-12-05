@@ -841,3 +841,69 @@
 /datum/emote/living/gulp/get_sound(mob/living/user)
 	return pick('sound/mobs/humanoids/human/gulp/gulp1.ogg',
 				'sound/mobs/humanoids/human/gulp/gulp2.ogg')
+
+/datum/emote/living/trything
+	key = "try"
+	key_third_person = "tries"
+	message = null
+	message_mime = null
+	cooldown = 2 SECONDS
+
+/datum/emote/living/trything/run_emote(mob/user, params, type_override, intentional)
+	var/static/list/difficulty_options = list(
+				"fair" = image(icon = 'icons/hud/radial.dmi', icon_state = "yellow"),
+				"easy" = image(icon = 'icons/hud/radial.dmi', icon_state = "green"),
+				"very easy" = image(icon = 'icons/hud/radial.dmi', icon_state = "cyan"),
+				"effortless" = image(icon = 'icons/hud/radial.dmi', icon_state = "grey"),
+				"formidable" = image(icon = 'icons/hud/radial.dmi', icon_state = "dark"),
+				"very hard" = image(icon = 'icons/hud/radial.dmi', icon_state = "red"),
+				"hard" = image(icon = 'icons/hud/radial.dmi', icon_state = "orange"),
+			)
+	var/difficulty = show_radial_menu(user, user, difficulty_options, radius = 36, tooltips = TRUE)
+	if(!difficulty)
+		return
+	var/number = 4
+	switch(difficulty)
+		if("effortless")
+			number = 1
+		if("very easy")
+			number = 2
+		if("easy")
+			number = 3
+		if("fair")
+			number = 4
+		if("hard")
+			number = 5
+		if("very hard")
+			number = 6
+		if("formidable")
+			number = 7
+
+	var/roll = rand(1,8)
+	var/success = FALSE
+	if(roll > number)
+		success = TRUE
+	var/result = "ERROR SEE A CODER AAAAAAAAAAAA"
+	if((roll == 1) && !success)
+		result = span_red("doesn't quite succeed...")
+	else if((roll == 3) && !success) // triggers on 3 so that if the only failstates are 1 or 2, they are soft and standard fails. horrible fails require 3 failstates at minimum.
+		result = span_red("fails horribly!")
+	else if((!success))
+		result = span_red("fails.")
+	else if((roll == 6))
+		result = span_green("succeeds tremendously!")
+	else if((roll == 8))
+		result = span_green("barely succeeds...")
+	else
+		result = span_green("succeeds.")
+
+	user.visible_message(span_info("[user] is attempting something [difficulty]."))
+	playsound(user, 'sound/items/dice_roll.ogg', 50, TRUE)
+	spawn(2 SECONDS)
+		user.visible_message(span_info("[user] [result]"))
+		if(success)
+			playsound(user, 'sound/misc/server-ready.ogg', 25, TRUE)
+		else
+			playsound(user, 'sound/misc/slip.ogg', 25, TRUE)
+
+	return CLICK_ACTION_SUCCESS
