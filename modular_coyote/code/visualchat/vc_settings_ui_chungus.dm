@@ -24,8 +24,9 @@
 	if(.)
 		ui.update_static_data(usr, ui, TRUE)
 
-ADMIN_VERB(admin_open_visualchat_ui, R_ADMIN, "VisualChat settings UI", "VisualChat settings UI.", ADMIN_CATEGORY_MAIN)
-	SSvisualchat.OpenSettingsControlPanel(extract_mob(user)) // user is a client i guess?
-	to_chat(user, span_notice("Opened the VisualChat settings UI for you!"))
-
+/mob/verb/open_visualchat_settings_ui()
+	set name = "VisualChat settings UI"
+	set category = "IC"
+	SSvisualchat.OpenSettingsControlPanel(extract_mob(src))
+	to_chat(src, span_notice("Opened the VisualChat settings UI for you!"))
 
