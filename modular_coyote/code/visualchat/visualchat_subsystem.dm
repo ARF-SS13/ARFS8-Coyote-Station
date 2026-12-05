@@ -64,7 +64,7 @@ SUBSYSTEM_DEF(visualchat)
 	// accepted hosts
 	var/list/valid_hosts = list(
 		"catbox.moe" = "https://files.catbox.moe",
-		// "gyazo.com" = "https://i.gyazo.com", // gyazo ded
+		"gyazo.com" = "https://i.gyazo.com", // gyazo ded // not anymore!
 		"f-list.net" = "https://static.f-list.net/images/charimage",
 	)
 	var/list/valid_extensions = list(
