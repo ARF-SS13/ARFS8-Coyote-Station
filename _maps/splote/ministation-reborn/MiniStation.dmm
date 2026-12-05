@@ -12105,7 +12105,6 @@
 "gFW" = (
 /obj/machinery/status_display{
 	pixel_y = 2;
-	supply_display = 1
 	},
 /turf/closed/wall,
 /area/station/cargo/storage)
