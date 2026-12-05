@@ -61,6 +61,7 @@ export const preferencePageIds: Partial<Record<PrefPage, readonly string[]>> = {
     'hair_gradient_color_2',
     'facial_hair_gradient',
     'facial_hair_gradient_color',
+    'digitigrade_legs',
     'horns_toggle',
     'feature_horns',
     'horns_color',
