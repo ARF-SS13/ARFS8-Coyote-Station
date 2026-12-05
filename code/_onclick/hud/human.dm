@@ -293,6 +293,9 @@
 	posebutt = new /atom/movable/screen/posebutton(null, src)
 	infodisplay += posebutt
 
+	trybutt = new /atom/movable/screen/rolltry(null, src)
+	infodisplay += trybutt
+
 	stamina = new /atom/movable/screen/stamina(null, src)
 	infodisplay += stamina
 
