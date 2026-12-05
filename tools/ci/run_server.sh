@@ -16,9 +16,7 @@ cp tools/ci/ci_config.txt ci_test/config/config.txt
 cp _maps/$MAP.json ci_test/data/next_map.json
 
 cd ci_test
-sudo apt-get update && sudo apt-get install -y strace
-strace -f -e trace=file DreamDaemon tgstation.dmb -close -trusted -verbose -params "log-directory=ci" -log "ci.log" 2>&1
-#DreamDaemon tgstation.dmb -close -trusted -verbose -params "log-directory=ci" -log "ci.log"
+DreamDaemon tgstation.dmb -close -trusted -verbose -params "log-directory=ci" -log "ci.log"
 
 cd ..
 

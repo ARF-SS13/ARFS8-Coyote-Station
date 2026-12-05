@@ -49,3 +49,11 @@ runs:
       with:
         path: ~/BYOND
         key: ${{ steps.restore_byond_cache.outputs.cache-primary-key }}
+
+    # BYOND 516.1689 links against 32-bit libcurl, which lives outside the BYOND cache.
+    - name: Install BYOND runtime dependencies
+      shell: bash
+      run: |
+        sudo dpkg --add-architecture i386
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libcurl4t64:i386
