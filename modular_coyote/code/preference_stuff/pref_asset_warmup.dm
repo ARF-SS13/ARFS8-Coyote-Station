@@ -6,6 +6,9 @@ SUBSYSTEM_DEF(pref_asset_warmup)
 	dependencies = list(
 		/datum/controller/subsystem/events,
 		/datum/controller/subsystem/dans_cool_prefs,
+		/datum/controller/subsystem/job,
+		/datum/controller/subsystem/processing/personalities,
+		/datum/controller/subsystem/processing/quirks,
 	)
 
 /datum/controller/subsystem/pref_asset_warmup/Initialize()
@@ -27,10 +30,14 @@ SUBSYSTEM_DEF(pref_asset_warmup)
 /// Pushes the preferences menu assets to a client in the background, so the
 /// blocking browse_queue_flush() when they first open the menu has nothing left to wait on.
 /datum/prefs_holder/proc/preload_ui_assets()
-	set waitfor = FALSE
 	var/client/target = parent
-	if(!istype(target) || SSearly_assets.initialized != INITIALIZATION_INNEW_REGULAR)
+	if(!istype(target))
 		return
+	var/time2giveup = world.time + 60 SECONDS
+	while(!SSearly_assets.initialized)
+		if(world.time > time2giveup)
+			return
+		stoplag(20)
 	for(var/datum/asset/asset as anything in ui_assets(target.mob))
 		if(QDELETED(target))
 			return

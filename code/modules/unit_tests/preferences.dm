@@ -105,3 +105,13 @@
 				errored = TRUE
 
 			TEST_ASSERT(errored, "[preference_type] implemented icon_for, but does not have should_generate_icons = TRUE")
+
+/// Clothing accessory choices must have names, including those created by generated item macros.
+/datum/unit_test/clothing_accessory_names
+
+/datum/unit_test/clothing_accessory_names/Run()
+	for(var/accessory_root in list(/datum/sprite_accessory/undershirt, /datum/sprite_accessory/bra))
+		for(var/datum/sprite_accessory/accessory_type as anything in subtypesof(accessory_root))
+			if(is_abstract(accessory_type))
+				continue
+			TEST_ASSERT(istext(initial(accessory_type.name)) && length(initial(accessory_type.name)), "[accessory_type] has no accessory name")

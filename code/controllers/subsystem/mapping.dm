@@ -126,6 +126,23 @@ SUBSYSTEM_DEF(mapping)
 	require_area_resort()
 	process_teleport_locs() //Sets up the wizard teleport locations
 	preloadTemplates()
+	report_busted_vars()
+
+/datum/controller/subsystem/mapping/proc/report_busted_vars()
+	if(!LAZYLEN(GLOB._vars_that_dont_exist))
+		return
+	var/msg = "Dear Fenny, I am pleased to report the following busted variables:\n"
+	for(var/message in GLOB._vars_that_dont_exist)
+		msg += "[message]\n"
+	msg += "\nLove, Dan"
+	msg += "\n"
+	msg += "\nPS: Biting you"
+	log_mapping("BUSTED VAR REPORT:\n[msg]")
+	addtimer(CALLBACK(src, PROC_REF(whineaboutit), msg), 5 SECONDS)
+	CRASH("[msg]")
+
+/datum/controller/subsystem/mapping/proc/whineaboutit(msg)
+	to_chat(world, span_boldannounce("[msg]"))
 
 #ifndef LOWMEMORYMODE
 	// Create space ruin levels
