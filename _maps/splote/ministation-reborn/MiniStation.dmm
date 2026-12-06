@@ -1264,11 +1264,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/station/engineering/atmos)
-"aNo" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/cable,
-/turf/open/floor/plating,
-/area/station/medical/break_room)
 "aNt" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/door/firedoor,
@@ -8241,6 +8236,11 @@
 	},
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/hop)
+"ezT" = (
+/obj/structure/flora/bush/fullgrass/style_random,
+/obj/machinery/camera/autoname/directional/west,
+/turf/open/misc/grass/jungle/station,
+/area/station/service/hydroponics/park)
 "eAt" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/decal/cleanable/dirt,
@@ -37847,6 +37847,12 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
+"ubq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/power/smes/super/full,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "ubD" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
 /turf/open/floor/iron/textured,
@@ -40842,10 +40848,9 @@
 /area/station/maintenance/fore)
 "vFc" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/machinery/door/firedoor,
-/obj/machinery/camera/autoname/directional/east,
+/obj/structure/cable,
 /turf/open/floor/plating,
-/area/station/service/hydroponics/park)
+/area/station/medical/break_room)
 "vFr" = (
 /obj/effect/turf_decal/trimline/blue/filled/warning{
 	dir = 4
@@ -41305,6 +41310,11 @@
 /obj/structure/railing/stone,
 /turf/open/misc/grass/jungle/station,
 /area/station/service/hydroponics/park)
+"vTh" = (
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/space/openspace,
+/area/space)
 "vTo" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/dark,
@@ -42528,11 +42538,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/medical/storage)
-"wvF" = (
-/obj/structure/cable,
-/obj/structure/lattice/catwalk,
-/turf/open/space/openspace,
-/area/space)
 "wwk" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
 	dir = 4
@@ -45592,12 +45597,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/mine/xenoarch/science/xenoarch)
-"yha" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/power/smes/super/full,
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
 "yhu" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -140376,10 +140375,10 @@ bsQ
 sSP
 rMw
 eqI
-ugk
+ezT
 aNt
 aNt
-vFc
+aNt
 aNt
 aNt
 lbv
@@ -155524,10 +155523,10 @@ gNT
 gNT
 wzv
 wzv
-wvF
-wvF
-wvF
-aNo
+vTh
+vTh
+vTh
+vFc
 ewD
 lhX
 lhX
@@ -155781,7 +155780,7 @@ gNT
 gNT
 gNT
 gNT
-wvF
+vTh
 wzv
 wzv
 lhX
@@ -156038,7 +156037,7 @@ uFE
 pFM
 cuy
 gNT
-wvF
+vTh
 wzv
 wzv
 wzv
@@ -156295,7 +156294,7 @@ kEa
 kEa
 vTo
 gNT
-wvF
+vTh
 wzv
 wzv
 wzv
@@ -156550,9 +156549,9 @@ gNT
 gNT
 gNT
 bLg
-yha
+ubq
 gNT
-wvF
+vTh
 wzv
 wzv
 wzv
@@ -156809,7 +156808,7 @@ uNu
 qmw
 kEa
 egP
-wvF
+vTh
 wzv
 wzv
 wzv
@@ -157064,7 +157063,7 @@ gNT
 gNT
 egP
 jFd
-yha
+ubq
 gNT
 wzv
 wzv
