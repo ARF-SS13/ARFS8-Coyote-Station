@@ -233,13 +233,13 @@ SUBSYSTEM_DEF(dans_cool_prefs)
 	var/feature_key = "idk"
 	switch(which)
 		if(CSNIP_TEMPERAMENT)
-			feature_key = "csnip_temperaments"
+			feature_key = "temperaments"
 		if(CSNIP_BUILD)
-			feature_key = "csnip_builds"
+			feature_key = "builds"
 		if(CSNIP_EARLY_BACKGROUND)
-			feature_key = "csnip_early_backgrounds"
+			feature_key = "early_backgrounds"
 		if(CSNIP_ADULT_BACKGROUND)
-			feature_key = "csnip_adult_backgrounds"
+			feature_key = "adult_backgrounds"
 	// format: list(/datum/character_snippet, /datum/character_snippet, etc)
 	var/list/csnip_paths = dna.features[feature_key]
 	if(!LAZYLEN(csnip_paths))
