@@ -637,6 +637,9 @@
 /obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
+"asB" = (
+/turf/open/space/basic,
+/area/station/service/hydroponics/park)
 "asF" = (
 /obj/machinery/cryopod{
 	dir = 1
@@ -6548,6 +6551,10 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron,
 /area/station/science/ordnance)
+"dCS" = (
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "dDm" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -7835,6 +7842,11 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/engineering/main)
+"eoV" = (
+/obj/structure/flora/bush/fullgrass/style_random,
+/obj/machinery/camera/autoname/directional/west,
+/turf/open/misc/grass/jungle/station,
+/area/station/service/hydroponics/park)
 "eoW" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable,
@@ -8236,11 +8248,6 @@
 	},
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/hop)
-"ezT" = (
-/obj/structure/flora/bush/fullgrass/style_random,
-/obj/machinery/camera/autoname/directional/west,
-/turf/open/misc/grass/jungle/station,
-/area/station/service/hydroponics/park)
 "eAt" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/decal/cleanable/dirt,
@@ -9957,6 +9964,13 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
 /area/station/engineering/storage/tech)
+"fwS" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "fxk" = (
 /obj/structure/flora/bush/jungle/b/style_random,
 /obj/structure/sign/departments/lawyer/directional/north,
@@ -13030,6 +13044,11 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
+"hfQ" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/medical/break_room)
 "hgt" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/security/glass{
@@ -27857,12 +27876,10 @@
 /turf/open/floor/grass,
 /area/station/hallway/secondary/entry)
 "oRZ" = (
-/obj/structure/railing{
-	dir = 1
-	},
-/obj/structure/flora/bush/flowers_yw/style_random,
-/turf/open/misc/grass/jungle/station,
-/area/station/service/hydroponics/park)
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/space/openspace,
+/area/space)
 "oSu" = (
 /obj/structure/table/reinforced,
 /obj/item/wrench,
@@ -37847,12 +37864,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
-"ubq" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/power/smes/super/full,
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
 "ubD" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
 /turf/open/floor/iron/textured,
@@ -40847,10 +40858,11 @@
 /turf/open/floor/iron,
 /area/station/maintenance/fore)
 "vFc" = (
-/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/power/smes/super/full,
 /obj/structure/cable,
-/turf/open/floor/plating,
-/area/station/medical/break_room)
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "vFr" = (
 /obj/effect/turf_decal/trimline/blue/filled/warning{
 	dir = 4
@@ -41310,11 +41322,6 @@
 /obj/structure/railing/stone,
 /turf/open/misc/grass/jungle/station,
 /area/station/service/hydroponics/park)
-"vTh" = (
-/obj/structure/cable,
-/obj/structure/lattice/catwalk,
-/turf/open/space/openspace,
-/area/space)
 "vTo" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/dark,
@@ -140375,7 +140382,7 @@ bsQ
 sSP
 rMw
 eqI
-ezT
+eoV
 aNt
 aNt
 aNt
@@ -155523,10 +155530,10 @@ gNT
 gNT
 wzv
 wzv
-vTh
-vTh
-vTh
-vFc
+oRZ
+oRZ
+oRZ
+hfQ
 ewD
 lhX
 lhX
@@ -155780,7 +155787,7 @@ gNT
 gNT
 gNT
 gNT
-vTh
+oRZ
 wzv
 wzv
 lhX
@@ -156037,7 +156044,7 @@ uFE
 pFM
 cuy
 gNT
-vTh
+oRZ
 wzv
 wzv
 wzv
@@ -156294,7 +156301,7 @@ kEa
 kEa
 vTo
 gNT
-vTh
+oRZ
 wzv
 wzv
 wzv
@@ -156549,9 +156556,9 @@ gNT
 gNT
 gNT
 bLg
-ubq
+vFc
 gNT
-vTh
+oRZ
 wzv
 wzv
 wzv
@@ -156808,7 +156815,7 @@ uNu
 qmw
 kEa
 egP
-vTh
+oRZ
 wzv
 wzv
 wzv
@@ -157063,7 +157070,7 @@ gNT
 gNT
 egP
 jFd
-ubq
+vFc
 gNT
 wzv
 wzv
@@ -214112,8 +214119,8 @@ nyc
 nyc
 nyc
 nyc
-oRZ
-rjk
+mkG
+wna
 rjk
 xoz
 ugk
@@ -214370,7 +214377,7 @@ nyc
 nyc
 nyc
 mkG
-oWz
+wna
 rjk
 rjk
 qjz
@@ -214626,9 +214633,9 @@ nyc
 nyc
 nyc
 nyc
-mkG
-xoz
-rjk
+fwS
+wna
+dCS
 ugk
 uYs
 wna
@@ -214883,9 +214890,9 @@ nyc
 nyc
 nyc
 nyc
-tIb
-ugk
-faF
+nLP
+wna
+wna
 rjk
 ami
 ojW
@@ -215140,13 +215147,13 @@ nyc
 nyc
 nyc
 nyc
-tIb
-rjk
-xoz
+fwS
+wna
+dCS
 rjk
 ugk
 ojW
-wna
+asB
 rCI
 bNq
 bNq
@@ -215656,8 +215663,8 @@ nyc
 nyc
 hWy
 rjk
-rjk
 xoz
+rjk
 faF
 wna
 ojW
