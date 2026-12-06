@@ -12108,7 +12108,7 @@
 /area/station/engineering/main)
 "gFW" = (
 /obj/machinery/status_display{
-	pixel_y = 2;
+	pixel_y = 2
 	},
 /turf/closed/wall,
 /area/station/cargo/storage)
@@ -20780,7 +20780,7 @@
 	icon_state = "tube1";
 	dir = 8
 	},
-/obj/machinery/airalarm/directional/west,
+/obj/machinery/skill_station,
 /turf/open/floor/iron,
 /area/station/common/cryopods)
 "lpa" = (
@@ -30527,6 +30527,7 @@
 /obj/machinery/vending/autodrobe{
 	shut_up = 1
 	},
+/obj/machinery/airalarm/directional/east,
 /turf/open/floor/iron,
 /area/station/common/cryopods)
 "qpt" = (
