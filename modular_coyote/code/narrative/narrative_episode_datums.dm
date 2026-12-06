@@ -30,7 +30,7 @@
 		/datum/episode_event/anomaly/easy,
 		/datum/episode_event/bitrunning_glitch,
 		// /datum/episode_event/brain_trauma,
-		/datum/episode_event/grey_tide,
+		// /datum/episode_event/grey_tide,
 		/datum/episode_event/grid_check,
 		/datum/episode_event/mass_hallucination,
 		/datum/episode_event/mice_migration,
@@ -46,44 +46,44 @@
 	var/misc_next_allowed = 0
 
 	var/event_fire_variance_min = 10 SECONDS
-	var/event_fire_variance_max = 4 MINUTES
+	var/event_fire_variance_max = 15 MINUTES
 
 	// timer things
-	var/background_cooldown_min_phase_1 = 10 MINUTES
-	var/background_cooldown_max_phase_1 = 15 MINUTES
+	var/background_cooldown_min_phase_1 = 20 MINUTES
+	var/background_cooldown_max_phase_1 = 30 MINUTES
 
-	var/background_cooldown_min_phase_2 = 7 MINUTES
-	var/background_cooldown_max_phase_2 = 10 MINUTES
+	var/background_cooldown_min_phase_2 = 20 MINUTES
+	var/background_cooldown_max_phase_2 = 30 MINUTES
 
-	var/background_cooldown_min_phase_3 = 5 MINUTES
-	var/background_cooldown_max_phase_3 = 10 MINUTES
+	var/background_cooldown_min_phase_3 = 40 MINUTES
+	var/background_cooldown_max_phase_3 = 40 MINUTES
 
-	var/background_cooldown_min_phase_4 = 4 MINUTES
-	var/background_cooldown_max_phase_4 = 7 MINUTES
+	var/background_cooldown_min_phase_4 = 20 MINUTES
+	var/background_cooldown_max_phase_4 = 20 MINUTES
 
-	var/background_cooldown_min_phase_5 = 10 MINUTES
-	var/background_cooldown_max_phase_5 = 10 MINUTES
+	var/background_cooldown_min_phase_5 = 30 MINUTES
+	var/background_cooldown_max_phase_5 = 30 MINUTES
 
 	var/background_cooldown_min_phase_6 = 20 MINUTES
 	var/background_cooldown_max_phase_6 = 25 MINUTES
 
-	var/misc_cooldown_min_phase_1 = 5 MINUTES
-	var/misc_cooldown_max_phase_1 = 10 MINUTES
+	var/misc_cooldown_min_phase_1 = 20 MINUTES
+	var/misc_cooldown_max_phase_1 = 20 MINUTES
 
-	var/misc_cooldown_min_phase_2 = 5 MINUTES
-	var/misc_cooldown_max_phase_2 = 10 MINUTES
+	var/misc_cooldown_min_phase_2 = 20 MINUTES
+	var/misc_cooldown_max_phase_2 = 20 MINUTES
 
-	var/misc_cooldown_min_phase_3 = 5 MINUTES
-	var/misc_cooldown_max_phase_3 = 10 MINUTES
+	var/misc_cooldown_min_phase_3 = 20 MINUTES
+	var/misc_cooldown_max_phase_3 = 20 MINUTES
 
-	var/misc_cooldown_min_phase_4 = 5 MINUTES
-	var/misc_cooldown_max_phase_4 = 10 MINUTES
+	var/misc_cooldown_min_phase_4 = 20 MINUTES
+	var/misc_cooldown_max_phase_4 = 20 MINUTES
 
-	var/misc_cooldown_min_phase_5 = 5 MINUTES
-	var/misc_cooldown_max_phase_5 = 10 MINUTES
+	var/misc_cooldown_min_phase_5 = 20 MINUTES
+	var/misc_cooldown_max_phase_5 = 20 MINUTES
 
-	var/misc_cooldown_min_phase_6 = 5 MINUTES
-	var/misc_cooldown_max_phase_6 = 10 MINUTES
+	var/misc_cooldown_min_phase_6 = 20 MINUTES
+	var/misc_cooldown_max_phase_6 = 20 MINUTES
 
 	/// The maximum number of main events that can occur in this episode
 	/// in case you want to pick from a number of main events
