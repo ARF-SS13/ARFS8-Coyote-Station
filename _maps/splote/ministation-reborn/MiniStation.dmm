@@ -637,9 +637,6 @@
 /obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
-"asB" = (
-/turf/open/space/basic,
-/area/station/service/hydroponics/park)
 "asF" = (
 /obj/machinery/cryopod{
 	dir = 1
@@ -6551,10 +6548,6 @@
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron,
 /area/station/science/ordnance)
-"dCS" = (
-/obj/structure/weightmachine/weightlifter,
-/turf/open/floor/stone,
-/area/station/service/hydroponics/park)
 "dDm" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -6584,6 +6577,13 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners,
 /turf/open/floor/iron/smooth,
 /area/station/engineering/main)
+"dDI" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "dDL" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -7842,11 +7842,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/engineering/main)
-"eoV" = (
-/obj/structure/flora/bush/fullgrass/style_random,
-/obj/machinery/camera/autoname/directional/west,
-/turf/open/misc/grass/jungle/station,
-/area/station/service/hydroponics/park)
 "eoW" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable,
@@ -9964,13 +9959,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
 /area/station/engineering/storage/tech)
-"fwS" = (
-/obj/structure/railing{
-	dir = 1
-	},
-/obj/structure/weightmachine/weightlifter,
-/turf/open/floor/stone,
-/area/station/service/hydroponics/park)
 "fxk" = (
 /obj/structure/flora/bush/jungle/b/style_random,
 /obj/structure/sign/departments/lawyer/directional/north,
@@ -13044,11 +13032,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
-"hfQ" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/cable,
-/turf/open/floor/plating,
-/area/station/medical/break_room)
 "hgt" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/security/glass{
@@ -24166,6 +24149,11 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/medical/chemistry)
+"mYA" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/medical/break_room)
 "mZn" = (
 /obj/structure/chair/stool,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -40858,11 +40846,9 @@
 /turf/open/floor/iron,
 /area/station/maintenance/fore)
 "vFc" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/power/smes/super/full,
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "vFr" = (
 /obj/effect/turf_decal/trimline/blue/filled/warning{
 	dir = 4
@@ -41924,6 +41910,11 @@
 /obj/machinery/holopad,
 /turf/open/floor/iron,
 /area/station/engineering/storage/tech)
+"wfO" = (
+/obj/structure/flora/bush/fullgrass/style_random,
+/obj/machinery/camera/autoname/directional/west,
+/turf/open/misc/grass/jungle/station,
+/area/station/service/hydroponics/park)
 "wfS" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/effect/spawner/structure/window,
@@ -42102,6 +42093,12 @@
 	},
 /turf/open/floor/iron/smooth,
 /area/station/engineering/main)
+"wkY" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/power/smes/super/full,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "wlj" = (
 /obj/machinery/camera/directional/south{
 	c_tag = "Surgery A";
@@ -140382,7 +140379,7 @@ bsQ
 sSP
 rMw
 eqI
-eoV
+wfO
 aNt
 aNt
 aNt
@@ -155533,7 +155530,7 @@ wzv
 oRZ
 oRZ
 oRZ
-hfQ
+mYA
 ewD
 lhX
 lhX
@@ -156556,7 +156553,7 @@ gNT
 gNT
 gNT
 bLg
-vFc
+wkY
 gNT
 oRZ
 wzv
@@ -157070,7 +157067,7 @@ gNT
 gNT
 egP
 jFd
-vFc
+wkY
 gNT
 wzv
 wzv
@@ -214633,9 +214630,9 @@ nyc
 nyc
 nyc
 nyc
-fwS
+dDI
 wna
-dCS
+vFc
 ugk
 uYs
 wna
@@ -215147,13 +215144,13 @@ nyc
 nyc
 nyc
 nyc
-fwS
+dDI
 wna
-dCS
+vFc
 rjk
 ugk
 ojW
-asB
+wna
 rCI
 bNq
 bNq
