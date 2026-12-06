@@ -289,6 +289,19 @@
 	icon_state = "mouse_brown"
 	held_state = "mouse_brown"
 
+/mob/living/basic/mouse/insuls
+	name = "mouse"
+	desc = "This cute little guy somehow got his paws on a teensy pair of insulated gloves and a teensy gas mask."
+	body_color = "graytide"
+	icon_state = "mouse_graytide"
+	held_state = "mouse_graytide"
+	cable_zap_prob = 0
+
+/mob/living/basic/mouse/insuls/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_SHOCKIMMUNE, INNATE_TRAIT)
+
+
 //TOM IS ALIVE! SQUEEEEEEEE~K :)
 /mob/living/basic/mouse/brown/tom
 	name = "Tom"
@@ -492,3 +505,5 @@
 		/datum/ai_planning_subtree/random_speech/mouse,
 		/datum/ai_planning_subtree/find_and_hunt_target/look_for_cables,
 	)
+
+

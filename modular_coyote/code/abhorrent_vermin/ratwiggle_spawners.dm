@@ -126,6 +126,7 @@
 		/mob/living/basic/mouse/brown = 10,
 		/mob/living/basic/mouse/white = 10,
 		/mob/living/basic/mouse/gray = 10,
+		/mob/living/basic/mouse/insuls = 2,
 		/mob/living/basic/mouse/brown/tom = 1,
 	)
 
