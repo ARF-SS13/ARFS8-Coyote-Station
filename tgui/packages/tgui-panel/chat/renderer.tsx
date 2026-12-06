@@ -78,23 +78,34 @@ function createReconnectedNode() {
   return node;
 }
 
+const IMAGE_RETRY_MAX_DELAY = 15000;
+
 function handleImageError(e) {
+  /** @type {HTMLImageElement} */
+  const node = e.target;
+  if (!node) {
+    return;
+  }
+  const attempts = parseInt(node.getAttribute('data-reload-n'), 10) || 0;
+  if (attempts >= IMAGE_RETRY_LIMIT) {
+    logger.error(`failed to load an image after ${attempts} attempts`);
+    return;
+  }
+  // Exponential backoff with jitter, so a burst of messages sharing one
+  // remote image (e.g. visualchat profile pics) doesn't hammer the host
+  // and get rate limited
+  const delay =
+    Math.min(IMAGE_RETRY_DELAY * 2 ** attempts, IMAGE_RETRY_MAX_DELAY) *
+    (0.75 + Math.random() * 0.5);
   setTimeout(() => {
-    /** @type {HTMLImageElement} */
-    const node = e.target;
-    if (!node) {
+    const src = (node.getAttribute('src') || '').split('#')[0];
+    if (!src) {
       return;
     }
-    const attempts = parseInt(node.getAttribute('data-reload-n'), 10) || 0;
-    if (attempts >= IMAGE_RETRY_LIMIT) {
-      logger.error(`failed to load an image after ${attempts} attempts`);
-      return;
-    }
-    const src = node.src;
-    node.src = null;
-    node.src = `${src}#${attempts}`;
-    node.setAttribute('data-reload-n', attempts + 1);
-  }, IMAGE_RETRY_DELAY);
+    node.removeAttribute('src');
+    node.setAttribute('src', `${src}#${attempts}`);
+    node.setAttribute('data-reload-n', String(attempts + 1));
+  }, delay);
 }
 
 /**
