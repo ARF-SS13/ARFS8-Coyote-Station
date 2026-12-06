@@ -168,6 +168,8 @@ export function AssembleVisualChatElement(
     >
       <img
         src={vch.pfpImageLink}
+        referrerPolicy="no-referrer"
+        decoding="async"
         style={{ ...vch.pfpImageStyle }}
         // objectFit="contain"
       />
