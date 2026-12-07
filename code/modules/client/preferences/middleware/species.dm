@@ -124,8 +124,8 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 	return spedat
 
 /proc/cmp_species_name_or_key_asc(datum/species/species1, datum/species/species2)
-	var/test1 = species1.sort_key || species1.name
-	var/test2 = species2.sort_key || species2.name
+	var/test1 = /* species1.sort_key ||  */species1.name
+	var/test2 = /* species2.sort_key ||  */species2.name
 	return sorttext(test2, test1)
 
 /datum/asset/spritesheet/species

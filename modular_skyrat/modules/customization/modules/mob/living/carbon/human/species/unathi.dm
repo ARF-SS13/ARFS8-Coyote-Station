@@ -1,9 +1,9 @@
-/datum/species/reptar
-	name = "Reptilid"
-	roundstart = TRUE
-	category = "reptar"
-	category_master = /datum/species/reptar
-	default_species = /datum/species/unathi
+// /datum/species/reptar
+// 	name = "Reptilid"
+// 	roundstart = TRUE
+// 	category = "reptar"
+// 	category_master = /datum/species/reptar
+// 	default_species = /datum/species/unathi
 
 /datum/species/unathi
 	name = "Unathi"

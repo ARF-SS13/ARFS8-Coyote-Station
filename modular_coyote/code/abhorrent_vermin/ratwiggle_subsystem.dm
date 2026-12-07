@@ -183,7 +183,7 @@ SUBSYSTEM_DEF(ratwiggle)
 	var/turf/place
 	if(prob(spawner.space_chance))
 		DEBUG_LOG("Attempting to find a space spawn location.", RW_LOGLVL_DEBUG)
-		place = find_outer_space_tile(40)
+		place = find_space_spawn() || find_outer_space_tile(40)
 		if(place)
 			DEBUG_LOG("Found a space spawn location: [place]", RW_LOGLVL_DEBUG)
 			return place

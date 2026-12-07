@@ -551,9 +551,7 @@
 	heal_time = 1 SECONDS
 	medical_mode_flags = MEDBOT_DECLARE_CRIT | MEDBOT_SPEAK_MODE | MEDBOT_SUPERSTATIONARY_MODE | MEDBOT_STATIONARY_MODE | MEDBOT_SUPERSPEAK_MODE
 	density = TRUE
-	move_force = MOVE_FORCE_OVERPOWERING
 	move_resist = MOVE_FORCE_OVERPOWERING
-	pull_force = MOVE_FORCE_OVERPOWERING
 	chatty_chance = 15
 	wait_announcements        = /datum/bark_pack/awful_medibot/wait_for_me
 	afterheal_announcements   = /datum/bark_pack/awful_medibot/finished_healing

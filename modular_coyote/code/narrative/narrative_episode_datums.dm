@@ -56,10 +56,10 @@
 	var/background_cooldown_max_phase_2 = 25 MINUTES
 
 	var/background_cooldown_min_phase_3 = 10 MINUTES
-	var/background_cooldown_max_phase_3 = 15 MINUTES
+	var/background_cooldown_max_phase_3 = 11 MINUTES
 
-	var/background_cooldown_min_phase_4 = 10 MINUTES
-	var/background_cooldown_max_phase_4 = 12 MINUTES
+	var/background_cooldown_min_phase_4 = 7 MINUTES
+	var/background_cooldown_max_phase_4 = 8 MINUTES
 
 	var/background_cooldown_min_phase_5 = 25 MINUTES
 	var/background_cooldown_max_phase_5 = 25 MINUTES
@@ -73,11 +73,11 @@
 	var/misc_cooldown_min_phase_2 = 20 MINUTES
 	var/misc_cooldown_max_phase_2 = 25 MINUTES
 
-	var/misc_cooldown_min_phase_3 = 10 MINUTES
-	var/misc_cooldown_max_phase_3 = 15 MINUTES
+	var/misc_cooldown_min_phase_3 = 5 MINUTES
+	var/misc_cooldown_max_phase_3 = 6 MINUTES
 
-	var/misc_cooldown_min_phase_4 = 10 MINUTES
-	var/misc_cooldown_max_phase_4 = 12 MINUTES
+	var/misc_cooldown_min_phase_4 = 5 MINUTES
+	var/misc_cooldown_max_phase_4 = 6 MINUTES
 
 	var/misc_cooldown_min_phase_5 = 25 MINUTES
 	var/misc_cooldown_max_phase_5 = 25 MINUTES

@@ -2,6 +2,8 @@
 /datum/episode_event/anomaly
 	event = null
 	unlock_phase = 1
+	min_cooldown = 1 MINUTES
+	max_cooldown = 2 MINUTES
 	/// what we can roll from when we want an analomolomony to happen
 	/// dont touch this
 	var/list/anomaly_rolls = list()
@@ -49,11 +51,11 @@
 			/datum/round_event_control/anomaly/anomaly_weather = 1,
 		),
 		2 = list(
-			/datum/round_event_control/anomaly/anomaly_bluespace = 2,
-			/datum/round_event_control/anomaly/anomaly_dimensional = 2,
-			/datum/round_event_control/anomaly/anomaly_ectoplasm = 2,
-			/datum/round_event_control/anomaly/anomaly_hallucination = 2,
-			/datum/round_event_control/anomaly/anomaly_weather = 2,
+			/datum/round_event_control/anomaly/anomaly_bluespace = 3,
+			/datum/round_event_control/anomaly/anomaly_dimensional = 3,
+			/datum/round_event_control/anomaly/anomaly_ectoplasm = 3,
+			/datum/round_event_control/anomaly/anomaly_hallucination = 3,
+			/datum/round_event_control/anomaly/anomaly_weather = 3,
 		),
 		3 = list(
 			/datum/round_event_control/anomaly/anomaly_bluespace = 2,

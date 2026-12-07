@@ -156,7 +156,7 @@
 	var/y = 0
 	var/list/zs = SSmapping.levels_by_trait(ZTRAIT_STATION)
 	var/turf/ok
-	var/safety = 20
+	var/safety = 100
 	while(!is_space_or_openspace(ok) && safety > 0)
 		if(prob(50))
 			x = rand(1, edge_distance)
