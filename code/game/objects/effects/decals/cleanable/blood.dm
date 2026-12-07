@@ -518,6 +518,7 @@
 	decal_reagent = /datum/reagent/consumable/liquidgibs
 	reagent_amount = 5
 	is_mopped = TRUE // probably shouldn't be, but janitor powercreep
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 	/// Do these gibs produce squishy sounds?
 	var/squishy = TRUE

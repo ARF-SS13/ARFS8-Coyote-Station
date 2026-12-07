@@ -414,8 +414,7 @@ GLOBAL_VAR_INIT(disposals_animals_spawned, 0)
 		return
 	for (var/obj/item/garbage in items_to_sweep)
 		user.transferItemToLoc(garbage, src)
-
-	items_to_sweep.Cut()
+		items_to_sweep -= garbage
 
 	update_appearance()
 	to_chat(user, span_notice("You sweep the pile of garbage into [src]."))

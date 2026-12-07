@@ -96,6 +96,16 @@
 /obj/structure/spider/stickyweb/proc/stuck_react(atom/movable/stuck_guy)
 	loc.balloon_alert(stuck_guy, "stuck in web!")
 	stuck_guy.Shake(duration = 0.1 SECONDS)
+	playsound(src, 'sound/effects/bush/crunchybushwhack1.ogg', 75, TRUE)
+	take_damage(5, BRUTE, 0, 0)
+
+/obj/structure/spider/stickyweb/pre_sweep(obj/broomer, mob/user, atom/dest, direction)
+	return SWEEP_ACTION_ACT
+
+/obj/structure/spider/stickyweb/be_swept(obj/broomer, mob/user, atom/dest, direction)
+	take_damage(5, BRUTE, 0, 0)
+	playsound(src, 'sound/effects/ice_shovel.ogg', 75, TRUE)
+	do_squish(3, 3, 0.2 SECONDS)
 
 /// Web made by geneticists, needs special handling to allow them to pass through their own webs
 /obj/structure/spider/stickyweb/genetic

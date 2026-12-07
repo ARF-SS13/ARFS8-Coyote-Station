@@ -18,6 +18,8 @@
 	var/is_mopped = TRUE
 	var/list/streak_diseases = list() // Diseases that will be spread when this decal streaks across surfaces.
 	var/obj/effect/decal/cleanable/streak_atom
+	var/action_on_sweeping = null
+	var/obj/item/become_on_sweep
 
 /obj/effect/decal/cleanable/Initialize(mapload, list/datum/disease/diseases)
 	. = ..()
@@ -78,6 +80,32 @@
 	else if (lazy_init_reagents() && merger.lazy_init_reagents())
 		merger.reagents.maximum_volume += reagents.total_volume
 		reagents.trans_to(merger, reagents.total_volume)
+
+/atom/proc/pre_sweep(obj/broomer, mob/user, atom/dest, direction)
+	return SWEEP_ACTION_IGNORE
+
+/atom/proc/be_swept(obj/broomer, mob/user, atom/dest, direction)
+	return
+
+/obj/item/be_swept(obj/broomer, mob/user, atom/dest, direction)
+	Move(dest, direction)
+
+/obj/effect/decal/cleanable/be_swept(obj/broomer, mob/user, atom/dest, direction)
+	Move(dest, direction)
+	pixel_x = rand(-8, 8)
+	pixel_y = rand(-8, 8)
+
+/obj/item/pre_sweep(obj/broomer, mob/user, atom/dest, direction)
+	if(anchored)
+		return SWEEP_ACTION_IGNORE
+	if(istype(broomer, /obj/item/pushbroom))
+		var/obj/item/pushbroom/broom = broomer
+		if(move_resist > broom.push_strength)
+			return SWEEP_ACTION_IGNORE
+	return SWEEP_ACTION_ACT
+
+/obj/effect/decal/cleanable/pre_sweep(obj/broomer, mob/user, atom/dest, direction)
+	return action_on_sweeping
 
 /// Returns reagents datum if it exists, or lazyloads one if it doesn't
 /obj/effect/decal/cleanable/proc/lazy_init_reagents()
