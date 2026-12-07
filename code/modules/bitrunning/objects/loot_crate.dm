@@ -48,28 +48,79 @@
 	. = ..()
 	spawn_loot(completion_loot)
 
-	new /obj/item/stack/ore/iron(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_IRON))
-	new /obj/item/stack/ore/glass(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_GLASS))
+	// and materials!
+	var/static/list/materials_easy = list(
+		/obj/item/stack/ore/iron = 15,
+		/obj/item/stack/ore/glass = 15,
+		/obj/item/stack/ore/silver = 5,
+		/obj/item/stack/ore/titanium = 5,
+		/obj/item/stack/ore/plasma = 5,
+		/obj/item/stack/sheet/plastic = 5,
+	)
+	var/static/list/materials_medium = list(
+		/obj/item/stack/ore/iron = 10,
+		/obj/item/stack/ore/glass = 10,
+		/obj/item/stack/sheet/plastic = 15,
+		/obj/item/stack/ore/silver = 15,
+		/obj/item/stack/ore/titanium = 15,
+		/obj/item/stack/ore/plasma = 15,
+	)
+	var/static/list/materials_hard = list(
+		/obj/item/stack/ore/iron = 5,
+		/obj/item/stack/ore/glass = 5,
+		/obj/item/stack/ore/silver = 10,
+		/obj/item/stack/ore/titanium = 10,
+		/obj/item/stack/ore/plasma = 10,
+		/obj/item/stack/ore/gold = 25,
+		/obj/item/stack/ore/uranium = 25,
+		/obj/item/stack/ore/diamond = 2,
+		/obj/item/stack/ore/bluespace_crystal = 2,
+	)
+	var/static/list/materials_extreme = list(
+		/obj/item/stack/ore/bananium = 50,
+		/obj/item/stack/sheet/mineral/mythril = 50,
+		/obj/item/stack/sheet/mineral/abductor = 50,
+	)
+	var/list/we_get = materials_easy.Copy()
+	if(reward_points >= BITRUNNER_REWARD_LOW)
+		counterlist_combine(we_get, materials_medium)
+	if(reward_points >= BITRUNNER_REWARD_MEDIUM)
+		counterlist_combine(we_get, materials_hard)
+	if(reward_points >= BITRUNNER_REWARD_HIGH)
+		counterlist_combine(we_get, materials_extreme)
+	if(reward_points >= BITRUNNER_REWARD_EXTREME)
+		counterlist_combine(we_get, materials_extreme)
 
-	if(reward_points > 1)
-		new /obj/item/stack/ore/silver(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_SILVER))
-		new /obj/item/stack/ore/titanium(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_TITANIUM))
+	for(var/obj/item/stack/ore/ore_type as anything in we_get)
+		var/amount = we_get[ore_type]
+		if(amount <= 0)
+			continue
+		amount = rand(amount * 0.5, amount * 1.1) * rewards_multiplier
+		new ore_type(src, amount)
 
-	if(reward_points > 2)
-		new /obj/item/stack/ore/plasma(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_PLASMA))
-		new /obj/item/stack/ore/gold(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_GOLD))
-		new /obj/item/stack/ore/uranium(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_URANIUM))
+	// new /obj/item/stack/ore/iron(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_IRON))
+	// new /obj/item/stack/ore/glass(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_GLASS))
 
-	if(reward_points > 3)
-		new /obj/item/stack/ore/diamond(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_DIAMOND))
-		new /obj/item/stack/ore/bluespace_crystal(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_BLUESPACE_CRYSTAL))
+	// if(reward_points > 1)
+	// 	new /obj/item/stack/ore/silver(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_SILVER))
+	// 	new /obj/item/stack/ore/titanium(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_TITANIUM))
+
+	// if(reward_points > 2)
+	// 	new /obj/item/stack/ore/plasma(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_PLASMA))
+	// 	new /obj/item/stack/ore/gold(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_GOLD))
+	// 	new /obj/item/stack/ore/uranium(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_URANIUM))
+
+	// if(reward_points > 3)
+	// 	new /obj/item/stack/ore/diamond(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_DIAMOND))
+	// 	new /obj/item/stack/ore/bluespace_crystal(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_BLUESPACE_CRYSTAL))
 
 /// Handles generating random numbers & calculating loot totals
 /obj/structure/closet/crate/secure/bitrunning/decrypted/proc/calculate_loot(reward_points, rewards_multiplier, ore_multiplier)
 	PRIVATE_PROC(TRUE)
 
 	var/base = rewards_multiplier + reward_points
-	var/random_sum = (rand() + 0.5) * base
+	var/random_sum = (rand(1,3)) * base
+	// yeah lemme just
 	return max(ROUND_UP(random_sum * ore_multiplier), 1)
 
 /// Handles spawning completion loot. This tries to handle bad flat and assoc lists

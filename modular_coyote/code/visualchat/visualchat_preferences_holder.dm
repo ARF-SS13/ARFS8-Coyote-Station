@@ -138,7 +138,7 @@
 	return FALSE
 
 /datum/vc_preference_holder/proc/set_differentiator_value()
-	var/seed = "[parent_manager.owner_ckey]_[slot]_[kind]_[parent_manager.chatman_data["favorite_shark"]]_[SSvisualchat.debug_seed_offsetter]"
+	var/seed = "[world.realtime]-[parent_manager.owner_ckey]_[slot]_[kind]_[parent_manager.chatman_data["favorite_shark"]]_[SSvisualchat.debug_seed_offsetter]"
 	var/h = 0
 	var/s = 0
 	var/v = 0

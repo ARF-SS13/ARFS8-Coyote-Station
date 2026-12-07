@@ -58,6 +58,7 @@ export function VCGetTooltip(category: VCTT, extrastuff: any): React.ReactNode {
           <p>{`Its gotta be a full url!`}</p>
           <p>{`Valid hosts are:`}</p>
           <p>{`- catbox.moe`}</p>
+          <p>{`- gyazo.com`}</p>
           <p>{`- f-list.net`}</p>
         </>,
       );
