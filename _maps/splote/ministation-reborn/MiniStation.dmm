@@ -718,14 +718,6 @@
 	color = "#BBBBBB"
 	},
 /area/station/service/chapel)
-"avL" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/curtain/cloth/fancy/mechanical{
-	name = "curtains";
-	id = "interlink_cabin_curtains_5"
-	},
-/turf/open/floor/plating,
-/area/station/commons/dorms/room4)
 "avO" = (
 /obj/effect/turf_decal/trimline/yellow/filled/corner{
 	dir = 4
@@ -1026,6 +1018,14 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
+"aFm" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/curtain/cloth/fancy/mechanical{
+	name = "curtains";
+	id = "interlink_cabin_curtains_5"
+	},
+/turf/open/floor/plating,
+/area/station/commons/dorms/room3)
 "aFo" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
@@ -2629,19 +2629,6 @@
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
-"bwF" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 9
-	},
-/obj/machinery/disposal/bin,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "bwR" = (
 /obj/structure/window/spawner/directional/east,
 /obj/structure/sign/poster/contraband/eat/directional/east,
@@ -3958,10 +3945,6 @@
 	},
 /turf/open/floor/plating/airless,
 /area/station/science/ordnance/bomb)
-"ceI" = (
-/obj/machinery/door/firedoor,
-/turf/open/floor/stone,
-/area/station/commons/fitness/recreation)
 "ceK" = (
 /obj/machinery/meter,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange,
@@ -4748,8 +4731,9 @@
 /turf/open/floor/iron/dark/small,
 /area/station/science/robotics/lab)
 "cCk" = (
-/obj/machinery/door/window/brigdoor/left/directional/east{
-	req_access = list("xenobiology")
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
 /obj/structure/cable,
 /turf/open/floor/engine,
@@ -7565,19 +7549,6 @@
 	},
 /turf/open/floor/wood/parquet,
 /area/station/command/heads_quarters/qm)
-"efg" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 6
-	},
-/obj/machinery/disposal/bin,
-/obj/structure/disposalpipe/trunk{
-	dir = 4
-	},
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "efr" = (
 /turf/open/floor/plating,
 /area/station/engineering/power_station/upper/tertiary)
@@ -8222,20 +8193,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
-"exC" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 5
-	},
-/obj/machinery/light{
-	icon_state = "tube1";
-	dir = 4
-	},
-/obj/structure/table/reinforced,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "exR" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/white,
@@ -9392,6 +9349,15 @@
 /obj/machinery/air_sensor/mix_tank,
 /turf/open/floor/engine/vacuum,
 /area/station/engineering/atmos)
+"fie" = (
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 1
+	},
+/obj/machinery/camera/autoname/directional/north,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "fij" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -9571,9 +9537,19 @@
 /turf/open/floor/iron/dark/textured,
 /area/station/science/genetics)
 "fmu" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/structure/window/reinforced/spawner/directional/east,
-/turf/open/floor/engine/airless,
+/obj/machinery/door/window/brigdoor/left/directional/west{
+	req_access = list("xenobiology")
+	},
+/obj/machinery/door/window/brigdoor/left/directional/east{
+	req_access = list("xenobiology")
+	},
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 8
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/white,
 /area/station/science/xenobiology)
 "fmy" = (
 /obj/structure/bookcase/random/reference,
@@ -10085,12 +10061,6 @@
 	},
 /turf/open/floor/wood/parquet,
 /area/station/commons/dorms/room3)
-"fzd" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/power/smes/super/full,
-/obj/structure/cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
 "fAn" = (
 /obj/structure/chair/comfy/brown{
 	buildstackamount = 0;
@@ -12622,15 +12592,6 @@
 	},
 /turf/open/floor/wood/tile,
 /area/station/service/hydroponics/park)
-"gRv" = (
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 1
-	},
-/obj/machinery/camera/autoname/directional/north,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "gRy" = (
 /obj/machinery/atmospherics/components/unary/portables_connector,
 /turf/open/floor/iron/textured,
@@ -13099,6 +13060,14 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig)
+"hgF" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/curtain/cloth/fancy/mechanical{
+	name = "curtains";
+	id = "interlink_cabin_curtains_5"
+	},
+/turf/open/floor/plating,
+/area/station/commons/dorms/room1)
 "hgU" = (
 /obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tile/yellow/full,
@@ -14146,6 +14115,14 @@
 "hIG" = (
 /turf/open/floor/iron/white,
 /area/station/medical/storage)
+"hIP" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/curtain/cloth/fancy/mechanical{
+	name = "curtains";
+	id = "interlink_cabin_curtains_5"
+	},
+/turf/open/floor/plating,
+/area/station/commons/dorms/room4)
 "hIS" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
@@ -14224,14 +14201,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
-"hMr" = (
-/obj/machinery/door/window/left/directional/west{
-	name = "Containment Cell";
-	req_access = list("xenobiology")
-	},
-/obj/structure/cable,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "hMB" = (
 /obj/structure/railing{
 	dir = 10
@@ -14570,6 +14539,11 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2,
 /turf/open/floor/iron,
 /area/station/science/ordnance)
+"hVx" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/medical/break_room)
 "hVG" = (
 /obj/machinery/duct,
 /turf/open/floor/stone,
@@ -15046,6 +15020,11 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/medical/break_room)
+"ifj" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/window/reinforced/spawner/directional/east,
+/turf/open/floor/engine/airless,
+/area/station/science/xenobiology)
 "ifr" = (
 /obj/structure/table,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -15183,14 +15162,6 @@
 /obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron,
 /area/station/medical/virology)
-"ijQ" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/curtain/cloth/fancy/mechanical{
-	name = "curtains";
-	id = "interlink_cabin_curtains_5"
-	},
-/turf/open/floor/plating,
-/area/station/commons/dorms/room2)
 "ikf" = (
 /obj/structure/closet/l3closet/virology,
 /obj/effect/turf_decal/stripes/line{
@@ -15235,15 +15206,10 @@
 /turf/open/floor/iron/white,
 /area/station/medical/storage)
 "ilc" = (
-/obj/structure/table/reinforced,
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 10
-	},
-/obj/structure/window/reinforced/spawner/directional/north,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
+/obj/structure/flora/bush/fullgrass/style_random,
+/obj/machinery/camera/autoname/directional/west,
+/turf/open/misc/grass/jungle/station,
+/area/station/service/hydroponics/park)
 "ilw" = (
 /turf/closed/wall,
 /area/station/commons/dorms/room2)
@@ -15581,6 +15547,12 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
 /area/station/engineering/storage/tech)
+"iyT" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/power/smes/super/full,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "izc" = (
 /obj/structure/bed/double,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -15980,21 +15952,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/station/medical/break_room)
-"iJD" = (
-/obj/machinery/door/window/brigdoor/left/directional/west{
-	req_access = list("xenobiology")
-	},
-/obj/machinery/door/window/brigdoor/left/directional/east{
-	req_access = list("xenobiology")
-	},
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 4
-	},
-/obj/structure/cable,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "iJE" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible,
 /turf/open/floor/iron/textured,
@@ -19092,15 +19049,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange,
 /turf/open/floor/plating,
 /area/station/maintenance/disposal/incinerator)
-"kqj" = (
-/obj/effect/turf_decal/trimline/purple/filled/corner{
-	color = "#6a3182";
-	alpha = 160;
-	dir = 4
-	},
-/obj/structure/cable,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "kqH" = (
 /obj/structure/closet/crate/mod,
 /obj/effect/turf_decal/trimline/purple/filled/line{
@@ -21169,14 +21117,6 @@
 	dir = 1
 	},
 /area/station/service/chapel)
-"lyx" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "lyG" = (
 /obj/machinery/holopad,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -21719,12 +21659,15 @@
 /turf/closed/wall,
 /area/station/service/hydroponics/park)
 "lPz" = (
-/obj/structure/railing{
-	dir = 1
+/obj/structure/table/reinforced,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 10
 	},
-/obj/structure/weightmachine/weightlifter,
-/turf/open/floor/stone,
-/area/station/service/hydroponics/park)
+/obj/structure/window/reinforced/spawner/directional/north,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "lPB" = (
 /turf/closed/wall,
 /area/station/service/theater)
@@ -24688,14 +24631,12 @@
 /turf/open/floor/iron,
 /area/station/medical/medbay/lobby)
 "nmm" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 10
+/obj/machinery/door/window/left/directional/west{
+	name = "Containment Cell";
+	req_access = list("xenobiology")
 	},
-/obj/structure/table/reinforced,
-/turf/open/floor/iron/white,
+/obj/structure/cable,
+/turf/open/floor/engine,
 /area/station/science/xenobiology)
 "nmN" = (
 /obj/effect/turf_decal/tile/red/real_red/fourcorners,
@@ -25205,6 +25146,12 @@
 	color = "#BBBBBB"
 	},
 /area/station/service/chapel)
+"nzn" = (
+/obj/effect/turf_decal/siding/dark,
+/obj/machinery/light,
+/obj/machinery/airalarm/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/station/command/eva)
 "nzB" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -25531,11 +25478,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/hidden/layer4,
 /turf/open/floor/plating,
 /area/station/maintenance/solars/port/aft)
-"nHw" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/cable,
-/turf/open/floor/plating,
-/area/station/medical/break_room)
 "nHE" = (
 /obj/machinery/portable_atmospherics/scrubber,
 /obj/effect/turf_decal/bot,
@@ -26823,8 +26765,18 @@
 /turf/open/floor/plating,
 /area/station/engineering/power_station/upper/tertiary)
 "oiX" = (
-/turf/closed/wall,
-/area/station/command/eva)
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 9
+	},
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "oiY" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -27766,6 +27718,10 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
+"oOF" = (
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "oOM" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -27939,9 +27895,11 @@
 /turf/open/floor/grass,
 /area/station/hallway/secondary/entry)
 "oRZ" = (
-/obj/structure/flora/bush/fullgrass/style_random,
-/obj/machinery/camera/autoname/directional/west,
-/turf/open/misc/grass/jungle/station,
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/structure/weightmachine/weightlifter,
+/turf/open/floor/stone,
 /area/station/service/hydroponics/park)
 "oSu" = (
 /obj/structure/table/reinforced,
@@ -27963,14 +27921,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/science/ordnance)
-"oSD" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/curtain/cloth/fancy/mechanical{
-	name = "curtains";
-	id = "interlink_cabin_curtains_5"
-	},
-/turf/open/floor/plating,
-/area/station/commons/dorms/room3)
 "oSI" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/cable,
@@ -28017,6 +27967,13 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
+"oUl" = (
+/obj/machinery/door/window/brigdoor/left/directional/east{
+	req_access = list("xenobiology")
+	},
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "oUy" = (
 /obj/structure/table/glass,
 /obj/item/xenoarch/hammer/cm10,
@@ -28093,11 +28050,6 @@
 	},
 /turf/open/floor/engine,
 /area/station/engineering/atmos/hfr_room)
-"oWE" = (
-/obj/structure/table,
-/obj/machinery/processor/slime,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "oXf" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
@@ -29492,6 +29444,20 @@
 /obj/effect/landmark/event_spawn,
 /turf/open/floor/iron/smooth,
 /area/station/engineering/engine_smes)
+"pIw" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 5
+	},
+/obj/machinery/light{
+	icon_state = "tube1";
+	dir = 4
+	},
+/obj/structure/table/reinforced,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "pIQ" = (
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/directional/south,
@@ -30363,6 +30329,16 @@
 	dir = 1
 	},
 /area/station/security/courtroom)
+"qil" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 10
+	},
+/obj/structure/table/reinforced,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "qim" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -30490,6 +30466,14 @@
 /obj/machinery/duct,
 /turf/open/floor/iron/dark/textured,
 /area/station/science/genetics)
+"qlQ" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/curtain/cloth/fancy/mechanical{
+	name = "curtains";
+	id = "interlink_cabin_curtains_5"
+	},
+/turf/open/floor/plating,
+/area/station/commons/dorms/room2)
 "qlV" = (
 /obj/machinery/light/warm/directional/west,
 /obj/effect/turf_decal/siding/wood{
@@ -30619,14 +30603,6 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/fore)
 "qoC" = (
-/obj/effect/turf_decal/trimline/purple/filled/corner{
-	color = "#6a3182";
-	alpha = 160
-	},
-/obj/structure/cable,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
-"qoF" = (
 /obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/engine/airless,
 /area/station/science/xenobiology)
@@ -31010,6 +30986,19 @@
 /obj/structure/chess/whiteknight,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
+"qwn" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 6
+	},
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
+	dir = 4
+	},
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "qwo" = (
 /obj/machinery/door/firedoor/heavy,
 /turf/open/floor/iron/dark,
@@ -33664,12 +33653,6 @@
 	},
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
-"rPH" = (
-/obj/effect/turf_decal/siding/dark,
-/obj/machinery/light,
-/obj/machinery/airalarm/directional/south,
-/turf/open/floor/iron/dark/smooth_large,
-/area/station/command/eva)
 "rPI" = (
 /obj/effect/turf_decal/trimline/red/filled/corner{
 	dir = 8
@@ -35677,17 +35660,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/command/bridge)
 "sVH" = (
-/obj/structure/disposalpipe/segment,
-/obj/item/storage/part_replacer,
-/obj/item/storage/box/stockparts/basic,
-/obj/item/storage/box/stockparts/basic{
-	pixel_y = -5
-	},
-/obj/structure/table/reinforced,
-/obj/effect/turf_decal/siding/dark{
-	dir = 9
-	},
-/turf/open/floor/iron/dark/smooth_large,
+/turf/closed/wall,
 /area/station/command/eva)
 "sWg" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
@@ -36308,6 +36281,14 @@
 /obj/structure/rack,
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
+"tmV" = (
+/obj/effect/turf_decal/trimline/purple/filled/corner{
+	color = "#6a3182";
+	alpha = 160;
+	dir = 1
+	},
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "tmW" = (
 /obj/effect/turf_decal/tile/purple/opposingcorners{
 	dir = 4
@@ -36856,10 +36837,6 @@
 /obj/machinery/status_display/evac,
 /turf/closed/wall,
 /area/station/tcommsat/computer)
-"tAC" = (
-/obj/structure/weightmachine/weightlifter,
-/turf/open/floor/stone,
-/area/station/service/hydroponics/park)
 "tAO" = (
 /obj/machinery/door/window/brigdoor/right/directional/west{
 	req_access = list("ai_upload");
@@ -37658,6 +37635,11 @@
 /obj/machinery/camera/autoname/directional/north,
 /turf/open/floor/iron,
 /area/station/hallway/primary/fore)
+"tQK" = (
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/space/openspace,
+/area/space)
 "tQS" = (
 /obj/machinery/holopad,
 /turf/open/floor/iron/white,
@@ -40182,6 +40164,15 @@
 /obj/effect/landmark/start/chaplain,
 /turf/open/floor/wood/large,
 /area/station/service/chapel)
+"vkZ" = (
+/obj/effect/turf_decal/trimline/purple/filled/corner{
+	color = "#6a3182";
+	alpha = 160;
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "vla" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
 /obj/machinery/meter,
@@ -40381,6 +40372,21 @@
 /obj/machinery/meter,
 /turf/closed/wall/r_wall,
 /area/station/engineering/atmos)
+"voM" = (
+/obj/machinery/door/window/brigdoor/left/directional/west{
+	req_access = list("xenobiology")
+	},
+/obj/machinery/door/window/brigdoor/left/directional/east{
+	req_access = list("xenobiology")
+	},
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	alpha = 160;
+	color = "#6a3182";
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "vpb" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -40497,6 +40503,14 @@
 /obj/structure/flora/bush/sunny/style_random,
 /turf/open/floor/grass,
 /area/station/science/genetics)
+"vsn" = (
+/obj/effect/turf_decal/trimline/purple/filled/corner{
+	color = "#6a3182";
+	alpha = 160
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "vsw" = (
 /obj/machinery/light{
 	icon_state = "tube1";
@@ -40705,6 +40719,10 @@
 "vxk" = (
 /turf/open/floor/iron/dark,
 /area/mine/xenoarch/science/xenoarch)
+"vxm" = (
+/obj/machinery/door/firedoor,
+/turf/open/floor/stone,
+/area/station/commons/fitness/recreation)
 "vxN" = (
 /turf/closed/wall/r_wall,
 /area/station/hallway/primary/aft)
@@ -40960,10 +40978,10 @@
 /turf/open/floor/iron,
 /area/station/maintenance/fore)
 "vFc" = (
-/obj/structure/cable,
-/obj/structure/lattice/catwalk,
-/turf/open/space/openspace,
-/area/space)
+/obj/structure/table,
+/obj/machinery/processor/slime,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "vFr" = (
 /obj/effect/turf_decal/trimline/blue/filled/warning{
 	dir = 4
@@ -42563,14 +42581,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/command/bridge)
-"wtl" = (
-/obj/effect/turf_decal/trimline/purple/filled/corner{
-	color = "#6a3182";
-	alpha = 160;
-	dir = 1
-	},
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "wts" = (
 /obj/structure/chair/sofa/bench/tram/right{
 	dir = 1
@@ -42917,11 +42927,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/engineering/atmos)
-"wEc" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/cable,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "wEz" = (
 /obj/structure/window/spawner/directional/east{
 	opacity = 1
@@ -43124,6 +43129,19 @@
 /obj/effect/landmark/navigate_destination/sauna,
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
+"wMW" = (
+/obj/structure/disposalpipe/segment,
+/obj/item/storage/part_replacer,
+/obj/item/storage/box/stockparts/basic,
+/obj/item/storage/box/stockparts/basic{
+	pixel_y = -5
+	},
+/obj/structure/table/reinforced,
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/station/command/eva)
 "wMZ" = (
 /obj/effect/spawner/liquids_spawner/shoulders,
 /obj/structure/flora/bush/stalky/style_random,
@@ -43495,21 +43513,6 @@
 	},
 /turf/open/floor/engine/vacuum,
 /area/station/science/ordnance/burnchamber)
-"wYx" = (
-/obj/machinery/door/window/brigdoor/left/directional/west{
-	req_access = list("xenobiology")
-	},
-/obj/machinery/door/window/brigdoor/left/directional/east{
-	req_access = list("xenobiology")
-	},
-/obj/effect/turf_decal/trimline/purple/filled/line{
-	alpha = 160;
-	color = "#6a3182";
-	dir = 8
-	},
-/obj/structure/cable,
-/turf/open/floor/iron/white,
-/area/station/science/xenobiology)
 "wYP" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
@@ -44087,12 +44090,9 @@
 /area/station/maintenance/starboard/upper)
 "xpB" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/curtain/cloth/fancy/mechanical{
-	name = "curtains";
-	id = "interlink_cabin_curtains_5"
-	},
-/turf/open/floor/plating,
-/area/station/commons/dorms/room1)
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "xpL" = (
 /obj/structure/sign/directions/arrival/directional/west{
 	dir = 2
@@ -79305,14 +79305,14 @@ hJX
 ayK
 lEN
 wPL
-oiX
-oiX
-oiX
-oiX
-oiX
-oiX
-oiX
-oiX
+sVH
+sVH
+sVH
+sVH
+sVH
+sVH
+sVH
+sVH
 bBg
 siL
 nhG
@@ -79563,13 +79563,13 @@ ayK
 lEN
 wPL
 kdU
-sVH
+wMW
 hmU
 gqT
 plq
 sDa
 gcX
-oiX
+sVH
 iMj
 ckt
 iMp
@@ -79825,11 +79825,11 @@ efJ
 xFn
 xFn
 ejR
-rPH
-oiX
-oiX
-oiX
-oiX
+nzn
+sVH
+sVH
+sVH
+sVH
 odd
 aIY
 eYg
@@ -80333,7 +80333,7 @@ hJX
 ayK
 lEN
 wPL
-oiX
+sVH
 pEW
 nQA
 bUX
@@ -81361,13 +81361,13 @@ hJX
 pDd
 lEN
 wPL
-oiX
-oiX
-oiX
-oiX
-oiX
-oiX
-oiX
+sVH
+sVH
+sVH
+sVH
+sVH
+sVH
+sVH
 mey
 yaL
 nPu
@@ -84938,9 +84938,9 @@ eci
 oco
 oco
 dEB
-lyx
-hMr
-wEc
+cCk
+nmm
+xpB
 dEB
 pOb
 qpt
@@ -85195,17 +85195,17 @@ nDz
 wjd
 dmV
 sFF
-bwF
-wYx
-nmm
+oiX
+fmu
+qil
 dEB
 xgl
 qmr
-ilc
+lPz
 niM
 xgl
 qmr
-ilc
+lPz
 dEB
 dEB
 dvj
@@ -85452,11 +85452,11 @@ wjd
 wjd
 dmV
 sFF
-gRv
+fie
 rbg
 ibm
 uzL
-wtl
+tmV
 rbg
 ibm
 uzL
@@ -85711,9 +85711,9 @@ oco
 sFF
 upQ
 rbg
-qoC
+vsn
 mgZ
-kqj
+vkZ
 rbg
 mea
 fdM
@@ -85966,14 +85966,14 @@ wjd
 wjd
 oco
 sFF
-exC
-iJD
-efg
+pIw
+voM
+qwn
 dEB
 kGR
 dZH
 sNr
-oWE
+vFc
 lBQ
 qML
 iWy
@@ -86223,9 +86223,9 @@ dmV
 dmV
 dmV
 dEB
-wEc
+xpB
+oUl
 cCk
-lyx
 dEB
 bRj
 eNc
@@ -87516,9 +87516,9 @@ wjd
 wjd
 wjd
 wjd
-fmu
-qoF
-qoF
+ifj
+qoC
+qoC
 llZ
 tlm
 rMN
@@ -137648,7 +137648,7 @@ uUQ
 oIr
 mKs
 uFZ
-xpB
+hgF
 qjz
 wna
 rHW
@@ -139447,7 +139447,7 @@ ilw
 sED
 nfK
 wmw
-ijQ
+qlQ
 qjz
 wna
 rHW
@@ -140499,7 +140499,7 @@ bsQ
 sSP
 rMw
 eqI
-oRZ
+ilc
 aNt
 aNt
 aNt
@@ -149445,8 +149445,8 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 sfC
 jbr
 ksu
@@ -149702,8 +149702,8 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 sfC
 jbr
 ksu
@@ -149959,8 +149959,8 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 sfC
 jbr
 ksu
@@ -150216,8 +150216,8 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 sfC
 jbr
 ksu
@@ -150473,8 +150473,8 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 sfC
 jbr
 fXp
@@ -150730,9 +150730,9 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
-wzv
+vhx
+vhx
+vhx
 qEv
 uCN
 qEv
@@ -152015,10 +152015,10 @@ nAL
 nAL
 nAL
 nAL
-nAL
-nAL
-nAL
-nAL
+vhx
+vhx
+vhx
+vhx
 rCI
 kwR
 xvf
@@ -152272,10 +152272,10 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
-wzv
-wzv
+vhx
+vhx
+vhx
+vhx
 rCI
 ayJ
 rCI
@@ -152529,10 +152529,10 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
-wzv
-wzv
+vhx
+vhx
+vhx
+vhx
 rwb
 fSS
 rCI
@@ -152786,10 +152786,10 @@ wzv
 wzv
 wzv
 wzv
-wzv
-wzv
-wzv
-wzv
+vhx
+vhx
+vhx
+vhx
 rCI
 yiK
 rCI
@@ -153052,8 +153052,8 @@ bar
 wzv
 wzv
 wzv
-wzv
-wzv
+vhx
+vhx
 qzq
 urp
 eOh
@@ -155647,10 +155647,10 @@ gNT
 gNT
 wzv
 wzv
-vFc
-vFc
-vFc
-nHw
+tQK
+tQK
+tQK
+hVx
 ewD
 lhX
 lhX
@@ -155904,7 +155904,7 @@ gNT
 gNT
 gNT
 gNT
-vFc
+tQK
 wzv
 wzv
 lhX
@@ -156161,7 +156161,7 @@ uFE
 pFM
 cuy
 gNT
-vFc
+tQK
 wzv
 wzv
 wzv
@@ -156418,7 +156418,7 @@ kEa
 kEa
 vTo
 gNT
-vFc
+tQK
 wzv
 wzv
 wzv
@@ -156673,9 +156673,9 @@ gNT
 gNT
 gNT
 bLg
-fzd
+iyT
 gNT
-vFc
+tQK
 wzv
 wzv
 wzv
@@ -156932,7 +156932,7 @@ uNu
 qmw
 kEa
 egP
-vFc
+tQK
 wzv
 wzv
 wzv
@@ -157187,7 +157187,7 @@ gNT
 gNT
 egP
 jFd
-fzd
+iyT
 gNT
 wzv
 wzv
@@ -202670,7 +202670,7 @@ dXZ
 msR
 qCV
 gSo
-oSD
+aFm
 eLH
 qmZ
 qmZ
@@ -204983,7 +204983,7 @@ ugG
 hDV
 lMq
 lbC
-avL
+hIP
 wna
 hjs
 jJZ
@@ -213496,7 +213496,7 @@ ojW
 ojW
 ojW
 ojW
-ceI
+vxm
 jHn
 sBF
 jHn
@@ -214750,9 +214750,9 @@ nyc
 nyc
 nyc
 nyc
-lPz
+oRZ
 wna
-tAC
+oOF
 ugk
 uYs
 wna
@@ -215264,9 +215264,9 @@ nyc
 nyc
 nyc
 nyc
-lPz
+oRZ
 wna
-tAC
+oOF
 rjk
 ugk
 ojW
