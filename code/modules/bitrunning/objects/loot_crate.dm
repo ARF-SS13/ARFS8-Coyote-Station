@@ -58,16 +58,12 @@
 		/obj/item/stack/sheet/plastic = 5,
 	)
 	var/static/list/materials_medium = list(
-		/obj/item/stack/ore/iron = 10,
-		/obj/item/stack/ore/glass = 10,
 		/obj/item/stack/sheet/plastic = 15,
 		/obj/item/stack/ore/silver = 15,
 		/obj/item/stack/ore/titanium = 15,
 		/obj/item/stack/ore/plasma = 15,
 	)
 	var/static/list/materials_hard = list(
-		/obj/item/stack/ore/iron = 5,
-		/obj/item/stack/ore/glass = 5,
 		/obj/item/stack/ore/silver = 10,
 		/obj/item/stack/ore/titanium = 10,
 		/obj/item/stack/ore/plasma = 10,
@@ -77,9 +73,12 @@
 		/obj/item/stack/ore/bluespace_crystal = 2,
 	)
 	var/static/list/materials_extreme = list(
-		/obj/item/stack/ore/bananium = 50,
-		/obj/item/stack/sheet/mineral/mythril = 50,
-		/obj/item/stack/sheet/mineral/abductor = 50,
+		/obj/item/stack/ore/bananium = 10,
+		/obj/item/stack/sheet/mineral/abductor = 10,
+		/obj/item/stack/sheet/cobolterium = 50,
+		/obj/item/stack/sheet/copporcitite = 50,
+		/obj/item/stack/sheet/tinumium = 50,
+		/obj/item/stack/sheet/brussite = 50,
 	)
 	var/list/we_get = materials_easy.Copy()
 	if(reward_points >= BITRUNNER_REWARD_LOW)
