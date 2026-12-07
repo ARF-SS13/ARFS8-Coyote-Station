@@ -118,6 +118,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/penis/human
 	icon_state = "human"
@@ -191,6 +192,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/testicles/pair
 	name = "Pair"
@@ -218,6 +220,7 @@
 	icon_state = "none"
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/vagina/human
 	icon_state = "human"
@@ -293,6 +296,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/womb/normal
 	icon_state = "none"
@@ -309,6 +313,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/anus/normal
 	icon_state = "anus"
@@ -331,6 +336,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	factual = FALSE
 	color_src = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/genital/breasts/pair
 	icon_state = "pair"

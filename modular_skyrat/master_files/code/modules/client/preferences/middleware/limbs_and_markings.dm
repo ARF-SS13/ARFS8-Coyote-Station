@@ -298,6 +298,7 @@
 		else
 			chosen_augment = LIMBS_DEFAULT_NAME
 		var/list/choices = GLOB.body_markings_per_limb[limb].Copy()
+		choices = sort_list(choices)
 		if (!allow_mismatched_parts)
 			for (var/name in choices)
 				var/datum/body_marking/marking = GLOB.body_markings[name]

@@ -14,6 +14,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/frills/divinity
 	name = "Divinity"
