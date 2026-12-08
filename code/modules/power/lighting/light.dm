@@ -455,7 +455,7 @@
 	adjust_overload_soundloop()
 	adjust_overload_filter()
 	adjust_overload_color()
-	inflict_overload_heat()
+	// inflict_overload_heat()
 	return TRUE
 
 /obj/machinery/light/proc/start_overload()
