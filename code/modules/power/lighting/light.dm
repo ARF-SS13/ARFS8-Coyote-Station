@@ -467,7 +467,7 @@
 	overload_coefficient = 1
 	adjust_overload_brightness()
 	adjust_overload_filter()
-	inflict_overload_heat()
+	// inflict_overload_heat()
 	adjust_overload_energy()
 	update(trigger = FALSE, play_sound = FALSE)
 	if(!loop)
