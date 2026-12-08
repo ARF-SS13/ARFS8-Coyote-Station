@@ -35,13 +35,17 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 	. = ..()
 	if(SSticker.HasRoundStarted())
 		return
-	var/time_remaining = SSticker.GetTimeLeft()
-	if(time_remaining > 0)
-		. += "Time To Start: [round(time_remaining/10)]s"
-	else if(time_remaining == -10)
-		. += "Time To Start: DELAYED"
+	if(GLOB.ultra_hardcore_lockdown.locked)
+		. += "Ultra Hardcore Lockdown: ACTIVE"
+		. += "Reason: [GLOB.ultra_hardcore_lockdown.why]"
 	else
-		. += "Time To Start: SOON"
+		var/time_remaining = SSticker.GetTimeLeft()
+		if(time_remaining > 0)
+			. += "Time To Start: [round(time_remaining/10)]s"
+		else if(time_remaining == -10)
+			. += "Time To Start: DELAYED"
+		else
+			. += "Time To Start: SOON"
 
 	. += "Players: [LAZYLEN(GLOB.clients)]"
 	. += "Players Ready: [SSticker.totalPlayersReady]"
