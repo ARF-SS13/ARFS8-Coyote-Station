@@ -53,13 +53,18 @@
 		return patch_up_suit(user, I)
 
 /obj/item/clothing/suit/space/emergency/process()
+	if(torn)
+		return
+	if(IS_WITHIN_TOLERANCE(suit_health, suit_health_max, 10))
+		return
 	if(!ismob(loc))
 		return
 	var/turf/here = get_turf(src)
 	if(!here)
 		return
 	if(is_space_or_openspace(here))
-		if(prob(30))
+		var/percent_damaged = suit_health_max > 0 ? (suit_health_max - suit_health) / suit_health_max * 100 : 0
+		if(prob(percent_damaged / 3))
 			damage_suit(loc, 1, BRUTE, 0)
 
 /obj/item/clothing/suit/space/emergency/proc/user_damaged(datum/source, damage, damagetype, def_zone)

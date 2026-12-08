@@ -248,3 +248,18 @@
 	end_sound = 'modular_coyote/sounds/medbot/medbot_end.ogg'
 	end_volume = 100
 	volume = 60
+
+/datum/looping_sound/overloading_light
+	start_sound = 'modular_coyote/sounds/starevil/light_overloading_start.ogg'
+	start_length = 1 SECONDS
+	mid_sounds = list(
+		'modular_coyote/sounds/starevil/light_overloading_base.ogg' = 40,
+		'modular_coyote/sounds/starevil/light_overloading_spark_1.ogg' = 1,
+		'modular_coyote/sounds/starevil/light_overloading_spark_2.ogg' = 1,
+		'modular_coyote/sounds/starevil/light_overloading_spark_3.ogg' = 1,
+	)
+	mid_length = 1 SECONDS
+	volume = 20
+	extra_range = 1
+	falloff_exponent = 2
+	falloff_distance = 10

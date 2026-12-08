@@ -89,13 +89,14 @@
 	var/overloadable = TRUE
 	var/overloading = FALSE
 	var/overload_coefficient = 1
-	var/overload_threshold_heat = 15 MINUTES
+	var/overload_threshold_heat = 25 MINUTES
 	var/overload_threshold_explode = 30 MINUTES
 	var/overload_time_spent = 0
 	var/overload_energy_mult = 1
 	var/overload_brightness_mult = 1
 	var/overload_shifted_color
 	var/overload_filter
+	var/datum/looping_sound/overloading_light/loop = null
 
 
 // create a new lighting fixture
@@ -219,6 +220,9 @@
 		. += mutable_appearance(overlay_icon, "[base_state]_nightshift")
 		return
 	. += mutable_appearance(overlay_icon, base_state)
+	if(overloading)
+		. += mutable_appearance('icons/effects/effects.dmi', "electricity")
+
 
 // Area sensitivity is traditionally tied directly to power use, as an optimization
 // But since we want it for fire reacting, we disregard that
@@ -304,23 +308,29 @@
 		if(overloading)
 			brightness_set *= overload_brightness_mult
 			power_set *= overload_brightness_mult
-		var/matching = light && brightness_set == light.light_range && power_set == light.light_power && color_set == light.light_color
-		if(!matching)
-			switchcount++
-			if( prob( min(60, (switchcount**2)*0.01) ) )
-				if(trigger)
-					burn_out()
-			else
-				use_power = ACTIVE_POWER_USE
-				set_light(
-					l_range = brightness_set,
-					l_power = power_set,
-					l_color = color_set
-					)
-				// BUBBER EDIT ADDITION BEGIN - LIGHTING
-				if(play_sound)
-					playsound(src.loc, 'modular_skyrat/modules/aesthetics/lights/sound/light_on.ogg', 65, 1)
-				// BUBBER EDIT ADDITION END
+			set_light(
+				l_range = brightness_set,
+				l_power = power_set,
+				l_color = color_set,)
+			use_power = ACTIVE_POWER_USE
+		else
+			var/matching = light && brightness_set == light.light_range && power_set == light.light_power && color_set == light.light_color
+			if(!matching)
+				switchcount++
+				if( prob( min(60, (switchcount**2)*0.01) ) )
+					if(trigger)
+						burn_out()
+				else
+					use_power = ACTIVE_POWER_USE
+					set_light(
+						l_range = brightness_set,
+						l_power = power_set,
+						l_color = color_set
+						)
+					// BUBBER EDIT ADDITION BEGIN - LIGHTING
+					if(play_sound)
+						playsound(src.loc, 'modular_skyrat/modules/aesthetics/lights/sound/light_on.ogg', 65, 1)
+					// BUBBER EDIT ADDITION END
 	else if(has_emergency_power(LIGHT_EMERGENCY_POWER_USE * SSMACHINES_DT) && !turned_off())
 		use_power = IDLE_POWER_USE
 		low_power_mode = TRUE
@@ -442,20 +452,39 @@
 	overload_coefficient = trunc(overload_time_spent / (1 MINUTES)) + 1
 	if(prob(5 * overload_coefficient))
 		do_sparks(2)
+	adjust_overload_soundloop()
 	adjust_overload_filter()
 	adjust_overload_color()
 	inflict_overload_heat()
 	return TRUE
 
+/obj/machinery/light/proc/start_overload()
+	if(overloading)
+		return
+	overloading = TRUE
+	SSmachines.overloading_lights += src
+	overload_time_spent = 0
+	overload_coefficient = 1
+	adjust_overload_brightness()
+	adjust_overload_filter()
+	inflict_overload_heat()
+	adjust_overload_energy()
+	update(trigger = FALSE, play_sound = FALSE)
+	if(!loop)
+		loop = new /datum/looping_sound/overloading_light(src)
+	loop.start()
+
 /obj/machinery/light/proc/stop_overload()
 	if(!overloading)
 		return
+	if(loop)
+		loop.stop(TRUE)
 	overloading = FALSE
 	SSmachines.overloading_lights -= src
 	overload_coefficient = 1
 	adjust_overload_brightness(TRUE)
 	adjust_overload_filter(TRUE)
-	inflict_overload_heat(TRUE)
+	// inflict_overload_heat(TRUE) // sucks
 	adjust_overload_energy(TRUE)
 	overload_time_spent = 0
 
@@ -468,6 +497,21 @@
 	explosion(local_turf, 0, 0, 1, 2, 15, smoke = TRUE)
 	do_sparks(2)
 	burn_out()
+
+/obj/machinery/light/proc/adjust_overload_soundloop(cease)
+	if(cease || !overloading)
+		if(loop)
+			loop.stop(TRUE)
+		return
+	if(!loop)
+		loop = new /datum/looping_sound/overloading_light(src)
+		loop.start()
+	loop.volume = 10 * overload_coefficient
+	if(loop.volume > 100)
+		loop.volume = 100
+	loop.extra_range = 5 * overload_coefficient
+	if(loop.extra_range > 30)
+		loop.extra_range = 30
 
 /obj/machinery/light/proc/adjust_overload_filter(cease)
 	if(cease || !overloading)
@@ -519,14 +563,14 @@
 	if(cease || !overloading)
 		overload_energy_mult = 1
 		return
-	overload_energy_mult = (overload_coefficient * 20)
+	overload_energy_mult = (overload_coefficient * 200)
 	return TRUE
 
 /obj/machinery/light/proc/adjust_overload_brightness(cease)
 	if(cease || !overloading)
 		overload_brightness_mult = 1
 		return
-	overload_brightness_mult = 1 + (overload_coefficient * 2)
+	overload_brightness_mult = 1 + (overload_coefficient * 5)
 	return TRUE
 
 /obj/machinery/light/proc/set_overloading(activate, progress = 30 SECONDS)
@@ -819,7 +863,6 @@
 		to_chat(user, span_notice("You telekinetically remove the light [fitting]."))
 	else
 		var/obj/item/bodypart/affecting = user.get_active_hand()
-		user.apply_damage(5, BURN, affecting, wound_bonus = CANT_WOUND)
 		if(HAS_TRAIT(user, TRAIT_LIGHTBULB_REMOVER))
 			to_chat(user, span_notice("You feel your [affecting.plaintext_zone] burning, but the light begins to budge..."))
 			if(!do_after(user, 5 SECONDS, target = src))
@@ -828,8 +871,17 @@
 			to_chat(user, span_notice("You manage to remove the light [fitting], shattering it in process."))
 			break_light_tube()
 		else
-			to_chat(user, span_warning("You try to remove the light [fitting], but you burn your hand on it!"))
-			return
+			to_chat(user, span_warning("You try to brave the searing heat of the light [fitting]..."))
+			if(!do_after(user, 1 SECONDS, src))
+				to_chat(user, span_warning("You fail to remove the light [fitting]!"))
+				return
+			user.apply_damage(5, BURN, user.get_active_hand(), wound_bonus = CANT_WOUND)
+			if(prob(10))
+				user.apply_damage(5, BRUTE, user.get_active_hand(), sharpness = SHARP_EDGED, wound_bonus = 20)
+				to_chat(user, span_warning("You burn your hand ripping the light [fitting] out of its socket! It breaks and cuts up your hand!"))
+				break_light_tube()
+			else
+				to_chat(user, span_warning("You burn your hand ripping the light [fitting] out of its socket!"))
 	// create a light tube/bulb item and put it in the user's hand
 	drop_light_tube(user)
 
