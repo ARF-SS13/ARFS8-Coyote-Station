@@ -164,7 +164,9 @@
 	return icon_to_process
 
 /datum/preference/choiced/mutant_choice/init_possible_values()
-		return assoc_to_keys_features(SSaccessories.sprite_accessories[sprite_accessory_category ? sprite_accessory_category : relevant_mutant_bodypart])
+	var/list/possible_values = assoc_to_keys_features(SSaccessories.sprite_accessories[sprite_accessory_category ? sprite_accessory_category : relevant_mutant_bodypart])
+	possible_values = sort_list(possible_values)
+	return possible_values
 
 /datum/preference/choiced/mutant_choice/create_default_value()
 	return initial(default_accessory_type.name)

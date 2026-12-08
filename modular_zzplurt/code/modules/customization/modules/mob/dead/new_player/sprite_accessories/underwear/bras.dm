@@ -9,6 +9,7 @@
 	name = "Nude"
 	icon_state = null
 	gender = NEUTER
+	is_blank = TRUE
 
 /datum/sprite_accessory/bra/bra
 	name = "Bra"
