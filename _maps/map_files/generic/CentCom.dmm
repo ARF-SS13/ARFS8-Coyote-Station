@@ -8934,14 +8934,8 @@
 /area/centcom/interlink)
 "xP" = (
 /obj/effect/light_emitter/interlink,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 1;
-	height = 13;
-	name = "tram dock";
-	roundstart_template = /datum/map_template/shuttle/arrivals_skyrat;
-	shuttle_id = "arrivals_shuttle";
-	width = 5
+/obj/docking_port/stationary/coyote_interlink{
+	dir = 8
 	},
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/interlink)
@@ -11792,8 +11786,8 @@
 	pixel_y = 32;
 	shuttle_id = "arrivals_shuttle"
 	},
-/obj/machinery/computer/shuttle/arrivals/recall,
 /obj/effect/turf_decal/box,
+/obj/machinery/computer/shuttle/coyote_erp_console/interlink,
 /turf/open/floor/iron/dark,
 /area/centcom/interlink)
 "Fs" = (

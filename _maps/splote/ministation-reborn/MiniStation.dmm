@@ -15302,13 +15302,8 @@
 /turf/closed/wall,
 /area/station/service/lawoffice)
 "imT" = (
-/obj/docking_port/stationary{
-	dir = 4;
-	dwidth = 1;
-	height = 13;
-	shuttle_id = "arrivals_stationary";
-	name = "arrivals";
-	width = 5
+/obj/docking_port/stationary/coyote_arrivals{
+	dir = 4
 	},
 /turf/open/space/basic,
 /area/space)
@@ -45300,7 +45295,7 @@
 /area/station/science/ordnance/testlab)
 "xVy" = (
 /obj/effect/turf_decal/tile/blue/fourcorners,
-/obj/machinery/computer/shuttle/arrivals{
+/obj/machinery/computer/shuttle/coyote_erp_console{
 	dir = 1
 	},
 /turf/open/floor/iron,

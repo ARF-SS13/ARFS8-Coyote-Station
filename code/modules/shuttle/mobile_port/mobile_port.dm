@@ -237,7 +237,7 @@
 	return TRUE
 
 //this is to check if this shuttle can physically dock at dock stationary_dock
-/obj/docking_port/mobile/proc/canDock(obj/docking_port/stationary/stationary_dock)
+/obj/docking_port/mobile/proc/canDock(obj/docking_port/stationary/stationary_dock, cool_debug)
 	if(!istype(stationary_dock))
 		return SHUTTLE_NOT_A_DOCKING_PORT
 
@@ -245,16 +245,28 @@
 		return SHUTTLE_CAN_DOCK
 
 	if(dwidth > stationary_dock.dwidth)
-		return SHUTTLE_DWIDTH_TOO_LARGE
+		. = SHUTTLE_DWIDTH_TOO_LARGE
+		if(cool_debug)
+			goto debuggery
+		return
 
 	if(width-dwidth > stationary_dock.width-stationary_dock.dwidth)
-		return SHUTTLE_WIDTH_TOO_LARGE
+		. = SHUTTLE_WIDTH_TOO_LARGE
+		if(cool_debug)
+			goto debuggery
+		return
 
 	if(dheight > stationary_dock.dheight)
-		return SHUTTLE_DHEIGHT_TOO_LARGE
+		. = SHUTTLE_DHEIGHT_TOO_LARGE
+		if(cool_debug)
+			goto debuggery
+		return
 
 	if(height-dheight > stationary_dock.height-stationary_dock.dheight)
-		return SHUTTLE_HEIGHT_TOO_LARGE
+		. = SHUTTLE_HEIGHT_TOO_LARGE
+		if(cool_debug)
+			goto debuggery
+		return
 
 	//check the dock isn't occupied
 	var/currently_docked = stationary_dock.get_docked()
@@ -268,9 +280,31 @@
 			return SHUTTLE_ALREADY_DOCKED
 
 	return SHUTTLE_CAN_DOCK
+	debuggery:
+	var/list/infos = list()
+	infos += "=========================="
+	infos += "ERROR: [.]"
+	infos += "static dock: [stationary_dock.name] :: [stationary_dock.type]"
+	infos += "dir = [stationary_dock.dir]"
+	infos += "dheight = [stationary_dock.dheight]"
+	infos += "dwidth = [stationary_dock.dwidth]"
+	infos += "width = [stationary_dock.width]"
+	infos += "height = [stationary_dock.height]"
+	infos += "relative width = [stationary_dock.width-stationary_dock.dwidth]"
+	infos += "relative height = [stationary_dock.height-stationary_dock.dheight]"
+	infos += "=========================="
+	infos += "MOBILE dock: [name] :: [type]"
+	infos += "dir = [dir]"
+	infos += "dheight = [dheight]"
+	infos += "dwidth = [dwidth]"
+	infos += "width = [width]"
+	infos += "height = [height]"
+	infos += "relative width = [width-dwidth]"
+	infos += "relative height = [height-dheight]"
+	message_admins(span_purple(infos.Join("\n")))
 
-/obj/docking_port/mobile/proc/check_dock(obj/docking_port/stationary/S, silent = FALSE)
-	var/status = canDock(S)
+/obj/docking_port/mobile/proc/check_dock(obj/docking_port/stationary/S, silent = FALSE, debuggify)
+	var/status = canDock(S, !silent)
 	if(status == SHUTTLE_CAN_DOCK)
 		return TRUE
 	else

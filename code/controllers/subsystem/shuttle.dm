@@ -958,7 +958,7 @@ SUBSYSTEM_DEF(shuttle)
 	if(!dest_dock)
 		CRASH("No dock found for preview shuttle ([preview_template.name]), aborting.")
 
-	var/result = preview_shuttle.canDock(dest_dock)
+	var/result = preview_shuttle.canDock(dest_dock, FALSE)
 	// truthy value means that it cannot dock for some reason
 	// but we can ignore the someone else docked error because we'll
 	// be moving into their place shortly

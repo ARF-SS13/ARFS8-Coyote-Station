@@ -7051,6 +7051,7 @@
 #include "modular_coyote\code\coyote_areas.dm"
 #include "modular_coyote\code\coyote_assteroids.dm"
 #include "modular_coyote\code\coyote_floors.dm"
+#include "modular_coyote\code\coyote_shuttlething.dm"
 #include "modular_coyote\code\coyote_ui.dm"
 #include "modular_coyote\code\disabled_antags.dm"
 #include "modular_coyote\code\hand_item_emotes.dm"
