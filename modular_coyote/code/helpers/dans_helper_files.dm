@@ -176,3 +176,78 @@
 		return null
 	return pick(turfs)
 
+GLOBAL_DATUM_INIT(ultra_hardcore_lockdown, /datum/ultra_hardcore_lockdown, new())
+
+ADMIN_VERB(toggle_game_lockdown, R_ADMIN, "Toggle Game Lockdown", "Toggle whether or not the game will ever start!", ADMIN_CATEGORY_SERVER)
+	GLOB.ultra_hardcore_lockdown.toggle_lock(user)
+
+/datum/ultra_hardcore_lockdown
+	var/locked = FALSE
+	var/why = ""
+
+/datum/ultra_hardcore_lockdown/New()
+	. = ..()
+	check_lockedness()
+
+/datum/ultra_hardcore_lockdown/proc/check_lockedness()
+	var/lockson = "data/ultra_hardcore_lockdown.json"
+	var/its_there = rustg_file_exists(lockson)
+	if(!its_there)
+		return
+	var/fileread = rustg_file_read(lockson)
+	if(!fileread)
+		if(rustg_file_exists(lockson))
+			fdel(lockson)
+			return
+	var/list/lockdata = json_decode(fileread)
+	locked = lockdata["locked"]
+	why = lockdata["why"]
+	SSticker.CheckLockdown()
+	return
+
+/datum/ultra_hardcore_lockdown/proc/ultra_hardcore_lockdown()
+	to_chat(world, span_adminooc("The game will enter into Ultra Hardcore Lockdown, starting next round! The game will be locked into lobby mode until the lockdown is lifted by an administrator."))
+	locked = TRUE
+	SSticker.CheckLockdown()
+
+/datum/ultra_hardcore_lockdown/proc/ultra_hardcore_unlockdown()
+	to_chat(world, span_adminooc("The Ultra Hardcore Lockdown has been lifted by an administrator."))
+	locked = FALSE
+	SSticker.CheckLockdown()
+
+/datum/ultra_hardcore_lockdown/proc/toggle_lock(client/user)
+	if(!check_rights_for(extract_client(user), R_ADMIN))
+		return
+	if(locked)
+		attempt_unlock(user)
+	else
+		attempt_lock(user)
+
+/datum/ultra_hardcore_lockdown/proc/attempt_lock(client/user)
+	var/alertmessage = "The game is currently NOT locked down. Locking it down now will prevent the game from starting until an administrator lifts the lockdown. Lock it down?"
+	var/response = alert(user, alertmessage, "Lockdown", "Yes", "No")
+	if(response != "Yes")
+		return
+	var/reasonwhy = input(user, "Enter the reason for the lockdown:", "Lockdown Reason") as null|message
+	if(!reasonwhy)
+		reasonwhy = "Scheduled maintenance!"
+	why = reasonwhy
+	if(rustg_file_exists("data/ultra_hardcore_lockdown.json"))
+		fdel("data/ultra_hardcore_lockdown.json")
+	ultra_hardcore_lockdown()
+	var/list/lockdata = list("locked" = TRUE, "why" = why)
+	rustg_file_write(json_encode(lockdata), "data/ultra_hardcore_lockdown.json")
+
+/datum/ultra_hardcore_lockdown/proc/attempt_unlock(client/user)
+	var/alertmessage = "The game is currently locked down. Unlocking it will allow the game to start normally. Unlock it?"
+	var/response = alert(user, alertmessage, "Unlock Lockdown", "Yes", "No")
+	if(response != "Yes")
+		return
+	why = "=3"
+	ultra_hardcore_unlockdown()
+	if(rustg_file_exists("data/ultra_hardcore_lockdown.json"))
+		fdel("data/ultra_hardcore_lockdown.json")
+
+
+
+
