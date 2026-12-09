@@ -2932,7 +2932,7 @@
 	name = "Holodeck Door"
 	},
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "bHk" = (
 /obj/effect/turf_decal/bot,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -3933,9 +3933,6 @@
 /obj/structure/closet/firecloset,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
-"ceg" = (
-/turf/closed/wall,
-/area/station/holodeck/rec_center)
 "ceG" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
@@ -4950,9 +4947,9 @@
 /obj/machinery/door/airlock/security/glass{
 	name = "Armory"
 	},
-/obj/effect/mapping_helpers/airlock/access/any/security/armory,
 /obj/structure/cable,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/any/security/general,
 /turf/open/floor/iron/dark,
 /area/station/security/armory)
 "cJY" = (
@@ -5414,7 +5411,7 @@
 	},
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "cTW" = (
 /obj/structure/chair/office{
 	dir = 1
@@ -13709,6 +13706,9 @@
 /obj/item/reagent_containers/cup/glass/mug,
 /obj/item/reagent_containers/cup/glass/mug,
 /obj/machinery/camera/autoname/directional/west,
+/obj/item/card/id/advanced/gold/captains_spare{
+	pixel_y = 14
+	},
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/command/bridge)
 "hxr" = (
@@ -14714,7 +14714,7 @@
 	cycle_id = "holodeck"
 	},
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "hYB" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
@@ -16907,7 +16907,7 @@
 "jlY" = (
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "jmh" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/button/door{
@@ -24909,10 +24909,6 @@
 	dir = 6
 	},
 /obj/machinery/wall_healer/directional/south,
-/obj/structure/secure_safe/caps_spare{
-	pixel_x = 37;
-	pixel_y = 2
-	},
 /obj/structure/table/reinforced,
 /obj/machinery/recharger{
 	pixel_x = -6;
@@ -214765,18 +214761,18 @@ ugk
 ugk
 ojW
 wna
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 hYy
 jlY
 jlY
 cTw
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 wzv
 vhx
 vhx
@@ -215536,7 +215532,7 @@ xoz
 ami
 wna
 ojW
-ceg
+euR
 iIn
 oIi
 oIi
@@ -215547,7 +215543,7 @@ waK
 oIi
 oIi
 oIi
-ceg
+euR
 wzv
 vhx
 vhx
@@ -216564,7 +216560,7 @@ wzv
 lbv
 lwm
 kpY
-ceg
+euR
 oIi
 oIi
 oIi
@@ -216575,7 +216571,7 @@ oIi
 oIi
 oIi
 plm
-ceg
+euR
 wzv
 wzv
 wzv
@@ -217335,18 +217331,18 @@ wzv
 lbv
 wna
 ojW
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 bHi
 jlY
 jlY
 bHi
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 wzv
 wzv
 wzv
