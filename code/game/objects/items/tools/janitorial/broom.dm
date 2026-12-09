@@ -18,6 +18,7 @@
 	attack_verb_continuous = list("sweeps", "brushes off", "bludgeons", "whacks")
 	attack_verb_simple = list("sweep", "brush off", "bludgeon", "whack")
 	resistance_flags = FLAMMABLE
+	var/push_strength = MOVE_FORCE_OVERPOWERING
 
 /obj/item/pushbroom/Initialize(mapload)
 	. = ..()
@@ -85,23 +86,34 @@
 		return
 	var/turf/new_item_loc = get_step(current_item_loc, sweep_dir)
 
-	var/list/items_to_sweep = list()
+	var/list/sweep_movers = list()
+	var/list/sweep_deleters = list()
+
 	var/i = 1
-	for (var/obj/item/garbage in current_item_loc.contents)
-		if(garbage.anchored)
+	for (var/atom/garbage in current_item_loc.contents)
+		var/action_on_sweeping = garbage.pre_sweep(broomer, user, new_item_loc, sweep_dir)
+		if(action_on_sweeping == SWEEP_ACTION_IGNORE || !action_on_sweeping)
 			continue
-		items_to_sweep += garbage
+		switch(action_on_sweeping)
+			if(SWEEP_ACTION_ACT)
+				sweep_movers += garbage
+			if(SWEEP_ACTION_DESTROY)
+				sweep_deleters += garbage
+			else
+				continue
 		i++
 		if(i > BROOM_PUSH_LIMIT)
 			break
 
-	SEND_SIGNAL(new_item_loc, COMSIG_TURF_RECEIVE_SWEEPED_ITEMS, broomer, user, items_to_sweep)
+	if(LAZYLEN(sweep_deleters))
+		for(var/atom/byetrash as anything in sweep_deleters)
+			qdel(byetrash)
 
-	if(!length(items_to_sweep))
+	SEND_SIGNAL(new_item_loc, COMSIG_TURF_RECEIVE_SWEEPED_ITEMS, broomer, user, sweep_movers)
+	if(!length(sweep_movers))
 		return
-
-	for (var/obj/item/garbage in items_to_sweep)
-		garbage.Move(new_item_loc, sweep_dir)
+	for (var/atom/garbage in sweep_movers)
+		garbage.be_swept(broomer, user, new_item_loc, sweep_dir)
 
 	playsound(current_item_loc, 'sound/items/weapons/thudswoosh.ogg', 30, TRUE, -1)
 

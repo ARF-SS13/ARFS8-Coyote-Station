@@ -63,8 +63,7 @@
 
 	for (var/obj/item/garbage in items_to_sweep)
 		garbage.forceMove(loc)
-
-	items_to_sweep.Cut()
+		items_to_sweep -= garbage
 
 	to_chat(user, span_notice("You sweep the pile of garbage into [src]."))
 	playsound(broom.loc, 'sound/items/weapons/thudswoosh.ogg', 30, TRUE, -1)

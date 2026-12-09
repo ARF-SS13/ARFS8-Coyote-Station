@@ -4,6 +4,7 @@
 	icon = 'icons/obj/debris.dmi'
 	icon_state = "shards"
 	beauty = -50
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/ash
 	name = "ashes"
@@ -16,6 +17,7 @@
 	beauty = -50
 	decal_reagent = /datum/reagent/ash
 	reagent_amount = 30
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/ash/Initialize(mapload)
 	. = ..()
@@ -31,6 +33,7 @@
 	beauty = -100
 	decal_reagent = /datum/reagent/ash
 	reagent_amount = 60
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/glass
 	name = "tiny shards"
@@ -39,6 +42,7 @@
 	icon_state = "tiny"
 	beauty = -100
 	streak_atom = /obj/effect/decal/cleanable/glass
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/glass/Initialize(mapload)
 	. = ..()
@@ -76,6 +80,7 @@
 	/// Set to FALSE if your dirt has no smoothing sprites
 	var/is_tileable = TRUE
 	streak_atom = /obj/effect/decal/cleanable/dirt
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/dirt/Initialize(mapload)
 	. = ..()
@@ -103,6 +108,7 @@
 	icon_state = "dust"
 	base_icon_state = "dust"
 	is_tileable = FALSE
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/dirt/dust/Initialize(mapload)
 	. = ..()
@@ -176,11 +182,13 @@
 	mergeable_decal = FALSE
 	beauty = -150
 	clean_type = CLEAN_TYPE_HARD_DECAL
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/molten_object/large
 	name = "big gooey grey mass"
 	icon_state = "big_molten"
 	beauty = -300
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 //Vomit (sorry)
 /obj/effect/decal/cleanable/vomit
@@ -190,6 +198,7 @@
 	icon_state = "vomit_1"
 	random_icon_states = list("vomit_1", "vomit_2", "vomit_3", "vomit_4")
 	beauty = -150
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/vomit/attack_hand(mob/user, list/modifiers)
 	. = ..()
@@ -279,6 +288,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon_state = "shreds"
 	gender = PLURAL
 	mergeable_decal = FALSE
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/shreds/ex_act(severity, target)
 	if(severity >= EXPLODE_DEVASTATE) //so shreds created during an explosion aren't deleted by the explosion.
@@ -301,6 +311,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon_state = "glitter"
 	gender = NEUTER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/glitter/Initialize(mapload, list/datum/disease/diseases)
 	. = ..()
@@ -312,6 +323,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon_state = "flour"
 	icon = 'icons/effects/tomatodecal.dmi'
 	color = "#2D2D2D"
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/insectguts
 	name = "insect guts"
@@ -327,6 +339,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon = 'icons/effects/confetti_and_decor.dmi'
 	icon_state = "confetti"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT //the confetti itself might be annoying enough
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/plastic
 	name = "plastic shreds"
@@ -334,6 +347,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon = 'icons/obj/debris.dmi'
 	icon_state = "shards"
 	color = "#c6f4ff"
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/wrapping
 	name = "wrapping shreds"
@@ -342,6 +356,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	icon_state = "paper_shreds"
 	plane = GAME_PLANE
 	layer = CLEANABLE_OBJECT_LAYER
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/wrapping/pinata
 	name = "pinata shreds"
@@ -363,6 +378,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	layer = CLEANABLE_OBJECT_LAYER
 	beauty = -150
 	clean_type = CLEAN_TYPE_HARD_DECAL
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/garbage/Initialize(mapload)
 	. = ..()
@@ -379,6 +395,7 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 	layer = GIB_LAYER
 	clean_type = CLEAN_TYPE_HARD_DECAL
 	is_mopped = FALSE
+	action_on_sweeping = SWEEP_ACTION_ACT
 
 /obj/effect/decal/cleanable/rubble/Initialize(mapload)
 	. = ..()
@@ -389,3 +406,4 @@ GLOBAL_LIST_EMPTY(nebula_vomits)
 /obj/effect/decal/cleanable/can_bits
 	name = "shredded can"
 	desc = "This story doesn't hold water anymore."
+	action_on_sweeping = SWEEP_ACTION_ACT

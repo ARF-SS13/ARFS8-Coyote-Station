@@ -47,10 +47,12 @@
 	/// Determines if this is considered "sane" for the purpose of [/proc/randomize_human_normie]
 	/// Basically this is to blacklist the extremely wacky stuff from being picked in random human generation.
 	var/natural_spawn = TRUE
+	var/is_blank = FALSE
 
 /datum/sprite_accessory/blank
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = SPRITE_ACCESSORY_NONE
+	is_blank = TRUE
 
 ////////////////
 // Hair Masks //
@@ -197,6 +199,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 /datum/sprite_accessory/hair/bald
 	name = "Bald"
 	icon_state = null
+	is_blank = TRUE
 
 /datum/sprite_accessory/hair/balding
 	name = "Balding Hair"
@@ -803,6 +806,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 /datum/sprite_accessory/hair/shaved
 	name = "Shaved"
 	icon_state = "hair_shaved"
+	is_blank = TRUE
 
 /datum/sprite_accessory/hair/shavedpart
 	name = "Shaved Part"
@@ -995,6 +999,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 /datum/sprite_accessory/gradient/none
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
+	is_blank = TRUE
 
 /datum/sprite_accessory/gradient/full
 	name = "Full"
@@ -1243,6 +1248,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Shaved"
 	icon_state = null
 	gender = NEUTER
+	is_blank = TRUE
 
 ///////////////////////////
 // Underwear Definitions //
@@ -1259,6 +1265,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Nude"
 	icon_state = null
 	gender = NEUTER
+	is_blank = TRUE
 
 /datum/sprite_accessory/underwear/male_briefs
 	name = "Briefs"
@@ -1435,6 +1442,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Nude"
 	icon_state = null
 	gender = NEUTER
+	is_blank = TRUE
 
 // please make sure they're sorted alphabetically and categorized
 
@@ -1721,6 +1729,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 /datum/sprite_accessory/socks/nude
 	name = "Nude"
 	icon_state = null
+	is_blank = TRUE
 
 // please make sure they're sorted alphabetically and categorized
 
@@ -1944,6 +1953,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	natural_spawn = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/tails/lizard/smooth
 	name = "Smooth"
@@ -1978,6 +1988,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	natural_spawn = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/tails/monkey/default
 	name = "Monkey"
@@ -2291,6 +2302,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 /datum/sprite_accessory/spines/none
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
+	is_blank = TRUE
 
 /datum/sprite_accessory/tail_spines
 	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'

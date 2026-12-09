@@ -50,40 +50,40 @@
 
 	// timer things
 	var/background_cooldown_min_phase_1 = 20 MINUTES
-	var/background_cooldown_max_phase_1 = 30 MINUTES
+	var/background_cooldown_max_phase_1 = 25 MINUTES
 
 	var/background_cooldown_min_phase_2 = 20 MINUTES
-	var/background_cooldown_max_phase_2 = 30 MINUTES
+	var/background_cooldown_max_phase_2 = 25 MINUTES
 
-	var/background_cooldown_min_phase_3 = 40 MINUTES
-	var/background_cooldown_max_phase_3 = 40 MINUTES
+	var/background_cooldown_min_phase_3 = 10 MINUTES
+	var/background_cooldown_max_phase_3 = 11 MINUTES
 
-	var/background_cooldown_min_phase_4 = 20 MINUTES
-	var/background_cooldown_max_phase_4 = 20 MINUTES
+	var/background_cooldown_min_phase_4 = 7 MINUTES
+	var/background_cooldown_max_phase_4 = 8 MINUTES
 
-	var/background_cooldown_min_phase_5 = 30 MINUTES
-	var/background_cooldown_max_phase_5 = 30 MINUTES
+	var/background_cooldown_min_phase_5 = 25 MINUTES
+	var/background_cooldown_max_phase_5 = 25 MINUTES
 
 	var/background_cooldown_min_phase_6 = 20 MINUTES
 	var/background_cooldown_max_phase_6 = 25 MINUTES
 
 	var/misc_cooldown_min_phase_1 = 20 MINUTES
-	var/misc_cooldown_max_phase_1 = 20 MINUTES
+	var/misc_cooldown_max_phase_1 = 25 MINUTES
 
 	var/misc_cooldown_min_phase_2 = 20 MINUTES
-	var/misc_cooldown_max_phase_2 = 20 MINUTES
+	var/misc_cooldown_max_phase_2 = 25 MINUTES
 
-	var/misc_cooldown_min_phase_3 = 20 MINUTES
-	var/misc_cooldown_max_phase_3 = 20 MINUTES
+	var/misc_cooldown_min_phase_3 = 5 MINUTES
+	var/misc_cooldown_max_phase_3 = 6 MINUTES
 
-	var/misc_cooldown_min_phase_4 = 20 MINUTES
-	var/misc_cooldown_max_phase_4 = 20 MINUTES
+	var/misc_cooldown_min_phase_4 = 5 MINUTES
+	var/misc_cooldown_max_phase_4 = 6 MINUTES
 
-	var/misc_cooldown_min_phase_5 = 20 MINUTES
-	var/misc_cooldown_max_phase_5 = 20 MINUTES
+	var/misc_cooldown_min_phase_5 = 25 MINUTES
+	var/misc_cooldown_max_phase_5 = 25 MINUTES
 
 	var/misc_cooldown_min_phase_6 = 20 MINUTES
-	var/misc_cooldown_max_phase_6 = 20 MINUTES
+	var/misc_cooldown_max_phase_6 = 25 MINUTES
 
 	/// The maximum number of main events that can occur in this episode
 	/// in case you want to pick from a number of main events

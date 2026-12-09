@@ -327,7 +327,7 @@
 	next_cme_strike = world.time + (SSnarrative.timescale_cooldown(rand(min_cme_cooldown, max_cme_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1))
 	// Adjust the CME time, based on how messed up the radio communication is
 	// cus these can cause some serious damage if not found, and the announcement is kinda important
-	var/extramod = 1
+	var/extramod = 0
 	if(SSnarrative.radio_blackout)
 		extramod += 1.5
 	if(SSnarrative.word_corruption_chance > 5)
@@ -335,7 +335,28 @@
 	if(SSnarrative.letter_corruption_chance > 50)
 		extramod += 1
 	// pick a CME
-	var/num2spawn = rand(min_cme_spawns_per_fire, max_cme_spawns_per_fire)
+	var/scalar = SSnarrative.get_action_scalar()
+	var/min_spawn_modded = min_cme_spawns_per_fire * scalar
+	var/max_spawn_modded = max_cme_spawns_per_fire * scalar
+	var/max_spawn_frac = fract(max_spawn_modded)
+	var/min_spawn_frac = fract(min_spawn_modded)
+	if(min_spawn_frac > 0)
+		min_spawn_modded = floor(min_spawn_modded)
+		if(scalar > 1.1)
+			min_spawn_modded += prob(min_spawn_frac * 100)
+		else if(scalar < 0.9)
+			min_spawn_modded -= prob((1 - min_spawn_frac) * 100)
+			min_spawn_modded = max(1, min_spawn_modded)
+	if(max_spawn_frac > 0)
+		max_spawn_modded = floor(max_spawn_modded)
+		if(scalar > 1.1)
+			max_spawn_modded += prob(max_spawn_frac * 100)
+		else if(scalar < 0.9)
+			max_spawn_modded -= prob((1 - max_spawn_frac) * 100)
+			max_spawn_modded = max(1, max_spawn_modded)
+	if(max_spawn_modded < min_spawn_modded)
+		max_spawn_modded = min_spawn_modded
+	var/num2spawn = rand(min_spawn_modded, max_spawn_modded)
 	var/list/spawned = list()
 	for(var/i in 1 to num2spawn)
 		var/obj/effect/cme/C = pick_weight_take(cme_stock)
@@ -347,16 +368,16 @@
 			var/turf/T = get_safe_random_station_turf_equal_weight()
 			if(!isopenturf(T) || is_in_banned_area(get_area(T), T))
 				continue
-			new C(T, (1 + (num2spawn * 0.5) + (extramod - 1)))
-			spawned += C
+			var/obj/effect/cme/cme_instance = new C(T, (1 + (num2spawn * 0.5) + extramod))
+			spawned += cme_instance
 			break
 	// alert the crew!
 	if(LAZYLEN(spawned))
 		var/total_badness = 0
 		var/list/areas = list()
-		for(var/obj/effect/cme/C as anything in spawned)
-			total_badness += C.badness
-			var/area/A = get_area(C)
+		for(var/obj/effect/cme/cme_instance as anything in spawned)
+			total_badness += cme_instance.badness
+			var/area/A = get_area(cme_instance)
 			areas |= A.name
 		var/area_names = english_list(areas)
 		var/list/message = list()
@@ -373,6 +394,7 @@
 			else
 				message += "Intensity: Omega! Multiple cataclysmic anomalies detected! Neutralize immediately, or all is lost!"
 		message += "Consult Research for anomaly neutralization devices!"
+		message += "If research is unavailable, try spraying the anomalies with fire extinguishers!"
 		message += "Warning: Be alert for fires, extreme heat, and electrical discharges in affected areas!"
 		message += "-- Violet-HY, Station Operations Subpersona"
 		var/messtring = message.Join("\n")
@@ -383,7 +405,7 @@
 		// 	SSnarrative.letter_corruption_chance,
 		// 	SSnarrative.letter_light_corruption_chance
 		// )
-		minor_announce(messtring, "ARFS Diagnostics Update", sound_override = sound('modular_skyrat/modules/cme/sound/cme_warning.ogg', volume = 40))
+		minor_announce(messtring, "ARFS Bluespace Alert", sound_override = sound('modular_skyrat/modules/cme/sound/cme_warning.ogg', volume = 40))
 	return TRUE
 
 /datum/episode_event/threadded/coronal_mass_ejection/starevil/is_finished(force)
@@ -410,7 +432,7 @@
 	unlock_phase = 4
 	end_phase = 4
 	cme_stock = list(
-		/obj/effect/cme = 50,
+		/obj/effect/cme = 10,
 		/obj/effect/cme/moderate = 30,
 		/obj/effect/cme/extreme = 10,
 		/obj/effect/cme/armageddon = 2,
@@ -425,7 +447,7 @@
 	unlock_phase = 5
 	end_phase = 5
 	cme_stock = list(
-		/obj/effect/cme = 100,
+		/obj/effect/cme/moderate = 1,
 	)
 	min_cme_cooldown = 15 MINUTES
 	max_cme_cooldown = 20 MINUTES
@@ -580,7 +602,7 @@
 	min_burn_dps = 1
 	max_burn_dps = 2
 	burn_temperature = PLASMA_UPPER_TEMPERATURE
-	damage_chance = 5
+	damage_chance = 50
 	stop_hurting_when_this_damaged = 50
 	valid_stats = alist(
 		CONSCIOUS = TRUE,
@@ -603,7 +625,7 @@
 	min_burn_dps = 5
 	max_burn_dps = 10
 	burn_temperature = PLASMA_UPPER_TEMPERATURE
-	damage_chance = 25
+	damage_chance = 75
 	stop_hurting_when_this_damaged = null
 	valid_stats = alist(
 		CONSCIOUS = TRUE,

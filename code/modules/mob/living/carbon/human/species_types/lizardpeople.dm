@@ -1,8 +1,8 @@
 /datum/species/lizard
 	// Reptilian humanoids with scaled skin and tails.
-	name = "Tiziran"
+	name = "Reptilid"
 	//renames Lizardpeople to Tizirans for clarity.
-	category = "reptar"
+	// category = "reptar"
 	plural_form = "Lizardfolk"
 	id = SPECIES_LIZARD
 	inherent_traits = list(

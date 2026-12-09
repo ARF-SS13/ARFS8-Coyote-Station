@@ -358,11 +358,10 @@ SUBSYSTEM_DEF(narrative)
 	action_scalar_inverse = 1 / action_scalar
 
 /datum/narrative_vote_option/high_intensity
-	option_name = "Ayla, the Full Throttle Fennec"
+	option_name = "Tizzy, the Dizzy Fennec"
 	option_description = \
-		"Vote for Ayla the Full Throttle Fennec as our storyteller. This energetic critter has some serious zoomies that will \
-		make for an intense, if chaotic, storytelling experience! It's all action for this sandy little thing... until she \
-		inevitably crashes about halfway through the shift and falls asleep."
+		"Vote for Tizzy the Dizzy Fennec as our storyteller. This energetic critter has some serious zoomies! \
+		More events with higher intensity, chaos is all but guaranteed!"
 	option_value = 3
 	action_scalar_min = 1.5
 	action_scalar_max = 1.75
@@ -370,21 +369,20 @@ SUBSYSTEM_DEF(narrative)
 /datum/narrative_vote_option/medium_intensity
 	option_name = "Anna, the Active Vulpine"
 	option_description = \
-		"Vote for Anna the Active Vulpine as our storyteller. The middle sister of the three, she brings a steady paw to the \
-		happenings of the station, here to tell a story that isn't quite as intense as Ayla's, yet with more things happening \
-		than Mia's low-key approach."
+		"Vote for Anna the Active Vulpine as our storyteller. The middle sister of the three, she tells a story with \
+		a more balanced mix of action and rest, unmodified from their baselines."
 	option_value = 2
-	action_scalar_min = 0.75
-	action_scalar_max = 1.15
+	action_scalar_min = 1
+	action_scalar_max = 1
 
 /datum/narrative_vote_option/low_intensity
 	option_name = "Mia, the Eepy Vixen"
 	option_description = \
 		"Vote for Mia the Eepy Vixen as our storyteller. Mia's a little low-energy, she'd like a bit less intensity if that's \
-		alright with you. While her storytelling tends to be fairly chill, the she still likes to toss in occasional \
-		bursts of stuff happening to keep things interesting at the very least!"
+		alright with you. Things will still happen, just at a more relaxed pace."
 	option_value = 1
-	// no action scalar for low intensity, it only runs filler episodes that dont really scale
+	action_scalar_min = 0.65
+	action_scalar_max = 0.75
 
 
 

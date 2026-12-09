@@ -300,7 +300,7 @@
 	)
 
 /datum/rw_spawner/cyberfox
-	weight = 5
+	weight = 50
 	rare = TRUE
 	min_phase = 2
 	max_phase = 6
@@ -438,16 +438,16 @@
 	max_alive = 20
 	max_existing = 30
 	max_spawnable = 10
-	value_multiplier = 2
+	value_multiplier = 1
 	maints_chance = 0
 	spawn_types = list(
 		/mob/living/basic/carp = 10,
 		/mob/living/basic/carp/clarp = 1,
 		/mob/living/basic/carp/holographic = 3,
-		/mob/living/basic/carp/minnow = 20,
+		/mob/living/basic/carp/minnow = 100,
 		/mob/living/basic/carp/mega = 3,
 	)
-	hostile = TRUE
+	// hostile = TRUE
 	spawnwave_max = 5
 	spawnwave_min = 1
 	space_chance = 100

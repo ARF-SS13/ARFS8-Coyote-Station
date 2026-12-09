@@ -141,6 +141,11 @@ SUBSYSTEM_DEF(accessories) // just 'accessories' for brevity
 /// The boolean `add_blank` argument just adds a "None" option to the list of sprite accessories, like if a felinid doesn't want a tail or something, typically good for gated-off things.
 /datum/controller/subsystem/accessories/proc/init_sprite_accessory_subtypes(prototype, add_blank = FALSE)
 	RETURN_TYPE(/list)
+	var/list/blanks = list(
+		DEFAULT_SPRITE_LIST = list(),
+		MALE_SPRITE_LIST = list(),
+		FEMALE_SPRITE_LIST = list()
+	)
 	var/returnable_list = list(
 		DEFAULT_SPRITE_LIST = list(),
 		MALE_SPRITE_LIST = list(),
@@ -152,19 +157,31 @@ SUBSYSTEM_DEF(accessories) // just 'accessories' for brevity
 			continue
 		var/datum/sprite_accessory/accessory = new path()
 
-		if(accessory.icon_state)
-			returnable_list[DEFAULT_SPRITE_LIST][accessory.name] = accessory
+		var/list/list2use // cus lists are just references!
+		if(accessory.is_blank || accessory.name == SPRITE_ACCESSORY_NONE || accessory.icon_state == SPRITE_ACCESSORY_NONE || accessory.icon_state == "none")
+			list2use = blanks
 		else
-			returnable_list[DEFAULT_SPRITE_LIST] += accessory.name
+			list2use = returnable_list
+
+		if(accessory.icon_state)
+			list2use[DEFAULT_SPRITE_LIST][accessory.name] = accessory
+		else
+			list2use[DEFAULT_SPRITE_LIST] += accessory.name
 
 		switch(accessory.gender)
 			if(MALE)
-				returnable_list[MALE_SPRITE_LIST] += accessory.name
+				list2use[MALE_SPRITE_LIST] += accessory.name
 			if(FEMALE)
-				returnable_list[FEMALE_SPRITE_LIST] += accessory.name
+				list2use[FEMALE_SPRITE_LIST] += accessory.name
 			else
-				returnable_list[MALE_SPRITE_LIST] += accessory.name
-				returnable_list[FEMALE_SPRITE_LIST] += accessory.name
+				list2use[MALE_SPRITE_LIST] += accessory.name
+				list2use[FEMALE_SPRITE_LIST] += accessory.name
+
+	// gotta sort sort sort
+	for(var/keylist in list(DEFAULT_SPRITE_LIST, MALE_SPRITE_LIST, FEMALE_SPRITE_LIST))
+		returnable_list[keylist] = sort_list(returnable_list[keylist], /proc/cmp_text_asc)
+		if(LAZYLEN(blanks[keylist]))
+			returnable_list[keylist] = blanks[keylist] + returnable_list[keylist] // concat it firstly
 
 	if(add_blank)
 		returnable_list[DEFAULT_SPRITE_LIST][SPRITE_ACCESSORY_NONE] = new /datum/sprite_accessory/blank

@@ -11,6 +11,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/ears/cat
 	recommended_species = list(SPECIES_MAMMAL, SPECIES_HUMAN, SPECIES_SYNTH, SPECIES_FELINE, SPECIES_HUMANOID, SPECIES_GHOUL)
@@ -34,6 +35,7 @@
 	icon_state = "none"
 	color_src = null
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/ears/mutant/big
 	icon = 'modular_skyrat/master_files/icons/mob/sprite_accessory/ears_big.dmi'
