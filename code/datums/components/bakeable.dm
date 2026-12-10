@@ -111,7 +111,7 @@
 	for(var/mob/smeller in get_hearers_in_view(DEFAULT_MESSAGE_RANGE, used_oven))
 		if(HAS_TRAIT(smeller, TRAIT_ANOSMIA))
 			asomnia_hadders += smeller
-
+	playsound(used_oven, 'sound/machines/microwave/microwave-end.ogg', 50, TRUE)
 	if(positive_result)
 		used_oven.visible_message(
 			span_notice("You smell something great coming from [used_oven]."),
