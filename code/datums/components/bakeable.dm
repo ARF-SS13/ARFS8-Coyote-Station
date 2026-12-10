@@ -64,7 +64,9 @@
 /// Signal proc for [COMSIG_ITEM_OVEN_PLACED_IN] when baking starts (parent enters an oven)
 /datum/component/bakeable/proc/on_baking_start(datum/source, atom/used_oven, mob/baker)
 	SIGNAL_HANDLER
-
+	if(istype(used_oven, /obj/machinery/oven))
+		var/obj/machinery/oven/of_out_the_in = used_oven
+		of_out_the_in.alarm = TRUE
 	if(baker && baker.mind)
 		who_baked_us = REF(baker.mind)
 
@@ -111,8 +113,13 @@
 	for(var/mob/smeller in get_hearers_in_view(DEFAULT_MESSAGE_RANGE, used_oven))
 		if(HAS_TRAIT(smeller, TRAIT_ANOSMIA))
 			asomnia_hadders += smeller
-	playsound(used_oven, 'sound/machines/microwave/microwave-end.ogg', 50, TRUE)
+
 	if(positive_result)
+		if(istype(used_oven, /obj/machinery/oven))
+			var/obj/machinery/oven/of_out_the_in = used_oven
+			if(of_out_the_in.alarm)
+				playsound(of_out_the_in, 'sound/machines/microwave/microwave-end.ogg', 50, TRUE)
+				of_out_the_in.alarm = FALSE
 		used_oven.visible_message(
 			span_notice("You smell something great coming from [used_oven]."),
 			blind_message = span_notice("You smell something great..."),
