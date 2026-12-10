@@ -103,6 +103,18 @@ GLOBAL_LIST_INIT(message_modes_stat_limits, list(
 
 	return new_msg
 
+/mob/living/proc/orally_fixated()
+	return FALSE
+
+/mob/living/carbon/orally_fixated()
+	if(!HAS_TRAIT(src, TRAIT_ORAL_FIXATION))
+		return
+	if(!isitem(wear_mask))
+		return
+	var/obj/item/mouththing = wear_mask
+	if(!(mouththing.slot_flags & ITEM_SLOT_MASK) && mouththing.w_class > WEIGHT_CLASS_TINY)
+		return TRUE
+
 /mob/living/say(
 	message,
 	bubble_type,
@@ -218,6 +230,9 @@ GLOBAL_LIST_INIT(message_modes_stat_limits, list(
 	var/sigreturn = SEND_SIGNAL(src, COMSIG_MOB_SAY, args, message_data)
 	if(sigreturn & COMPONENT_UPPERCASE_SPEECH)
 		message = uppertext(message)
+
+	if(orally_fixated())
+		muffle_speech(src, args, message_data)
 
 	var/list/tts_message_data = treat_message(message) // unfortunately we still need this
 	message = tts_message_data["message"]
