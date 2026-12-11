@@ -33,6 +33,7 @@
 	var/smoke_state = OVEN_SMOKE_STATE_NONE
 	///Currently used particle type, if any
 	var/particle_type
+	var/alarm = FALSE
 
 /obj/machinery/oven/Initialize(mapload)
 	. = ..()
