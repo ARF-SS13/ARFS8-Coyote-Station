@@ -7104,6 +7104,7 @@
 #include "modular_coyote\code\narrative\station_infestation_ep\station_infestation_customs.dm"
 #include "modular_coyote\code\narrative\station_infestation_ep\station_infestation_episode.dm"
 #include "modular_coyote\code\narrative\station_infestation_ep\station_infestation_informations.dm"
+#include "modular_coyote\code\playercounter\playercounter_subsystem.dm"
 #include "modular_coyote\code\preference_stuff\character_features_stuff.dm"
 #include "modular_coyote\code\preference_stuff\character_snippets_backgrounds.dm"
 #include "modular_coyote\code\preference_stuff\color_palette.dm"

@@ -3,7 +3,9 @@
 	desc = "Filled to the brim with medical junk."
 	icon_state = "med"
 	req_access = list(ACCESS_MEDICAL)
-
+	lowpop_count = 10
+	lowpop_access_all
+	lowpop_access_any
 /obj/structure/closet/secure_closet/medical1/PopulateContents()
 	..()
 	var/list/items_inside = list(
