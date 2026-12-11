@@ -1037,6 +1037,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_SETTLER "settler"
 #define TRAIT_STRONG_STOMACH "strong_stomach"
 #define TRAIT_VEGETARIAN "trait_vegetarian"
+#define TRAIT_PEANUT_BUTTER_DIFFICULTIES "peanut_butter_difficulties"
 #define TRAIT_ORAL_FIXATION "trait_oral_fixation"
 
 /// This mob always lands on their feet when they fall, for better or for worse.

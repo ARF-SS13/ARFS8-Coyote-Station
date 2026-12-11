@@ -284,7 +284,8 @@ GLOBAL_LIST_INIT(uncommon_loot, list(//uncommon: useful items
 		/obj/item/clothing/shoes/ducky_shoes = 10,
 		/obj/item/clothing/shoes/jackboots/timbs = 5,
 		/obj/item/clothing/shoes/sports = 5,
-		/obj/item/storage/belt/champion = 5
+		/obj/item/storage/belt/champion = 5,
+		/obj/item/storage/belt/military/plush/full = 50,
 	) = 75,
 	list(
 		/obj/item/clothing/gloves/color/fyellow = 100,

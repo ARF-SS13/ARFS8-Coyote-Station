@@ -205,6 +205,15 @@
 		/obj/item/reagent_containers/cup/glass,
 	))
 
+/datum/storage/military_belt/plush
+	max_slots = 6
+
+/datum/storage/military_belt/plush/New(atom/parent, max_slots, max_specific_storage, max_total_storage, rustle_sound, remove_rustle_sound)
+	. = ..()
+	set_holdable(list(
+		/obj/item/toy/plush
+	))
+
 ///Military assault belt
 /datum/storage/military_belt/assault
 	max_slots = 6

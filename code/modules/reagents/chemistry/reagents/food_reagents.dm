@@ -1184,6 +1184,8 @@
 	if(isvulpkanin(affected_mob))
 		affected_mob.add_mood_event("ET_pieces", /datum/mood_event/et_pieces, name)
 	//bubber edit END
+	if(HAS_TRAIT(affected_mob, TRAIT_PEANUT_BUTTER_DIFFICULTIES))
+		affected_mob.visible_message("[affected_mob.name] [pick("licks [affected_mob.p_their()] lips.", "licks [affected_mob.p_their()] nose.", "licks the air.")]")
 
 /datum/reagent/consumable/vinegar
 	name = "Vinegar"
