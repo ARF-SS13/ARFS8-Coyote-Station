@@ -70,4 +70,10 @@
 	item_path = /obj/item/storage/belt/fannypack/occult
 	//ckeywhitelist = list("gamerguy14948")
 
+/datum/loadout_item/belts/plush_rig
+	name = "Tactical Plushie Rig"
+	item_path = /obj/item/storage/belt/military/plush/few
 
+/datum/loadout_item/belts/snack_rig
+	name = "Tactical Snack Rig"
+	item_path = /obj/item/storage/belt/military/snack/few

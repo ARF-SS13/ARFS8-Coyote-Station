@@ -424,6 +424,55 @@
 		))
 		new rig_snacks(src)
 
+/obj/item/storage/belt/military/snack/few/Initialize(mapload)
+	. = ..()
+	var/amount = 1
+	var/rig_snacks
+	while(contents.len <= amount)
+		rig_snacks = pick(list(
+			/obj/item/food/candy,
+			/obj/item/food/cheesiehonkers,
+			/obj/item/food/cheesynachos,
+			/obj/item/food/chips,
+			/obj/item/food/cubannachos,
+			/obj/item/food/donkpocket,
+			/obj/item/food/nachos,
+			/obj/item/food/nugget,
+			/obj/item/food/rofflewaffles,
+			/obj/item/food/sosjerky,
+			/obj/item/food/spacetwinkie,
+			/obj/item/food/spaghetti/pastatomato,
+			/obj/item/food/syndicake,
+			/obj/item/reagent_containers/cup/glass/drinkingglass/filled/nuka_cola,
+			/obj/item/reagent_containers/cup/glass/dry_ramen,
+			/obj/item/reagent_containers/cup/soda_cans/cola,
+			/obj/item/reagent_containers/cup/soda_cans/dr_gibb,
+			/obj/item/reagent_containers/cup/soda_cans/lemon_lime,
+			/obj/item/reagent_containers/cup/soda_cans/pwr_game,
+			/obj/item/reagent_containers/cup/soda_cans/space_mountain_wind,
+			/obj/item/reagent_containers/cup/soda_cans/space_up,
+			/obj/item/reagent_containers/cup/soda_cans/starkist,
+		))
+		new rig_snacks(src)
+
+/obj/item/storage/belt/military/plush
+	name = "tactical plushie rig"
+	desc = "a military rig equipped with a tactical assortment of plushies."
+	storage_type = /datum/storage/military_belt/plush
+
+/obj/item/storage/belt/military/plush/full/PopulateContents()
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+
+/obj/item/storage/belt/military/plush/few/PopulateContents()
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+	new /obj/effect/spawner/random/entertainment/plushie_delux(src)
+
 /obj/item/storage/belt/military/abductor
 	name = "agent belt"
 	desc = "A belt used by abductor agents."
