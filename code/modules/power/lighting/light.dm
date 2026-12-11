@@ -455,6 +455,7 @@
 	adjust_overload_soundloop()
 	adjust_overload_filter()
 	adjust_overload_color()
+	adjust_overload_energy()
 	// inflict_overload_heat()
 	return TRUE
 
@@ -485,17 +486,15 @@
 	adjust_overload_brightness(TRUE)
 	adjust_overload_filter(TRUE)
 	// inflict_overload_heat(TRUE) // sucks
+	adjust_overload_soundloop(TRUE)
 	adjust_overload_energy(TRUE)
 	overload_time_spent = 0
 
 /obj/machinery/light/proc/explode_overload()
 	stop_overload()
 	// spawn a mole or so of plasma, hydrogen, and halon!
-	var/turf/local_turf = get_turf(src)
-	var/gas_emit_spawn = "plasma=10;hydrogen=10;tritium=10;TEMP=500"
-	local_turf.atmos_spawn_air(gas_emit_spawn)
-	explosion(local_turf, 0, 0, 1, 2, 15, smoke = TRUE)
 	do_sparks(2)
+	explosion(get_turf(src), 0, 0, 2, 2, 15, smoke = TRUE)
 	burn_out()
 
 /obj/machinery/light/proc/adjust_overload_soundloop(cease)
@@ -506,12 +505,6 @@
 	if(!loop)
 		loop = new /datum/looping_sound/overloading_light(src)
 		loop.start()
-	loop.volume = 10 * overload_coefficient
-	if(loop.volume > 100)
-		loop.volume = 100
-	loop.extra_range = 5 * overload_coefficient
-	if(loop.extra_range > 30)
-		loop.extra_range = 30
 
 /obj/machinery/light/proc/adjust_overload_filter(cease)
 	if(cease || !overloading)
@@ -606,6 +599,11 @@
 // examine verb
 /obj/machinery/light/examine(mob/user)
 	. = ..()
+	if(overloading)
+		. += span_warning("The light is giving off a dangerous electrical buzz! It looks like it might be overloading!")
+		var/timeleft = overload_threshold_explode - overload_time_spent
+		. += span_warning("It looks like it might explode in [DisplayTimeText(timeleft)].")
+		. += span_warning("Quick! Smash it!")
 	switch(status)
 		if(LIGHT_OK)
 			. += span_notice("It is turned [on? "on" : "off"].")
