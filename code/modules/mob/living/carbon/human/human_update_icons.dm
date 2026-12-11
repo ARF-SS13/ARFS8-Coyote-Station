@@ -628,6 +628,9 @@ There are several things that need to be remembered:
 				mutant_override = TRUE
 		// SKYRAT EDIT END
 
+		if(!icon_exists(icon_file, RESOLVE_ICON_STATE(worn_item)))
+			return
+
 		var/mutable_appearance/mask_overlay = wear_mask.build_worn_icon(default_layer = FACEMASK_LAYER, default_icon_file = icon_file, override_file = mutant_override ? icon_file : null) // SKYRAT EDIT CHANGE
 
 		// SKYRAT EDIT ADDITION
