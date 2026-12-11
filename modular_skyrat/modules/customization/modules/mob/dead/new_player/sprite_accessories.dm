@@ -141,6 +141,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/pod_hair
 	icon = 'modular_skyrat/master_files/icons/mob/species/podperson_hair.dmi'
@@ -152,6 +153,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/caps
 	key = "caps"
@@ -171,6 +173,7 @@
 	icon_state = "none"
 	color_src = null
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/caps/round
 	name = "Round"
@@ -184,7 +187,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
-
+	is_blank = TRUE
 
 /// Legs are a special case, they aren't actually sprite_accessories but are updated with them.
 /// These datums exist for selecting legs on preference, and little else
@@ -598,6 +601,7 @@
 	name = "Nude"
 	icon_state = null
 	gender = NEUTER
+	is_blank = TRUE
 
 /datum/sprite_accessory/bra/bra
 	name = "Bra"

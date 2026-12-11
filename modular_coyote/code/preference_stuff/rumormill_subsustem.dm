@@ -635,7 +635,7 @@ SUBSYSTEM_DEF(rumormill)
 	var/datum/rumor/nethack_rumor = nethack_rumors.get_random_rumor()
 	if(just_the_string)
 		return nethack_rumor.rumor_text
-	return nethack_rumors
+	return nethack_rumor
 
 /datum/controller/subsystem/rumormill/proc/get_random_non_saucy_rumor(just_the_string = TRUE, obey_used_rumors = TRUE)
 	return get_random_rumor(just_the_string, HORNYMODE_NONE, obey_used_rumors)
@@ -1527,6 +1527,8 @@ toggle_rumor_specifiable
 
 /datum/rumor_holder/nethack/proc/load_six_hundred_frickin_nethack_rumors()
 	var/rumortext = rustg_file_read("modular_coyote/code/preference_stuff/nethack_rumors.json")
+	if(!rumortext)
+		return // this is gonna get interesting
 	var/list/gigahuge_list = json_decode(rumortext)
 	var/index = 1
 	for(var/probably_a_nethack_rumor in gigahuge_list)

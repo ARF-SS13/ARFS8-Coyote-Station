@@ -66,13 +66,13 @@
 		return
 
 	var/mob/living/throw_mob = held_mob
-	release()
+	release(display_messages = FALSE)
 	return throw_mob
 
 /obj/item/mob_holder/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change)
 	. = ..()
 	if(held_mob && isturf(loc))
-		release()
+		release(display_messages = FALSE)
 
 /obj/item/mob_holder/proc/release(display_messages = TRUE)
 	if(!held_mob)
@@ -95,10 +95,10 @@
 	return TRUE
 
 /obj/item/mob_holder/relaymove(mob/living/user, direction)
-	release()
+	release(display_messages = FALSE)
 
 /obj/item/mob_holder/container_resist_act()
-	release()
+	release(display_messages = FALSE)
 
 /obj/item/mob_holder/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -140,7 +140,7 @@
 		release(display_messages = TRUE, delete_mob = TRUE)
 	return ..()
 
-/obj/item/mob_holder/destructible/release(display_messages = TRUE, delete_mob = FALSE)
+/obj/item/mob_holder/destructible/release(display_messages = FALSE, delete_mob = FALSE)
 	if(delete_mob && held_mob)
 		QDEL_NULL(held_mob)
 	return ..()

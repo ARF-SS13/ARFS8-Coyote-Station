@@ -4,6 +4,7 @@ import { Box, Button, Icon, Section, Stack } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { SideDropdown } from '../../../bubber_components/SideDropdown'; // BUBBER EDIT ADDITION
 import { CharacterPreview } from '../../common/CharacterPreview';
+import { Gender } from '../preferences/gender';
 import {
   createSetPreference,
   Food,
@@ -12,8 +13,8 @@ import {
   type ServerData,
   type Species,
 } from '../types';
+import { DefaultPartsMenu } from './DefaultPartsMenu';
 import { CharacterControls } from './MainPage';
-import { Gender } from '../preferences/gender';
 
 type SpeciesPageInnerProps = {
   handleClose: () => void;
@@ -43,15 +44,23 @@ export function SpeciesPage(props: SpeciesPageProps) {
 
   const slot2: string[] = currentSpecies.category
     ? Object.values(speciesList)
-        .filter((species) => species.category === currentSpecies.category)
+        .filter(
+          (species) =>
+            species.category === currentSpecies.category && !species.is_folder,
+        )
         .map((species) => species.id)
     : [];
 
-  const slot3: string[] = currentSpecies.sub_category && currentSpecies.category
-    ? Object.values(speciesList)
-        .filter((species) => species.sub_category === currentSpecies.sub_category)
-        .map((species) => species.id)
-    : [];
+  const slot3: string[] =
+    currentSpecies.sub_category && currentSpecies.category
+      ? Object.values(speciesList)
+          .filter(
+            (species) =>
+              species.sub_category === currentSpecies.sub_category &&
+              !species.is_folder,
+          )
+          .map((species) => species.id)
+      : [];
 
   //the proper displayed selected things for each visible slot, based on the current species
   const slot1Selected: string = currentSpecies.category
@@ -64,14 +73,14 @@ export function SpeciesPage(props: SpeciesPageProps) {
     ? Object.values(speciesList).filter(
         (species) =>
           species.sub_category === currentSpecies.sub_category &&
-          species.is_folder,
+          !species.is_folder,
       )[0]?.name || currentSpecies.name
     : currentSpecies.name;
   const slot3Selected: string = currentSpecies.sub_sub_category
     ? Object.values(speciesList).filter(
         (species) =>
           species.sub_sub_category === currentSpecies.sub_sub_category &&
-          species.is_folder,
+          !species.is_folder,
       )[0]?.name || currentSpecies.name
     : currentSpecies.name;
 
@@ -79,7 +88,6 @@ export function SpeciesPage(props: SpeciesPageProps) {
     displayText: React.ReactNode;
     value: string;
   };
-
 
   function makeDropdownMenu(
     options: string[],
@@ -104,54 +112,78 @@ export function SpeciesPage(props: SpeciesPageProps) {
   }
 
   const leftsideContainer = (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: '285px' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.5rem',
+        width: '285px',
+        maxWidth: '285px',
+      }}
+    >
       <CharacterPreview
         height="265px"
         width="calc(100% - 1rem)" // SKYRAT EDIT
         id={data.character_preview_view}
       />
       <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem' }}>
-      <CharacterControls
-        gender={data.character_preferences.misc.gender}
-        handleOpenSpecies={() => {}}
-        handleDeleteCharacter={() => {}}
-        handleRotate={(value) => {
-          act('rotate', { backwards: value }); // BUBBER EDIT CHANGE - Original: handleRotate={() => { act('rotate'); }}
-        }}
-        // BUBBER EDIT ADDITION BEGIN
-        handleFood={() => {
-          act('open_food');
-        }}
-        // BUBBER EDIT ADDITION END
-        setGender={createSetPreference(act, 'gender')}
-        showGender={currentSpecies ? !!currentSpecies.sexes : true}
-        canDeleteCharacter={false}
-        showSpecies={false}
-        showDelete={false}
-      />
+        <CharacterControls
+          gender={data.character_preferences.misc.gender}
+          handleOpenSpecies={() => {}}
+          handleDeleteCharacter={() => {}}
+          handleRotate={(value) => {
+            act('rotate', { backwards: value }); // BUBBER EDIT CHANGE - Original: handleRotate={() => { act('rotate'); }}
+          }}
+          // BUBBER EDIT ADDITION BEGIN
+          handleFood={() => {
+            act('open_food');
+          }}
+          // BUBBER EDIT ADDITION END
+          setGender={createSetPreference(act, 'gender')}
+          showGender={currentSpecies ? !!currentSpecies.sexes : true}
+          canDeleteCharacter={false}
+          showSpecies={false}
+          showDelete={false}
+        />
       </div>
       {makeDropdownMenu(slot1, slot1Selected)}
       {makeDropdownMenu(slot2, slot2Selected)}
       {makeDropdownMenu(slot3, slot3Selected)}
-      <SideDropdown
-        selected={data.preview_selection}
-        options={data.preview_options}
-        onSelected={(value) =>
-          act('update_preview', {
-            updated_preview: value,
-          })
-        }
-      />
-      <SideDropdown
-        selected={data.character_preferences.misc.background_state}
-        options={data.background_choices || []}
-        onSelected={(value) =>
-          act('update_background', {
-            new_background: value,
-          })
-        }
-      />
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', width: '50%'}}>
+      <DefaultPartsMenu />
+      <Stack fill>
+        <Stack.Item basis="50%">
+          <SideDropdown
+            width="10%"
+            selected={data.preview_selection}
+            options={data.preview_options}
+            onSelected={(value) =>
+              act('update_preview', {
+                updated_preview: value,
+              })
+            }
+          />
+        </Stack.Item>
+        <Stack.Item basis="50%">
+          <SideDropdown
+            width="10%"
+            selected={data.character_preferences.misc.background_state}
+            options={data.background_choices || []}
+            onSelected={(value) =>
+              act('update_background', {
+                new_background: value,
+              })
+            }
+          />
+        </Stack.Item>
+      </Stack>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '0.5rem',
+          width: '50%',
+        }}
+      >
         <Box
           // its a sproite sheet, but we want to scale it up so tyhe
           // 64x64px sprite fills a larger box
@@ -170,8 +202,8 @@ export function SpeciesPage(props: SpeciesPageProps) {
           <Box
             style={{
               position: 'absolute',
-              top: currentSpecies.category === "pogies" ? '0' : undefined,
-              bottom: currentSpecies.category === "pogies" ? undefined : '0',
+              top: currentSpecies.category === 'pogies' ? '0' : undefined,
+              bottom: currentSpecies.category === 'pogies' ? undefined : '0',
               right: '0',
               backgroundColor: 'hsl(210, 37.5%, 10%)',
               border: '1px solid hsl(210, 37.5%, 45%)',
@@ -181,8 +213,21 @@ export function SpeciesPage(props: SpeciesPageProps) {
               fontFamily: 'comic sans ms',
             }}
           >
-            <div style={{ fontSize: '0.25rem', color: 'hsl(210, 37.5%, 45%)', fontFamily: 'comic sans ms' }}>Hi, my name is:</div>
-            {gendie === Gender.Male ? 'Mr. ' : gendie === Gender.Female ? 'Ms. ' : 'Mx. '} {currentSpecies.name}
+            <div
+              style={{
+                fontSize: '0.25rem',
+                color: 'hsl(210, 37.5%, 45%)',
+                fontFamily: 'comic sans ms',
+              }}
+            >
+              Hi, my name is:
+            </div>
+            {gendie === Gender.Male
+              ? 'Mr. '
+              : gendie === Gender.Female
+                ? 'Ms. '
+                : 'Mx. '}{' '}
+            {currentSpecies.name}
           </Box>
         </Box>
       </div>
@@ -198,7 +243,15 @@ export function SpeciesPage(props: SpeciesPageProps) {
   };
   // the right side!
   const rightTabs = (
-    <div style={{ display: 'flex', flexDirection: 'row', gap: '0.5rem', margin: '0.5rem', fontWeight: 'bold' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'row',
+        gap: '0.5rem',
+        margin: '0.5rem',
+        fontWeight: 'bold',
+      }}
+    >
       <Button
         selected={currentTab === 1}
         onClick={() => setCurrentTab(1)}
@@ -257,7 +310,7 @@ export function SpeciesPage(props: SpeciesPageProps) {
     </div>
   );
 
-  const content = currentTab === 1 ? descriptionContent : mechanicsContent;
+  const content = mechanicsContent;
   const contentContainerStyle: React.CSSProperties = {
     minHeight: 0,
     overflowX: 'hidden',
@@ -281,9 +334,8 @@ export function SpeciesPage(props: SpeciesPageProps) {
       <Stack fill overflow="hidden">
         <Stack.Item width="300px">{leftsideContainer}</Stack.Item>
         <Stack.Item grow style={{ minHeight: 0 }}>
-          <Section fill title={currentSpecies.name} fitted>
+          <Section fill /* title={currentSpecies.name} */ fitted>
             <Stack vertical fill>
-              <Stack.Item>{rightTabs}</Stack.Item>
               <Stack.Item grow style={contentContainerStyle}>
                 {content}
               </Stack.Item>
@@ -429,7 +481,6 @@ function Diet(props: DietProps) {
     );
   }
 
-
   const { liked_food, disliked_food, toxic_food } = diet;
 
   if (
@@ -488,10 +539,14 @@ function Diet(props: DietProps) {
 
     return (
       <div className={className} style={holderStyle}>
-        <div style={{ flexGrow: 1, textAlign: 'center', fontSize: '0.75rem' }} />
+        <div
+          style={{ flexGrow: 1, textAlign: 'center', fontSize: '0.75rem' }}
+        />
         <Icon className={className} name={icon} size={1.4} />
         <div>{name}</div>
-        <div style={{ flexGrow: 1, textAlign: 'center', fontSize: '0.75rem' }} />
+        <div
+          style={{ flexGrow: 1, textAlign: 'center', fontSize: '0.75rem' }}
+        />
       </div>
     );
   }
@@ -536,7 +591,14 @@ function Diet(props: DietProps) {
     ) : null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', padding: '1rem', gap: '0.5rem' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '1rem',
+        gap: '0.5rem',
+      }}
+    >
       {likedFood}
       {dislikedFood}
       {toxicFood}
@@ -545,9 +607,9 @@ function Diet(props: DietProps) {
 }
 
 enum PerkCategory {
-  Positive = "color-bg-green",
-  Negative = "color-bg-red",
-  Neutral = "color-bg-grey",
+  Positive = 'color-bg-green',
+  Negative = 'color-bg-red',
+  Neutral = 'color-bg-grey',
 }
 
 type SpeciesPerkProps = {
@@ -568,8 +630,8 @@ function SpeciesPerk(props: SpeciesPerkProps) {
       kind === PerkCategory.Positive
         ? 'hsl(120, 37.5%, 10%)'
         : kind === PerkCategory.Negative
-        ? 'hsl(0, 37.5%, 10%)'
-        : 'hsl(210, 37.5%, 10%)',
+          ? 'hsl(0, 37.5%, 10%)'
+          : 'hsl(210, 37.5%, 10%)',
     padding: '0.25rem',
   };
   const leftIconStyle: React.CSSProperties = {
@@ -598,9 +660,15 @@ function SpeciesPerk(props: SpeciesPerkProps) {
             name={perk.ui_icon}
             size={1.5}
           />
-          <div style={{ fontWeight: 'bold',
-            textShadow: '1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black',
-          }}>{perk.name}</div>
+          <div
+            style={{
+              fontWeight: 'bold',
+              textShadow:
+                '1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black',
+            }}
+          >
+            {perk.name}
+          </div>
         </div>
         <div style={rightTextStyle}>
           <Box>{perk.description}</Box>
@@ -631,38 +699,37 @@ function SpeciesPerks(props: SpeciesPerksProps) {
   };
 
   const goodPerks =
-    positive.length > 0 ? (
-        positive.map((perk) => {
+    positive.length > 0
+      ? positive.map((perk) => {
           return (
             <div key={perk.name} style={perkStyle}>
               <SpeciesPerk kind={PerkCategory.Positive} perk={perk} />
             </div>
           );
         })
-    ) : null;
+      : null;
 
   const badPerks =
-    negative.length > 0 ? (
-        negative.map((perk) => {
+    negative.length > 0
+      ? negative.map((perk) => {
           return (
             <div key={perk.name} style={perkStyle}>
               <SpeciesPerk kind={PerkCategory.Negative} perk={perk} />
             </div>
           );
         })
-
-    ) : null;
+      : null;
 
   const neutralPerks =
-    neutral.length > 0 ? (
-      neutral.map((perk) => {
-        return (
-          <div key={perk.name} style={perkStyle}>
-            <SpeciesPerk kind={PerkCategory.Neutral} perk={perk} />
-          </div>
-        );
-      })
-    ) : null;
+    neutral.length > 0
+      ? neutral.map((perk) => {
+          return (
+            <div key={perk.name} style={perkStyle}>
+              <SpeciesPerk kind={PerkCategory.Neutral} perk={perk} />
+            </div>
+          );
+        })
+      : null;
 
   return (
     <div

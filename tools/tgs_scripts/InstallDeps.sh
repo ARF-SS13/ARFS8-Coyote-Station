@@ -12,26 +12,31 @@ has_unzip="$(command -v unzip)"
 set -e
 set -x
 
-# apt packages, libssl needed by rust-g but not included in TGS barebones install
-if ! ( [ -x "$has_git" ] && [ -x "$has_curl" ] && [ -x "$has_pip3" ] && [ -x "$has_unzip" ] && [ -f "/usr/lib/i386-linux-gnu/libssl.so" ] ); then
+# rust-g needs 32-bit libssl and BYOND needs 32-bit libcurl.
+if ! ( [ -x "$has_git" ] && [ -x "$has_curl" ] && [ -x "$has_pip3" ] && [ -x "$has_unzip" ] && [ -f "/usr/lib/i386-linux-gnu/libssl.so" ] && [ -f "/usr/lib/i386-linux-gnu/libcurl.so.4" ] ); then
+	apt_packages=(lib32z1 git pkg-config libssl-dev:i386 libssl-dev zlib1g-dev:i386 curl libclang-dev g++-multilib python3 python3-pip unzip)
+	apt_prefix=()
+	if [ -x "$has_sudo" ]; then
+		apt_prefix=(sudo)
+	fi
+
 	echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 	echo "!!! HEY YOU THERE, READING THE TGS LOGS READ THIS!!!"
 	echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 	echo "We are about to try installing native dependencies, we will use 'sudo' if possible for this, but it may fail because the tgstation-server user doesn't have passwordless sudo."
 	echo "WE DO NOT RECOMMEND GRANTING PASSWORDLESS SUDO!!! Instead, install all the dependencies yourself with the following command:"
 	echo ".................................................................................................................................................."
-	echo "sudo apt-get install -y lib32z1 git pkg-config libssl-dev:i386 libssl-dev zlib1g-dev:i386 curl libclang-dev g++-multilib python3 python3-pip unzip"
+	echo "sudo apt-get install -y ${apt_packages[*]} libcurl4t64:i386"
+	echo "Use libcurl4:i386 on distributions that package 32-bit libcurl under that name."
 	echo ".................................................................................................................................................."
 	echo "Attempting to install apt dependencies..."
-	if ! [ -x "$has_sudo" ]; then
-		dpkg --add-architecture i386
-		apt-get update
-		apt-get install -y lib32z1 git pkg-config libssl-dev:i386 libssl-dev zlib1g-dev:i386 curl libclang-dev g++-multilib python3 python3-pip unzip
-	else
-		sudo dpkg --add-architecture i386
-		sudo apt-get update
-		sudo apt-get install -y lib32z1 git pkg-config libssl-dev:i386 libssl-dev zlib1g-dev:i386 curl libclang-dev g++-multilib python3 python3-pip unzip
+	"${apt_prefix[@]}" dpkg --add-architecture i386
+	"${apt_prefix[@]}" apt-get update
+	libcurl_package=libcurl4:i386
+	if apt-cache show libcurl4t64:i386 2>/dev/null | grep -q '^Package: libcurl4t64$'; then
+		libcurl_package=libcurl4t64:i386
 	fi
+	"${apt_prefix[@]}" apt-get install -y "${apt_packages[@]}" "$libcurl_package"
 fi
 
 # install cargo if needed

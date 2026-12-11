@@ -219,8 +219,8 @@
 			return TRUE
 		//SKYRAT EDIT ADDITION END
 
-	if(moving_diagonally)//no mob swap during diagonal moves.
-		return TRUE
+	// if(moving_diagonally)//no mob swap during diagonal moves.
+	// 	return TRUE
 
 	//SPLURT EDIT ADDITION BEGIN - FEATURE_NAME - (sizecode)
 	//handle micro bumping on help intent
@@ -1873,7 +1873,7 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 	if(fire_stacks <= 0)
 		return FALSE
 
-	var/datum/status_effect/fire_handler/fire_stacks/fire_status = has_status_effect(/datum/status_effect/fire_handler/fire_stacks)
+	var/datum/status_effect/fire_handler/fire_stacks/fire_status = has_status_effect(/datum/status_effect/fire_handler/fire_stacks) || has_status_effect(/datum/status_effect/fire_handler/fire_stacks/spaceproof)
 	if(!fire_status || fire_status.on_fire)
 		return FALSE
 
@@ -2062,11 +2062,12 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 
 	//Check the amount of clients exists on the Z level we're leaving from,
 	//this excludes us because at this point we are not registered to any z level.
-	var/old_level_new_clients = (registered_z ? SSmobs.clients_by_zlevel[registered_z].len : null)
-	//No one is left after we're gone, shut off inactive ones
-	if(registered_z && old_level_new_clients == 0)
-		for(var/datum/ai_controller/controller as anything in GLOB.ai_controllers_by_zlevel[registered_z])
-			controller.set_ai_status(AI_STATUS_OFF)
+	if(SSai_controllers.ai_goes_to_sleep_on_z_levels_where_there_are_no_clients_on)
+		var/old_level_new_clients = (registered_z ? SSmobs.clients_by_zlevel[registered_z].len : null)
+		//No one is left after we're gone, shut off inactive ones
+		if(registered_z && old_level_new_clients == 0)
+			for(var/datum/ai_controller/controller as anything in GLOB.ai_controllers_by_zlevel[registered_z])
+				controller.set_ai_status(AI_STATUS_OFF)
 
 	if(new_z)
 		//Check the amount of clients exists on the Z level we're moving towards, excluding ourselves.
@@ -2719,7 +2720,15 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 	on_fall()
 	if(body_position == STANDING_UP) //force them on the ground
 		set_body_position(LYING_DOWN)
-		set_lying_angle(pick(LYING_ANGLE_EAST, LYING_ANGLE_WEST))
+		var/langle = 0
+		switch(dir)
+			if(EAST, NORTHEAST, SOUTHEAST)
+				langle = LYING_ANGLE_EAST
+			if(WEST, NORTHWEST, SOUTHWEST)
+				langle = LYING_ANGLE_WEST
+			else
+				langle = pick(LYING_ANGLE_EAST, LYING_ANGLE_WEST)
+		set_lying_angle(langle)
 
 /// Proc to append behavior to the condition of being floored. Called when the condition ends.
 /mob/living/proc/on_floored_end()

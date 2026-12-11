@@ -229,7 +229,7 @@ SUBSYSTEM_DEF(research)
 			var/datum/techweb_node/P = techweb_nodes[p]
 			if(!istype(P))
 				WARNING("Invalid research prerequisite node with ID [p] detected in node [N.display_name]\[[N.id]\] removed.")
-				.["fail_log"] += "prerequisite node ID [p]  node [N.display_name]\[[N.id]\]."
+				.["fail_log"] += "Invalid research prerequisite node with ID [p] detected in node [N.display_name]\[[N.id]\]."
 				N.prereq_ids  -= p
 				research_node_id_error(p)
 				.["good"] = FALSE
@@ -237,7 +237,7 @@ SUBSYSTEM_DEF(research)
 			var/datum/design/D = techweb_designs[d]
 			if(!istype(D))
 				WARNING("Invalid research design with ID [d] detected in node [N.display_name]\[[N.id]\] removed.")
-				.["fail_log"] += "design with ID [d]  node [N.display_name]\[[N.id]\]."
+				.["fail_log"] += "Invalid research design with ID [d] detected in node [N.display_name]\[[N.id]\]."
 				N.design_ids -= d
 				design_id_error(d)
 				.["good"] = FALSE
@@ -245,16 +245,16 @@ SUBSYSTEM_DEF(research)
 			var/datum/techweb_node/U = techweb_nodes[u]
 			if(!istype(U))
 				WARNING("Invalid research unlock node with ID [u] detected in node [N.display_name]\[[N.id]\] removed.")
-				.["fail_log"] += "unlock node with ID [u]  node [N.display_name]\[[N.id]\]."
+				.["fail_log"] += "Invalid research unlock node with ID [u] detected in node [N.display_name]\[[N.id]\]."
 				N.unlock_ids -= u
 				research_node_id_error(u)
 				.["good"] = FALSE
 		for(var/p in N.required_items_to_unlock)
 			if(!ispath(p))
 				N.required_items_to_unlock -= p
-				.["fail_log"] += "[p] is not a valid path."
+				.["fail_log"] += "[p] is not a valid path to unlock an item."
 				WARNING("[p] is not a valid path.")
-				node_boost_error(N.id, "[p] is not a valid path.")
+				node_boost_error(N.id, "[p] is not a valid path to unlock an item.")
 				.["good"] = FALSE
 			var/list/points = N.required_items_to_unlock[p]
 			if(!isnull(points))

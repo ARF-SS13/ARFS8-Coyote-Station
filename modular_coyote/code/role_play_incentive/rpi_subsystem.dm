@@ -42,7 +42,7 @@ SUBSYSTEM_DEF(rpi)
 	/// saymode = /datum/rpi_chat_rubric
 	var/list/say_rubrics = list()
 	var/list/banned_saymodes = list()
-	var/payout_payward_interval = 20 MINUTES
+	var/payout_payward_interval = 15 MINUTES
 	var/last_tick = 0
 	var/list/departmental_scoreboards = list()
 	var/round_score = 0
@@ -116,7 +116,7 @@ SUBSYSTEM_DEF(rpi)
 /datum/controller/subsystem/rpi/proc/GetMatMarketScalar()
 	if(round_score + round_bank <= 0)
 		return 1
-	var/roundphase = get_round_phase()
+	var/roundphase = SSnarrative.get_round_phase()
 	var/totalscore = (round_score + round_bank) * (1 + roundphase/3)
 	var/logbase = 5
 	totalscore = log(logbase, totalscore)

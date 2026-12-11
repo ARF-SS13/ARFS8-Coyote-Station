@@ -76,6 +76,9 @@ SUBSYSTEM_DEF(ticker)
 
 	var/discord_alerted = FALSE //SKYRAT EDIT - DISCORD PING SPAM PREVENTION
 
+	var/ultra_hardcore_lockdown_ticker_state = FALSE
+	var/permalobby = FALSE
+
 /datum/controller/subsystem/ticker/Initialize()
 	// var/list/provisional_title_music = flist("[global.config.directory]/title_music/sounds/")
 	var/list/provisional_title_music = flist("modular_coyote/sounds/title_music/")
@@ -152,6 +155,7 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/fire()
 	switch(current_state)
 		if(GAME_STATE_STARTUP)
+			CheckLockdown()
 			if(Master.initializations_finished_with_no_players_logged_in)
 				start_at = world.time + (CONFIG_GET(number/lobby_countdown) * 10)
 			for(var/client/C in GLOB.clients)
@@ -162,7 +166,7 @@ SUBSYSTEM_DEF(ticker)
 				// BUBBER EDIT CHANGE BEGIN - Replace with more rich message
 				// send2chat(new /datum/tgs_message_content("New round starting on [SSmapping.current_map.map_name]!"), channel_tag)
 				send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/game_alert_role_id)]> Round **[GLOB.round_id]** starting on [SSmapping.current_map.map_name], [CONFIG_GET(string/servername)]! \nIf you wish to be pinged for game related stuff, go to <#[CONFIG_GET(string/role_assign_channel_id)]> and assign yourself the roles."), channel_tag)
-			current_state = GAME_STATE_PREGAME
+			set_current_state(GAME_STATE_PREGAME)
 		// BUBBERSTATION EDIT START
 			// var/storyteller = CONFIG_GET(string/default_storyteller)
 			// if(storyteller && !SSgamemode.storyteller_vote_can_override()) // SPLURT EDIT - Original: if(storyteller)
@@ -179,6 +183,7 @@ SUBSYSTEM_DEF(ticker)
 
 			fire()
 		if(GAME_STATE_PREGAME)
+			CheckLockdown()
 				//lobby stats for statpanels
 			if(isnull(timeLeft))
 				timeLeft = max(0,start_at - world.time)
@@ -194,7 +199,7 @@ SUBSYSTEM_DEF(ticker)
 						++total_admins_ready
 
 			job_estimation_list = get_job_estimation(readied_players) //BUBBER EDIT ADDITION
-			if(start_immediately)
+			if(start_immediately && !permalobby)
 				timeLeft = 0
 
 			//countdown
@@ -206,9 +211,9 @@ SUBSYSTEM_DEF(ticker)
 				send_tip_of_the_round(world, selected_tip)
 				tipped = TRUE
 
-			if(timeLeft <= 0)
+			if(timeLeft <= 0 && !permalobby)
 				SEND_SIGNAL(src, COMSIG_TICKER_ENTER_SETTING_UP)
-				current_state = GAME_STATE_SETTING_UP
+				set_current_state(GAME_STATE_SETTING_UP)
 				Master.SetRunLevel(RUNLEVEL_SETUP)
 				SSevents.reschedule() // SKYRAT EDIT ADDITION
 				if(start_immediately)
@@ -217,7 +222,7 @@ SUBSYSTEM_DEF(ticker)
 		if(GAME_STATE_SETTING_UP)
 			if(!setup())
 				//setup failed
-				current_state = GAME_STATE_STARTUP
+				set_current_state(GAME_STATE_STARTUP)
 				start_at = world.time + (CONFIG_GET(number/lobby_countdown) * 10)
 				timeLeft = null
 				Master.SetRunLevel(RUNLEVEL_LOBBY)
@@ -227,11 +232,17 @@ SUBSYSTEM_DEF(ticker)
 			check_queue()
 
 			if(!roundend_check_paused && (check_finished() || force_ending))
-				current_state = GAME_STATE_FINISHED
+				set_current_state(GAME_STATE_FINISHED)
 				toggle_ooc(TRUE) // Turn it on
 				toggle_dooc(TRUE)
 				declare_completion(force_ending)
 				Master.SetRunLevel(RUNLEVEL_POSTGAME)
+
+/datum/controller/subsystem/ticker/proc/set_current_state(new_state)
+	if(permalobby)
+		if(current_state <= GAME_STATE_PREGAME && new_state > GAME_STATE_PREGAME)
+			return
+	current_state = new_state
 
 /// Checks if the round should be ending, called every ticker tick
 /datum/controller/subsystem/ticker/proc/check_finished()
@@ -345,10 +356,23 @@ SUBSYSTEM_DEF(ticker)
 		for(var/holidayname in GLOB.holidays)
 			var/datum/holiday/holiday = GLOB.holidays[holidayname]
 			to_chat(world, span_info(holiday.greet()))
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		player.update_title_screen()
 
 	PostSetup()
 
 	return TRUE
+
+/datum/controller/subsystem/ticker/proc/CheckLockdown()
+	if(ultra_hardcore_lockdown_ticker_state == GLOB.ultra_hardcore_lockdown.locked)
+		return
+	if(GLOB.ultra_hardcore_lockdown.locked)
+		SetTimeLeft(-1)
+		permalobby = TRUE
+	else
+		permalobby = FALSE
+		SetTimeLeft(1 MINUTES)
+	ultra_hardcore_lockdown_ticker_state = GLOB.ultra_hardcore_lockdown.locked
 
 /datum/controller/subsystem/ticker/proc/PostSetup()
 	set waitfor = FALSE

@@ -330,3 +330,12 @@
 	default_skin = "asteroid"
 	max_heat_protection_temperature = SPACE_SUIT_MAX_TEMP_PROTECT
 	min_cold_protection_temperature = SPACE_SUIT_MIN_TEMP_PROTECT
+
+
+
+//ARFS8 Ears
+
+/datum/sprite_accessory/ears/bunny_oval
+	name = "Bunny (Oval)"
+	icon = 'modular_coyote/icons/mob/ears32x64.dmi'
+	icon_state = "bunnyoval"

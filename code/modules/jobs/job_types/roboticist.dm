@@ -64,5 +64,6 @@
 	name = "Roboticist (MODsuit)"
 	back = /obj/item/mod/control/pre_equipped/standard
 	suit = null
+	suit_store = null
 	mask = /obj/item/clothing/mask/breath
 	internals_slot = ITEM_SLOT_SUITSTORE

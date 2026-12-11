@@ -518,9 +518,8 @@
 	decal_reagent = /datum/reagent/consumable/liquidgibs
 	reagent_amount = 5
 	is_mopped = TRUE // probably shouldn't be, but janitor powercreep
+	action_on_sweeping = SWEEP_ACTION_ACT
 
-	/// Lazylist with information about the diseases our streaking spawns
-	var/list/streak_diseases
 	/// Do these gibs produce squishy sounds?
 	var/squishy = TRUE
 	/// Do these gibs have a separate non-blood-colored overlay?

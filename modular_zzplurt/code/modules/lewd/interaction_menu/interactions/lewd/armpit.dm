@@ -1,6 +1,6 @@
 /datum/interaction/lewd/armpit_fuck
-	name = "Armpit Fuck"
-	description = "Fuck their armpit."
+	name = "Grind Armpit"
+	description = "Rub your penis against their armpit."
 	interaction_requires = list(INTERACTION_REQUIRE_TARGET_TOPLESS)
 	user_required_parts = list(ORGAN_SLOT_PENIS = REQUIRE_GENITAL_EXPOSED)
 	cum_genital = list(CLIMAX_POSITION_USER = CLIMAX_PENIS)

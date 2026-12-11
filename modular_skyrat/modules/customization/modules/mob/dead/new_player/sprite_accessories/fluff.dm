@@ -10,6 +10,7 @@
 	name = SPRITE_ACCESSORY_NONE
 	icon_state = "none"
 	factual = FALSE
+	is_blank = TRUE
 
 /datum/sprite_accessory/fluff/moth/is_hidden(mob/living/carbon/human/human)
 	if(human.covered_slots & HIDEHAIR)

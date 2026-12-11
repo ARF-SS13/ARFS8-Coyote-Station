@@ -66,6 +66,7 @@ GLOBAL_LIST_INIT(available_erp_ui_styles, list(
 	var/atom/movable/screen/floor_change
 
 	var/atom/movable/screen/hand_item_folder
+	var/atom/movable/screen/consent_intent
 
 	var/list/static_inventory = list() //the screen objects which are static
 	var/list/toggleable_inventory = list() //the screen objects which can be hidden
@@ -121,6 +122,7 @@ GLOBAL_LIST_INIT(available_erp_ui_styles, list(
 	var/atom/movable/screen/stamina
 	var/atom/movable/screen/healthdoll/healthdoll
 	var/atom/movable/screen/posebutton/posebutt
+	var/atom/movable/screen/rolltry/trybutt
 	var/atom/movable/screen/spacesuit
 	var/atom/movable/screen/hunger/hunger
 

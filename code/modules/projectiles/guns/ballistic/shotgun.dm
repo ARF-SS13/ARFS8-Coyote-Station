@@ -66,6 +66,7 @@
 	desc = "A sturdy shotgun with a fixed tactical stock designed for non-lethal riot control and carp hunting."
 	icon_state = "sec_shotgun"
 	inhand_icon_state = "sec_shotgun"
+	worn_icon_state = "shotgun"
 	fire_delay = 8 DECISECONDS
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot
 	sawn_desc = "The warden better not catch you modifying armory equipment."
@@ -102,6 +103,7 @@
 	desc = "A polymer shotgun with an extended tube for hunting a lot of carp."
 	icon_state = "tac_shotgun"
 	inhand_icon_state = "tac_shotgun"
+	worn_icon_state = "shotgun"
 	fire_delay = 8 DECISECONDS
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/riot
 	sawn_desc = null

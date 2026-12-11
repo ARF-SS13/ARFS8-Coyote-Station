@@ -1810,7 +1810,7 @@
 	dir = 4
 	},
 /mob/living/basic/bot/medbot/stationary{
-	damage_type_healer = "all_damage";
+	damage_type_healer = 31;
 	heal_amount = 5;
 	heal_threshold = 0;
 	skin = "adv";

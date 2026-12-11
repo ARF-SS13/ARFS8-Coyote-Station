@@ -2,6 +2,7 @@
 GLOBAL_VAR_INIT(use_preloader, FALSE)
 GLOBAL_LIST_INIT(_preloader_attributes, null)
 GLOBAL_LIST_INIT(_preloader_path, null)
+GLOBAL_LIST_EMPTY(_vars_that_dont_exist)
 
 /// Preloader datum
 /datum/map_preloader
@@ -18,6 +19,9 @@ GLOBAL_LIST_INIT(_preloader_path, null)
 	GLOB.use_preloader = FALSE
 	var/list/attributes = GLOB._preloader_attributes
 	for(var/attribute in attributes)
+		if(!(attribute in what.vars))
+			log_busted_(what, attribute)
+			continue
 		var/value = attributes[attribute]
 		if(islist(value))
 			value = deep_copy_list(value)
@@ -28,6 +32,12 @@ GLOBAL_LIST_INIT(_preloader_path, null)
 			GLOB.dirty_vars += message
 		#endif
 		what.vars[attribute] = value
+
+/proc/log_busted_(atom/what, attribute)
+	var/message = ""
+	message += "[what.type] at [AREACOORD(what)] - invalid variable: [attribute]. Fenny fix please!"
+	GLOB._vars_that_dont_exist += message
+	log_mapping("BUSTED VAR: [message]")
 
 /// Template noop (no operation) is used to skip a turf or area when the template is loaded this allows for template transparency
 /// ex. if a ship has gaps in its design, you would use template_noop to fill these in so that when the ship moves z-level, any

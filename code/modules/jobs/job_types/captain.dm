@@ -97,7 +97,7 @@
 	if(!special_charter)
 		return
 
-	backpack_contents -= /obj/item/station_charter
+	LAZYREMOVE(backpack_contents, /obj/item/station_charter)
 
 	if(!l_hand)
 		l_hand = /obj/item/station_charter/banner

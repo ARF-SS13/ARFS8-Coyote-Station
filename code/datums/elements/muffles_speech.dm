@@ -33,10 +33,12 @@
 		return COMPONENT_CANT_EMOTE
 	return NONE
 
-/datum/element/muffles_speech/proc/muzzle_talk(datum/source, list/speech_args)
+/datum/element/muffles_speech/proc/muzzle_talk(datum/source, list/speech_args, list/message_data)
 	SIGNAL_HANDLER
+	muffle_speech(source, speech_args)
 
-	if(HAS_TRAIT(source, TRAIT_SIGN_LANG))
+/proc/muffle_speech(atom/speaker, list/speech_args, list/message_data)
+	if(HAS_TRAIT(speaker, TRAIT_SIGN_LANG))
 		return
 	var/spoken_message = speech_args[SPEECH_MESSAGE]
 	if(spoken_message)

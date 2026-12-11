@@ -134,7 +134,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 	)
 	sheet_type = /obj/item/stack/sheet/mineral/gold
 	ore_type = /obj/item/stack/ore/gold
-	value_per_unit = 125 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 75 / SHEET_MATERIAL_AMOUNT
 	tradable = TRUE
 	tradable_base_quantity = MATERIAL_QUANTITY_RARE
 	smmp = /datum/mat_market_params/precious
@@ -173,7 +173,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 	ore_type = /obj/item/stack/ore/diamond
 	alpha = 132
 	starlight_color = COLOR_BLUE_LIGHT
-	value_per_unit = 500 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 300 / SHEET_MATERIAL_AMOUNT
 	strength_modifier = 1.1
 	integrity_modifier = 1.25
 	tradable = TRUE
@@ -264,7 +264,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 	)
 	sheet_type = /obj/item/stack/sheet/mineral/plasma
 	ore_type = /obj/item/stack/ore/plasma
-	value_per_unit = 200 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 50 / SHEET_MATERIAL_AMOUNT
 	beauty_modifier = 0.15
 	armor_modifiers = list(MELEE = 1.4, BULLET = 0.7, ENERGY = 1.2, BIO = 1.2, ACID = 0.5)
 	mineral_rarity = MATERIAL_RARITY_PRECIOUS
@@ -371,7 +371,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 	)
 	sheet_type = /obj/item/stack/sheet/mineral/bananium
 	ore_type = /obj/item/stack/ore/bananium
-	value_per_unit = 1000 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 200 / SHEET_MATERIAL_AMOUNT
 	beauty_modifier = 0.5
 	armor_modifiers = list(BOMB = 100, FIRE = 10) //Clowns cant be blown away.
 	mineral_rarity = MATERIAL_RARITY_UNDISCOVERED
@@ -478,7 +478,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/mineral/runite
-	value_per_unit = 600 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 100 / SHEET_MATERIAL_AMOUNT
 	beauty_modifier = 0.5
 	armor_modifiers = list(MELEE = 1.35, BULLET = 2, LASER = 0.5, ENERGY = 1.25, BOMB = 1.25, BIO = 1, FIRE = 1.4, ACID = 1) //rune is weak against magic lasers but strong against bullets. This is the combat triangle.
 	mineral_rarity = MATERIAL_RARITY_UNDISCOVERED
@@ -665,7 +665,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/mineral/mythril
-	value_per_unit = 1500 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 500 / SHEET_MATERIAL_AMOUNT
 	strength_modifier = 1.2
 	armor_modifiers = list(MELEE = 1.5, BULLET = 1.5, LASER = 1.5, ENERGY = 1.5, BOMB = 1.5, BIO = 1.5, FIRE = 1.5, ACID = 1.5)
 	beauty_modifier = 0.5
@@ -757,7 +757,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/mineral/metal_hydrogen
-	value_per_unit = 700 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 300 / SHEET_MATERIAL_AMOUNT
 	beauty_modifier = 0.35
 	strength_modifier = 1.2
 	armor_modifiers = list(MELEE = 1.35, BULLET = 1.3, LASER = 1.3, ENERGY = 1.25, BOMB = 0.7, BIO = 1, FIRE = 1.3, ACID = 1)
@@ -893,7 +893,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/runed_metal
-	value_per_unit = 1500 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 140 / SHEET_MATERIAL_AMOUNT
 	armor_modifiers = list(MELEE = 1.2, BULLET = 1.2, LASER = 1, ENERGY = 1, BOMB = 1.2, BIO = 1.2, FIRE = 1.5, ACID = 1.5)
 	beauty_modifier = -0.15
 	texture_layer_icon_state = "runed"
@@ -1043,7 +1043,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/bone
-	value_per_unit = 100 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 5 / SHEET_MATERIAL_AMOUNT
 	armor_modifiers = list(MELEE = 1.2, BULLET = 0.75, LASER = 0.75, ENERGY = 1.2, BOMB = 1, BIO = 1, FIRE = 1.5, ACID = 1.5)
 	beauty_modifier = -0.2
 	fish_weight_modifier = 1.05
@@ -1133,7 +1133,7 @@ Unless you know what you're doing, only use the first three numbers. They're in 
 		MAT_CATEGORY_ITEM_MATERIAL_COMPLEMENTARY = TRUE,
 		)
 	sheet_type = /obj/item/stack/sheet/mineral/zaukerite
-	value_per_unit = 900 / SHEET_MATERIAL_AMOUNT
+	value_per_unit = 150 / SHEET_MATERIAL_AMOUNT
 	armor_modifiers = list(MELEE = 0.9, BULLET = 0.9, LASER = 1.75, ENERGY = 1.75, BOMB = 0.5, BIO = 1, FIRE = 0.1, ACID = 1)
 	beauty_modifier = 0.001
 	fish_weight_modifier = 1.2

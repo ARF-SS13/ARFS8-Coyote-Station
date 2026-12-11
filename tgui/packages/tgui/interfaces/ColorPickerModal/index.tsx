@@ -10,6 +10,7 @@ import { Autofocus, Box, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { Loader } from '../common/Loader';
+import { PickerPalette } from '../common/PickerPalette';
 import { ColorSelector } from './ColorSetter';
 
 interface ColorPickerData {
@@ -21,6 +22,7 @@ interface ColorPickerData {
   timeout: number;
   title: string;
   default_color: string;
+  palette?: string[];
 }
 
 type ColorPickerModalProps = any;
@@ -44,7 +46,7 @@ export const ColorPickerModal: React.FC<ColorPickerModalProps> = () => {
 
   return (
     <Window
-      height={message ? 465 : 430}
+      height={(message ? 465 : 430) + (data.palette ? 40 : 0)}
       title={title}
       width={700}
       theme="generic"
@@ -60,6 +62,14 @@ export const ColorPickerModal: React.FC<ColorPickerModalProps> = () => {
                   {message}
                 </Box>
               </Section>
+            </Stack.Item>
+          )}
+          {data.palette && (
+            <Stack.Item>
+              <PickerPalette
+                colors={data.palette}
+                onSelect={(color) => setSelectedColor(hexToHsva(color))}
+              />
             </Stack.Item>
           )}
           <Stack.Item grow>

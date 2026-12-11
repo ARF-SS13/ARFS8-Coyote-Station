@@ -66,6 +66,7 @@
 		/area/station/solars,
 		/area/station/holodeck,
 		/area/station/maintenance,
+		SIZE_WHITELISTED_AREA_CONTENTS,
 	))
 
 	//Subtypes from the above that actually should explode.

@@ -7,9 +7,9 @@ SUBSYSTEM_DEF(stock_market)
 	/// Associated list of market datums for each material.
 	var/list/market_datums = list()
 	/// max multiplier for max price
-	var/price_max_mult = 5
+	var/price_max_mult = 2
 	/// min multiplier for min price
-	var/price_min_mult = 2
+	var/price_min_mult = 1.5
 	/// max mult for quantity
 	var/quantity_max_mult = 10
 	/// min mult for quantity
@@ -188,7 +188,7 @@ SUBSYSTEM_DEF(stock_market)
  * Adjusts prices and quantities for all (base) materials based on chance, RPI, and round phase
  *  */
 /datum/controller/subsystem/stock_market/proc/update_market()
-	var/roundphase = get_round_phase()
+	var/roundphase = SSnarrative.get_round_phase()
 	var/rpi_score = SSrpi.GetMatMarketScalar()
 	var/rpimaxeff = 10
 	var/rpi_eff = clamp(rpi_score/rpimaxeff, 0, 1)

@@ -6,7 +6,7 @@ import type {
   LoadoutList,
   typePath,
 } from './CharacterPreferences/loadout/base';
-import { Gender } from './preferences/gender';
+import type { Gender } from './preferences/gender';
 
 export enum Food {
   Alcohol = 'ALCOHOL',
@@ -71,7 +71,6 @@ export type Species = {
     toxic_food: Food[];
   };
 
-  alt_prefixes: string[];
   order: number;
   category: string;
   sub_category: string;
@@ -120,6 +119,7 @@ export type Marking = {
   name: string;
   color: string;
   marking_id: string;
+  emissive: BooleanLike;
 };
 
 export type MarkingData = {
@@ -211,7 +211,7 @@ export type CharacterPreferencesData = {
   ooc_preferences: Record<string, unknown>; // BUBBER EDIT ADDITION: more character setup tabs
   silicon_preferences: Record<string, unknown>; // BUBBER EDIT ADDITION: more character setup tabs
   supplemental_features: Record<string, unknown>;
-  manually_rendered_features: Record<string, string>;
+  manually_rendered_features: Record<string, unknown>;
 
   names: Record<string, string>;
 
@@ -243,10 +243,6 @@ export type CharacterPreferencesData = {
   server_temperaments: TemperamentBuild[];
   server_builds: TemperamentBuild[];
   server_backgrounds: TemperamentBuild[];
-  //format: [[background1, background2, background3], [background4, background5, background6], ...]
-  server_backgrounds_paginated: TemperamentBuild[][];
-  //format: {subcategory1: [background1, background2, background3], subcategory2: [background4, background5, background6], ...}
-  server_tab_groups: Record<string, TemperamentBuild[]>;
   server_tabs: string[]; // coming from inferno, ts makes ts much easier
 
   player_rumor_slot: RumorSlotData;

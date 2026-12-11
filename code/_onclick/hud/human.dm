@@ -91,6 +91,9 @@
 	hand_item_folder = new /atom/movable/screen/hand_item_folder(null, src)
 	static_inventory += hand_item_folder
 
+	consent_intent = new /atom/movable/screen/shats_toggle(null, src)
+	static_inventory += consent_intent
+
 	floor_change = new /atom/movable/screen/floor_changer/vertical(null, src)
 	floor_change.icon = ui_style
 	floor_change.screen_loc = ui_human_floor_changer
@@ -289,6 +292,9 @@
 
 	posebutt = new /atom/movable/screen/posebutton(null, src)
 	infodisplay += posebutt
+
+	trybutt = new /atom/movable/screen/rolltry(null, src)
+	infodisplay += trybutt
 
 	stamina = new /atom/movable/screen/stamina(null, src)
 	infodisplay += stamina

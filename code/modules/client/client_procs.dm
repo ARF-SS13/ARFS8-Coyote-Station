@@ -325,55 +325,55 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 		for(var/player_ckey in GLOB.joined_player_list)
 			joined_players[player_ckey] = 1
 
-		for(var/joined_player_ckey in (GLOB.directory | joined_players))
-			if (!joined_player_ckey || joined_player_ckey == ckey)
-				continue
+		// for(var/joined_player_ckey in (GLOB.directory | joined_players))
+		// 	if (!joined_player_ckey || joined_player_ckey == ckey)
+		// 		continue
 
-			var/datum/prefs_holder/joined_player_preferences = GLOB.preferences_datums[joined_player_ckey]
-			if(!joined_player_preferences)
-				continue //this shouldn't happen.
+		// 	var/datum/prefs_holder/joined_player_preferences = GLOB.preferences_datums[joined_player_ckey]
+		// 	if(!joined_player_preferences)
+		// 		continue //this shouldn't happen.
 
-			var/client/potential_match = GLOB.directory[joined_player_ckey]
+		// 	// var/client/potential_match = GLOB.directory[joined_player_ckey]
 
-			var/matched_ip = null
-			var/matched_cid = null
-			var/same_round = FALSE
+		// 	var/matched_ip = null
+		// 	var/matched_cid = null
+		// 	var/same_round = FALSE
 
-			if(joined_player_preferences.last_ip == address)
-				matched_ip = "IP [address]"
+		// 	if(joined_player_preferences.last_ip == address)
+		// 		matched_ip = "IP [address]"
 
-			if(joined_player_preferences.last_id == computer_id)
-				matched_cid = "Computer ID [computer_id]"
-				alert_mob_dupe_login = TRUE
+		// 	if(joined_player_preferences.last_id == computer_id)
+		// 		matched_cid = "Computer ID [computer_id]"
+		// 		alert_mob_dupe_login = TRUE
 
-			if(isnull(matched_ip) && isnull(matched_cid))
-				continue
+		// 	if(isnull(matched_ip) && isnull(matched_cid))
+		// 		continue
 
-			if (joined_players[joined_player_ckey])
-				same_round = TRUE
+		// 	if (joined_players[joined_player_ckey])
+		// 		same_round = TRUE
 
-			var/double_match = !isnull(matched_ip) && !isnull(matched_cid)
+		// 	var/double_match = !isnull(matched_ip) && !isnull(matched_cid)
 
-			if(double_match && same_round)
-				alert_admin_multikey = TRUE
+		// 	if(double_match && same_round)
+		// 		alert_admin_multikey = TRUE
 
-			var/list/concatables = list()
-			concatables += span_danger(span_bold("[double_match ? "MULTIKEY" : "Notice"]:"))
-			concatables += "<span class='notice'>Connecting player [key_name_admin(src)] has the same"
-			if(double_match)
-				concatables += "!BOTH! [matched_ip] and [matched_cid]"
-			else
-				concatables += (!isnull(matched_ip) ? matched_ip : matched_cid)
-			concatables += "as [isnull(potential_match) ? "[joined_player_ckey] (no longer logged in)" : "[key_name_admin(potential_match)]"]"
-			if(same_round)
-				concatables += span_bold("in the current round")
+			// var/list/concatables = list()
+			// concatables += span_danger(span_bold("[double_match ? "MULTIKEY" : "Notice"]:"))
+			// concatables += "<span class='notice'>Connecting player [key_name_admin(src)] has the same"
+			// if(double_match)
+			// 	concatables += "!BOTH! [matched_ip] and [matched_cid]"
+			// else
+			// 	concatables += (!isnull(matched_ip) ? matched_ip : matched_cid)
+			// concatables += "as [isnull(potential_match) ? "[joined_player_ckey] (no longer logged in)" : "[key_name_admin(potential_match)]"]"
+			// if(same_round)
+			// 	concatables += span_bold("in the current round")
 
-			concatables += "</span>"
+			// concatables += "</span>"
 
-			var/sendable_string = jointext(concatables, " ")
+			// var/sendable_string = jointext(concatables, " ")
 
-			message_admins(sendable_string)
-			log_admin_private(strip_html_full(sendable_string, MAX_MESSAGE_LEN))
+			// message_admins(sendable_string)
+			// log_admin_private(strip_html_full(sendable_string, MAX_MESSAGE_LEN))
 
 	. = ..() //calls mob.Login()
 

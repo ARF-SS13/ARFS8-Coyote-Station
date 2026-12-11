@@ -20,5 +20,6 @@ else
   cd byond
   make here
   echo "$BYOND_MAJOR.$BYOND_MINOR" > "$HOME/BYOND/version.txt"
+  chmod +x $HOME/BYOND/byond/bin/*
   cd ~/
 fi

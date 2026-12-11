@@ -13,13 +13,11 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive'; // BUBBER EDIT ADDITION
 import { classes } from 'tgui-core/react';
 import { createSearch } from 'tgui-core/string';
 
 import { SideDropdown } from '../../../bubber_components/SideDropdown'; // BUBBER EDIT ADDITION
 import { CharacterPreview } from '../../common/CharacterPreview';
-import { PageButton } from '../components/PageButton'; // BUBBER EDIT ADDITION
 import { RandomizationButton } from '../components/RandomizationButton';
 import { features } from '../preferences/features';
 import {
@@ -37,6 +35,13 @@ import { useRandomToggleState } from '../useRandomToggleState';
 import { useServerPrefs } from '../useServerPrefs';
 import { DeleteCharacterPopup } from './DeleteCharacterPopup';
 import { MultiNameInput, NameInput } from './names';
+import { PreferenceTabs } from './PreferenceTabs';
+import {
+  categorizePreferences,
+  orderedPreferenceEntries,
+  PrefGroup,
+  PrefPage,
+} from './preferenceCategories';
 
 const CLOTHING_CELL_SIZE = 54;
 const CLOTHING_SIDEBAR_ROWS = 12.4; // BUBBER EDIT CHANGE - ORIGINAL:  9
@@ -104,29 +109,29 @@ export function CharacterControls(props: CharacterControlsProps) {
         </Stack.Item>
       )}
       {/* BUBBER EDIT ADDITION START */}
-        <Stack.Item>
-          <Button
-            onClick={props.handleFood}
-            fontSize="22px"
-            icon="drumstick-bite"
-            tooltip="Edit Food Preferences"
-            tooltipPosition="top"
-          />
-        </Stack.Item>
+      <Stack.Item>
+        <Button
+          onClick={props.handleFood}
+          fontSize="22px"
+          icon="drumstick-bite"
+          tooltip="Edit Food Preferences"
+          tooltipPosition="top"
+        />
+      </Stack.Item>
 
       {/* BUBBER EDIT ADDITION END */}
       {props.showDelete && (
-      <Stack.Item>
-        <Button
-          onClick={props.handleDeleteCharacter}
-          fontSize="22px"
-          icon="trash"
-          color="red"
-          tooltip="Delete Character"
-          tooltipPosition="top"
-          disabled={!props.canDeleteCharacter}
-        />
-      </Stack.Item>
+        <Stack.Item>
+          <Button
+            onClick={props.handleDeleteCharacter}
+            fontSize="22px"
+            icon="trash"
+            color="red"
+            tooltip="Delete Character"
+            tooltipPosition="top"
+            disabled={!props.canDeleteCharacter}
+          />
+        </Stack.Item>
       )}
     </Stack>
   );
@@ -371,7 +376,7 @@ function MainFeature(props: MainFeatureProps) {
   );
 }
 
-const createSetRandomization =
+export const createSetRandomization =
   (preference: string) => (newSetting: RandomSetting) => {
     sendAct('set_random_preference', {
       preference,
@@ -383,22 +388,25 @@ function sortPreferences(array: [string, unknown][]) {
   return sortBy(array, [([featureId]) => features[featureId]?.name]);
 }
 
-type PreferenceListProps = {
+export type PreferenceListProps = {
   preferences: Record<string, unknown>;
   randomizations: Record<string, RandomSetting>;
   maxHeight: string;
   mixins?: Record<string, unknown>;
   children?: ReactNode;
+  page?: PrefPage;
 };
 
 // The main thing for character preferences! Its whats shown under the Character Tab
 // and filtered by whats in the search bar
 export function PreferenceList(props: PreferenceListProps) {
   const { act } = useBackend<PreferencesMenuData>();
-  const { preferences, randomizations, maxHeight, mixins, children } = props;
-
-  // combines the preferences with the mixins, alphabetically sorts them, and returns the sorted array of entries
-  const mixed_in_prefs = mixins ? { ...preferences, ...mixins } : preferences;
+  const { preferences, randomizations, maxHeight, mixins, children, page } =
+    props;
+  const entries = sortPreferences(Object.entries(preferences));
+  if (page !== undefined) {
+    orderedPreferenceEntries(entries, page);
+  }
 
   return (
     <Stack.Item
@@ -413,45 +421,43 @@ export function PreferenceList(props: PreferenceListProps) {
       maxHeight={maxHeight}
     >
       <LabeledList>
-        {sortPreferences(Object.entries(mixed_in_prefs)).map(
-          ([featureId, value]) => {
-            const feature = features[featureId];
-            const randomSetting = randomizations[featureId];
+        {entries.map(([featureId, value]) => {
+          const feature = features[featureId];
+          const randomSetting = randomizations[featureId];
 
-            if (feature === undefined) {
-              return <Fragment key={featureId} />;
-            }
+          if (feature === undefined) {
+            return <Fragment key={featureId} />;
+          }
 
-            return (
-              <LabeledList.Item
-                key={featureId}
-                label={feature.name}
-                tooltip={feature.description}
-                tooltipPosition="right"
-                verticalAlign="middle"
-              >
-                <Stack fill>
-                  {randomSetting && (
-                    <Stack.Item>
-                      <RandomizationButton
-                        setValue={createSetRandomization(featureId)}
-                        value={randomSetting}
-                      />
-                    </Stack.Item>
-                  )}
-
-                  <Stack.Item grow>
-                    <FeatureValueInput
-                      feature={feature}
-                      featureId={featureId}
-                      value={value}
+          return (
+            <LabeledList.Item
+              key={featureId}
+              label={feature.name}
+              tooltip={feature.description}
+              tooltipPosition="right"
+              verticalAlign="middle"
+            >
+              <Stack fill>
+                {randomSetting && (
+                  <Stack.Item>
+                    <RandomizationButton
+                      setValue={createSetRandomization(featureId)}
+                      value={randomSetting}
                     />
                   </Stack.Item>
-                </Stack>
-              </LabeledList.Item>
-            );
-          },
-        )}
+                )}
+
+                <Stack.Item grow>
+                  <FeatureValueInput
+                    feature={feature}
+                    featureId={featureId}
+                    value={value}
+                  />
+                </Stack.Item>
+              </Stack>
+            </LabeledList.Item>
+          );
+        })}
       </LabeledList>
     </Stack.Item>
   );
@@ -541,94 +547,23 @@ export function MainPage(props: MainPageProps) {
     delete nonContextualPreferences.random_name;
   }
 
-  // BUBBER EDIT ADDITION BEGIN: SWAPPABLE PREF MENUS
-  enum PrefPage {
-    CharBasics, // Character basics
-    Visual, // The visual parts
-    Lore, // Lore, Flavor Text, Age, Records
-    OOCPref, // OOC preferences
-    Silicon, // Silicon prefs
-  }
+  const categorizedPreferences = categorizePreferences({
+    character_basics: characterBasicsPreferences,
+    secondary_features: contextualPreferences,
+    non_contextual: nonContextualPreferences,
+    ooc_preferences: oocPrefPreferences,
+    silicon_preferences: siliconPreferences,
+    game_preferences: data.character_preferences.game_preferences || {},
+  });
 
-  const [currentPrefPage, setCurrentPrefPage] = useState(PrefPage.CharBasics);
-
-  let prefPageContents;
-  switch (currentPrefPage) {
-    case PrefPage.CharBasics:
-      prefPageContents = (
-        <PreferenceList
-          randomizations={getRandomization(
-            characterBasicsPreferences,
-            serverData,
-            randomBodyEnabled,
-          )}
-          preferences={characterBasicsPreferences}
-          maxHeight="auto"
-        />
-      );
-      break;
-    case PrefPage.Visual:
-      prefPageContents = (
-        <PreferenceList
-          randomizations={getRandomization(
-            contextualPreferences,
-            serverData,
-            randomBodyEnabled,
-          )}
-          preferences={contextualPreferences}
-          maxHeight="auto"
-        />
-      );
-      break;
-    case PrefPage.Lore:
-      prefPageContents = (
-        <PreferenceList
-          randomizations={getRandomization(
-            nonContextualPreferences,
-            serverData,
-            randomBodyEnabled,
-          )}
-          preferences={nonContextualPreferences}
-          maxHeight="auto"
-        />
-      );
-      break;
-    case PrefPage.OOCPref:
-      prefPageContents = (
-        <PreferenceList
-          randomizations={getRandomization(
-            oocPrefPreferences,
-            serverData,
-            randomBodyEnabled,
-          )}
-          preferences={oocPrefPreferences}
-          maxHeight="auto"
-        />
-      );
-      break;
-    case PrefPage.Silicon:
-      prefPageContents = (
-        <>
-          <NoticeBox info>
-            This tab is for preferences that only apply when playing the AI or
-            Cyborg jobs!
-          </NoticeBox>
-          <PreferenceList
-            randomizations={getRandomization(
-              siliconPreferences,
-              serverData,
-              randomBodyEnabled,
-            )}
-            preferences={siliconPreferences}
-            maxHeight="auto"
-          />
-        </>
-      );
-      break;
-    default:
-      exhaustiveCheck(currentPrefPage);
-  }
-  // BUBBER EDIT ADDITION END
+  const [currentGroup, setCurrentGroup] = useState(PrefGroup.Body);
+  const [bodyPage, setBodyPage] = useState(PrefPage.Core);
+  const [embellishmentPage, setEmbellishmentPage] = useState(PrefPage.Sound);
+  const currentPrefPage =
+    currentGroup === PrefGroup.Body ? bodyPage : embellishmentPage;
+  const setCurrentPrefPage =
+    currentGroup === PrefGroup.Body ? setBodyPage : setEmbellishmentPage;
+  const currentPreferences = categorizedPreferences[currentPrefPage];
 
   return (
     <>
@@ -777,54 +712,28 @@ export function MainPage(props: MainPageProps) {
         {/* BUBBER EDIT CHANGE BEGIN: Swappable pref menus */}
         <Stack.Item grow basis={0} ml="4px">
           <Stack vertical fill>
-            <Stack>
-              <Stack.Item grow={2}>
-                <PageButton
-                  currentPage={currentPrefPage}
-                  page={PrefPage.CharBasics}
-                  setPage={setCurrentPrefPage}
-                >
-                  Character Basics
-                </PageButton>
-              </Stack.Item>
-              <Stack.Item grow={2}>
-                <PageButton
-                  currentPage={currentPrefPage}
-                  page={PrefPage.Visual}
-                  setPage={setCurrentPrefPage}
-                >
-                  Character Visuals
-                </PageButton>
-              </Stack.Item>
-              <Stack.Item grow={2}>
-                <PageButton
-                  currentPage={currentPrefPage}
-                  page={PrefPage.Lore}
-                  setPage={setCurrentPrefPage}
-                >
-                  Character Lore
-                </PageButton>
-              </Stack.Item>
-              <Stack.Item grow={2}>
-                <PageButton
-                  currentPage={currentPrefPage}
-                  page={PrefPage.OOCPref}
-                  setPage={setCurrentPrefPage}
-                >
-                  OOC Preferences
-                </PageButton>
-              </Stack.Item>
-              <Stack.Item grow={2}>
-                <PageButton
-                  currentPage={currentPrefPage}
-                  page={PrefPage.Silicon}
-                  setPage={setCurrentPrefPage}
-                >
-                  Silicon Preferences
-                </PageButton>
-              </Stack.Item>
-            </Stack>
-            {prefPageContents}
+            <PreferenceTabs
+              group={currentGroup}
+              setGroup={setCurrentGroup}
+              page={currentPrefPage}
+              setPage={setCurrentPrefPage}
+            />
+            {currentPrefPage === PrefPage.Silicon && (
+              <NoticeBox info>
+                This tab is for preferences that only apply when playing the AI
+                or Cyborg jobs!
+              </NoticeBox>
+            )}
+            <PreferenceList
+              randomizations={getRandomization(
+                currentPreferences,
+                serverData,
+                randomBodyEnabled,
+              )}
+              preferences={currentPreferences}
+              page={currentPrefPage}
+              maxHeight="auto"
+            />
           </Stack>
         </Stack.Item>
         {/* BUBBER EDIT CHANGE END: Swappable pref menus */}

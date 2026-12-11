@@ -64,7 +64,7 @@ SUBSYSTEM_DEF(visualchat)
 	// accepted hosts
 	var/list/valid_hosts = list(
 		"catbox.moe" = "https://files.catbox.moe",
-		// "gyazo.com" = "https://i.gyazo.com", // gyazo ded
+		"gyazo.com" = "https://i.gyazo.com", // gyazo ded // not anymore!
 		"f-list.net" = "https://static.f-list.net/images/charimage",
 	)
 	var/list/valid_extensions = list(
@@ -218,6 +218,7 @@ SUBSYSTEM_DEF(visualchat)
 	msg_dat["msg_splice_timeout"]      = speaker_manager.saymode_cooldown || 0
 	msg_dat["msg_splice_last_saymode"] = speaker_manager.last_saymode || ""
 	msg_dat["differentiator"]          = phol.differentiator
+	msg_dat["uniqueish_id"]            = phol.uniqueish_id
 	if(debug_seed_auto)
 		debug_seed_offsetter = ""
 		for(var/i in 1 to 10)

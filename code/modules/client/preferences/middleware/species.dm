@@ -4,6 +4,7 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 /datum/preference_middleware/species
 	action_delegations = list(
 		"handle_species_thing" = PROC_REF(handle_species_thing),
+		"apply_species_default_parts" = PROC_REF(apply_species_default_parts),
 	)
 
 /datum/preference_middleware/species/get_ui_assets()
@@ -101,8 +102,8 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 
 /proc/get_species_data(datum/species/species)
 	var/list/spedat = list()
-	var/spedesc = species.get_species_description()
-	var/spelore = species.get_species_lore()
+	var/spedesc = "Pending lore update!" // species.get_species_description()
+	var/spelore = "Pending lore update!" // species.get_species_lore()
 	spedat["name"]              = species.name
 	spedat["id"]                = species.id
 	spedat["desc"]              = LAZYLISTIFY(spedesc)
@@ -114,7 +115,6 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 	spedat["perks"]             = species.get_species_perks()
 	spedat["diet"]              = species.get_species_diet()
 	spedat["sort_bottom"]       = species.sort_bottom //BUBBER EDIT ADDITION: Do we sort the species to the bottom?
-	spedat["alt_prefixes"]      = species.alt_prefixes
 	spedat["order"]             = species.ordering
 	spedat["category"]          = species.category
 	spedat["sub_category"]      = species.sub_category
@@ -124,8 +124,8 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 	return spedat
 
 /proc/cmp_species_name_or_key_asc(datum/species/species1, datum/species/species2)
-	var/test1 = species1.sort_key || species1.name
-	var/test2 = species2.sort_key || species2.name
+	var/test1 = /* species1.sort_key ||  */species1.name
+	var/test2 = /* species2.sort_key ||  */species2.name
 	return sorttext(test2, test1)
 
 /datum/asset/spritesheet/species
@@ -153,5 +153,3 @@ GLOBAL_LIST_EMPTY(species_static_tgui)
 
 	for (var/spritesheet_key in to_insert)
 		Insert(spritesheet_key, to_insert[spritesheet_key])
-
-
