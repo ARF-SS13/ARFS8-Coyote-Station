@@ -208,6 +208,11 @@ export const body_size: FeatureNumeric = {
   component: FeatureNumberInput,
 };
 
+export const body_width: FeatureNumeric = {
+  name: 'Body Width',
+  component: FeatureNumberInput,
+};
+
 export const erp_status_pref: FeatureChoiced = {
   name: 'ERP Status',
   description:
