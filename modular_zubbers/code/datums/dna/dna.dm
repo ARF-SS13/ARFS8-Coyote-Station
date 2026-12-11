@@ -15,7 +15,7 @@
 	var/translate = ((change_multiplier-1) * 32)/2
 	holder.transform = holder.transform.Scale(1, change_multiplier)
 	// Splits the updated translation into X and Y based on the user's rotation.
-	var/translate_x = translate * ( holder.transform.b / features["body_size"] )
+	// var/translate_x = translate * ( holder.transform.b / features["body_size"] )
 	var/translate_y = translate * ( holder.transform.e / features["body_size"] )
 	holder.transform = holder.transform.Translate(0, translate_y)
 	holder.maptext_height = 32 * features["body_size"] // Adjust runechat height
@@ -30,7 +30,7 @@
 	holder.transform = holder.transform.Scale(change_multiplier, 1)
 	// Splits the updated translation into X and Y based on the user's rotation.
 	var/translate_x = translate * ( holder.transform.b / features["body_width"] )
-	var/translate_y = translate * ( holder.transform.e / features["body_width"] )
+	// var/translate_y = translate * ( holder.transform.e / features["body_width"] )
 	holder.transform = holder.transform.Translate(translate_x, 0)
 	holder.maptext_height = 32 * features["body_width"] // Adjust runechat height
 	current_body_width = features["body_width"]
