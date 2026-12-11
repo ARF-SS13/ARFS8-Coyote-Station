@@ -12,7 +12,19 @@
 		"gives %TARGET%'s ass a passionate licking."
 	)
 	sound_possible = list(
-		'modular_zzplurt/sound/interactions/champ_fingering.ogg'
+		'modular_zzplurt/sound/interactions/fingering01.ogg',
+		'modular_zzplurt/sound/interactions/fingering02.ogg',
+		'modular_zzplurt/sound/interactions/fingering03.ogg',
+		'modular_zzplurt/sound/interactions/fingering04.ogg',
+		'modular_zzplurt/sound/interactions/fingering05.ogg',
+		'modular_zzplurt/sound/interactions/fingering06.ogg',
+		'modular_zzplurt/sound/interactions/fingering07.ogg',
+		'modular_zzplurt/sound/interactions/fingering08.ogg',
+		'modular_zzplurt/sound/interactions/fingering09.ogg',
+		'modular_zzplurt/sound/interactions/fingering10.ogg',
+		'modular_zzplurt/sound/interactions/fingering11.ogg',
+		'modular_zzplurt/sound/interactions/fingering12.ogg',
+		'modular_zzplurt/sound/interactions/fingering13.ogg'
 	)
 	sound_range = 1
 	sound_use = TRUE
@@ -32,7 +44,19 @@
 		"tastes %TARGET%'s bare feet."
 	)
 	sound_possible = list(
-		'modular_zzplurt/sound/interactions/champ_fingering.ogg'
+		'modular_zzplurt/sound/interactions/fingering01.ogg',
+		'modular_zzplurt/sound/interactions/fingering02.ogg',
+		'modular_zzplurt/sound/interactions/fingering03.ogg',
+		'modular_zzplurt/sound/interactions/fingering04.ogg',
+		'modular_zzplurt/sound/interactions/fingering05.ogg',
+		'modular_zzplurt/sound/interactions/fingering06.ogg',
+		'modular_zzplurt/sound/interactions/fingering07.ogg',
+		'modular_zzplurt/sound/interactions/fingering08.ogg',
+		'modular_zzplurt/sound/interactions/fingering09.ogg',
+		'modular_zzplurt/sound/interactions/fingering10.ogg',
+		'modular_zzplurt/sound/interactions/fingering11.ogg',
+		'modular_zzplurt/sound/interactions/fingering12.ogg',
+		'modular_zzplurt/sound/interactions/fingering13.ogg'
 	)
 	sound_range = 1
 	sound_use = TRUE
@@ -76,7 +100,19 @@
 		"The warmth of %USER%'s mouth tingles against your damp skin"
 	)
 	sound_possible = list(
-		'modular_zzplurt/sound/interactions/champ_fingering.ogg'
+		'modular_zzplurt/sound/interactions/fingering01.ogg',
+		'modular_zzplurt/sound/interactions/fingering02.ogg',
+		'modular_zzplurt/sound/interactions/fingering03.ogg',
+		'modular_zzplurt/sound/interactions/fingering04.ogg',
+		'modular_zzplurt/sound/interactions/fingering05.ogg',
+		'modular_zzplurt/sound/interactions/fingering06.ogg',
+		'modular_zzplurt/sound/interactions/fingering07.ogg',
+		'modular_zzplurt/sound/interactions/fingering08.ogg',
+		'modular_zzplurt/sound/interactions/fingering09.ogg',
+		'modular_zzplurt/sound/interactions/fingering10.ogg',
+		'modular_zzplurt/sound/interactions/fingering11.ogg',
+		'modular_zzplurt/sound/interactions/fingering12.ogg',
+		'modular_zzplurt/sound/interactions/fingering13.ogg'
 	)
 	sound_range = 1
 	sound_use = TRUE
@@ -108,17 +144,19 @@
 		"The warmth of %USER%'s tongue makes your balls tingle"
 	)
 	sound_possible = list(
-		'modular_zzplurt/sound/interactions/bj1.ogg',
-		'modular_zzplurt/sound/interactions/bj2.ogg',
-		'modular_zzplurt/sound/interactions/bj3.ogg',
-		'modular_zzplurt/sound/interactions/bj4.ogg',
-		'modular_zzplurt/sound/interactions/bj5.ogg',
-		'modular_zzplurt/sound/interactions/bj6.ogg',
-		'modular_zzplurt/sound/interactions/bj7.ogg',
-		'modular_zzplurt/sound/interactions/bj8.ogg',
-		'modular_zzplurt/sound/interactions/bj9.ogg',
-		'modular_zzplurt/sound/interactions/bj10.ogg',
-		'modular_zzplurt/sound/interactions/bj11.ogg'
+		'modular_zzplurt/sound/interactions/fingering01.ogg',
+		'modular_zzplurt/sound/interactions/fingering02.ogg',
+		'modular_zzplurt/sound/interactions/fingering03.ogg',
+		'modular_zzplurt/sound/interactions/fingering04.ogg',
+		'modular_zzplurt/sound/interactions/fingering05.ogg',
+		'modular_zzplurt/sound/interactions/fingering06.ogg',
+		'modular_zzplurt/sound/interactions/fingering07.ogg',
+		'modular_zzplurt/sound/interactions/fingering08.ogg',
+		'modular_zzplurt/sound/interactions/fingering09.ogg',
+		'modular_zzplurt/sound/interactions/fingering10.ogg',
+		'modular_zzplurt/sound/interactions/fingering11.ogg',
+		'modular_zzplurt/sound/interactions/fingering12.ogg',
+		'modular_zzplurt/sound/interactions/fingering13.ogg'
 	)
 	sound_range = 1
 	sound_use = TRUE

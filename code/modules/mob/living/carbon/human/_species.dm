@@ -597,6 +597,8 @@ GLOBAL_LIST_EMPTY(features_by_species)
 			excused = TRUE
 		else if(slot & (ITEM_SLOT_SUITSTORE|ITEM_SLOT_HANDS))
 			excused = TRUE
+		else if((slot & ITEM_SLOT_MASK) && I.w_class <= POCKET_WEIGHT_CLASS && HAS_TRAIT(H, TRAIT_ORAL_FIXATION))
+			excused = TRUE
 		if(!excused)
 			return FALSE
 
