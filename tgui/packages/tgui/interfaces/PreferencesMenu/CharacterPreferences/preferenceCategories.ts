@@ -46,6 +46,7 @@ export const preferencePageIds: Partial<Record<PrefPage, readonly string[]>> = {
   [PrefPage.Core]: [
     'height_scaling',
     'body_size',
+    'body_width',
     'body_type',
     'display_gender',
   ],
