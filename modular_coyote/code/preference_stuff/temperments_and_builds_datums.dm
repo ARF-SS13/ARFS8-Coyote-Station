@@ -218,18 +218,19 @@
 	// this is a special one, it just returns the species name of the mob
 
 /datum/csnip_verbset/species/get_form(mob/haver)
-	if(!ishuman(haver))
-		return "critter"
-	var/spename = get_species_name(haver)
-	if(findtext(spename, "human"))
-		switch(haver.gender)
-			if(MALE)
-				spename = "guy"
-			if(FEMALE)
-				spename = "gal"
-			if(PLURAL)
-				spename = "critter"
-	return spename
+	return "critter" // temporary return value cus the rest of it is brooooooken!
+	// if(!ishuman(haver))
+	// 	return "critter"
+	// var/spename = get_species_name(haver)
+	// if(findtext(spename, "human"))
+	// 	switch(haver.gender)
+	// 		if(MALE)
+	// 			spename = "guy"
+	// 		if(FEMALE)
+	// 			spename = "gal"
+	// 		if(PLURAL)
+	// 			spename = "critter"
+	// return spename
 
 /datum/csnip_verbset/nombre
 	verbset_token = "$NAME"
