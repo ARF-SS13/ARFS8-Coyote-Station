@@ -4,7 +4,8 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { Box, Dropdown, Stack } from 'tgui-core/components';
+import { useBackend } from 'tgui/backend';
+import { Box, Button, Dropdown, Stack } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { capitalizeFirst } from 'tgui-core/string';
 
@@ -63,6 +64,53 @@ export function generateOptions(
 export function FeatureDropdownInput(props: DropdownInputProps) {
   return FeatureDropdownInputCore(props, (serverData, setDropdownOptions) =>
     setDropdownOptions(generateOptions(serverData)),
+  );
+}
+
+export type PreviewDropdownProps = DropdownInputProps & {
+  previewAction: string;
+  previewLabel: string;
+  previewParams?: Record<string, unknown>;
+};
+
+export function FeaturePreviewDropdownInput({
+  previewAction,
+  previewLabel,
+  previewParams,
+  ...props
+}: PreviewDropdownProps) {
+  const { act } = useBackend();
+
+  return (
+    <Stack>
+      <Stack.Item grow>
+        <FeatureDropdownInput {...props} />
+      </Stack.Item>
+      <Stack.Item>
+        <Button
+          onClick={() => act(previewAction, previewParams)}
+          icon="play"
+          width="100%"
+          height="100%"
+          aria-label={previewLabel}
+        />
+      </Stack.Item>
+    </Stack>
+  );
+}
+
+export function FeatureDropdownWithPreviewButton(
+  previewAction: string,
+  previewLabel: string,
+  previewParams?: Record<string, unknown>,
+) {
+  return (props: DropdownInputProps) => (
+    <FeaturePreviewDropdownInput
+      {...props}
+      previewAction={previewAction}
+      previewLabel={previewLabel}
+      previewParams={previewParams}
+    />
   );
 }
 

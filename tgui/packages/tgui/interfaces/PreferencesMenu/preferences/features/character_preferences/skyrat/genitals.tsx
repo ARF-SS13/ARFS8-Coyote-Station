@@ -1,4 +1,5 @@
 // THIS IS A SKYRAT UI FILE
+import { Button, NumberInput, Stack } from 'tgui-core/components';
 import {
   CheckboxInput,
   type Feature,
@@ -6,6 +7,7 @@ import {
   type FeatureChoicedServerData,
   FeatureNumberInput,
   type FeatureNumeric,
+  type FeatureNumericData,
   type FeatureToggle,
   FeatureTriBoolInput,
   FeatureTriColorInput,
@@ -203,13 +205,82 @@ export const feature_anus: Feature<string> = {
   component: FeatureDropdownInput,
 };
 
+function BodyScaleInput(
+  props: FeatureValueProps<number, number, FeatureNumericData>,
+) {
+  const { featureId, handleSetValue, serverData, value } = props;
+  const updateValue = (next: number) => {
+    if (!serverData) {
+      return;
+    }
+    const clamped = Math.max(
+      serverData.minimum,
+      Math.min(serverData.maximum, next),
+    );
+    handleSetValue(Math.round((clamped + Number.EPSILON) * 100) / 100);
+  };
+
+  return (
+    <Stack align="center" wrap>
+      {[0.25, 0.1, 0.01].map((step) => (
+        <Stack.Item key={step}>
+          <Button
+            compact
+            disabled={!serverData}
+            aria-label={`Decrease ${featureId === 'body_size' ? 'body size' : 'body width'} by ${step}`}
+            onClick={() => updateValue(value - step)}
+          >
+            -{step}
+          </Button>
+        </Stack.Item>
+      ))}
+      <Stack.Item>
+        <NumberInput
+          value={value}
+          disabled={!serverData}
+          minValue={serverData?.minimum ?? 0}
+          maxValue={serverData?.maximum ?? 100}
+          step={serverData?.step ?? 0.01}
+          format={(number) => number.toFixed(2)}
+          onChange={updateValue}
+        />
+      </Stack.Item>
+      {[0.01, 0.1, 0.25].map((step) => (
+        <Stack.Item key={`increase-${step}`}>
+          <Button
+            compact
+            disabled={!serverData}
+            aria-label={`Increase ${featureId === 'body_size' ? 'body size' : 'body width'} by ${step}`}
+            onClick={() => updateValue(value + step)}
+          >
+            +{step}
+          </Button>
+        </Stack.Item>
+      ))}
+    </Stack>
+  );
+}
+
 export const body_size: FeatureNumeric = {
   name: 'Body Size',
-  component: FeatureNumberInput,
+  component: BodyScaleInput,
 };
 
 export const body_width: FeatureNumeric = {
   name: 'Body Width',
+  component: BodyScaleInput,
+};
+
+export const body_scale_link: FeatureToggle = {
+  name: 'Link Body Size and Width',
+  description: 'Adjust the other dimension when changing body size or width.',
+  component: CheckboxInput,
+};
+
+export const body_scale_ratio: FeatureNumeric = {
+  name: 'Body Width / Size Ratio',
+  description:
+    'When linked, width equals size multiplied by this ratio, within the body scale limits.',
   component: FeatureNumberInput,
 };
 
