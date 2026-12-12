@@ -47,6 +47,8 @@ export const preferencePageIds: Partial<Record<PrefPage, readonly string[]>> = {
     'height_scaling',
     'body_size',
     'body_width',
+    // 'body_scale_link',
+    // 'body_scale_ratio',
     'body_type',
     'display_gender',
   ],
