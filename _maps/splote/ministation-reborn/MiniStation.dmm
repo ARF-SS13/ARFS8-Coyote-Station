@@ -2674,6 +2674,7 @@
 	},
 /obj/structure/sign/eyechart/directional/north,
 /obj/effect/landmark/start/orderly,
+/obj/structure/filingcabinet/chestdrawer,
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/lobby)
 "bzo" = (
@@ -8496,6 +8497,11 @@
 /obj/machinery/door/window/right/directional/south{
 	req_access = list("medical")
 	},
+/obj/item/newspaper{
+	pixel_x = 5;
+	pixel_y = 1
+	},
+/obj/item/folder/blue,
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/lobby)
 "eGN" = (
@@ -9493,6 +9499,7 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
+/obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/station/science/xenobiology)
 "fkJ" = (
@@ -15072,7 +15079,6 @@
 	color = "#6a3182";
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
 /turf/open/floor/iron/white,
 /area/station/science/xenobiology)
 "ifr" = (
@@ -16965,14 +16971,9 @@
 /area/station/service/lawoffice)
 "jms" = (
 /obj/effect/turf_decal/tile/blue/full,
-/obj/structure/table/reinforced,
-/obj/item/newspaper{
-	pixel_x = 5;
-	pixel_y = 1
-	},
-/obj/item/folder/blue,
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/directional/north,
+/obj/machinery/photocopier,
 /turf/open/floor/iron,
 /area/station/medical/medbay/lobby)
 "jmM" = (
@@ -22013,6 +22014,11 @@
 	},
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/captain)
+"lXJ" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible,
+/turf/open/floor/plating,
+/area/station/science/xenobiology)
 "lXM" = (
 /obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/corner,
@@ -87597,7 +87603,7 @@ wjd
 wjd
 wjd
 dEB
-sFF
+lXJ
 fkv
 qoC
 llZ
