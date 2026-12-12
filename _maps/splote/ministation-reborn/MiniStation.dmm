@@ -38405,10 +38405,6 @@
 	},
 /turf/open/floor/stone,
 /area/station/service/hydroponics/park)
-"ukg" = (
-/obj/structure/lattice,
-/turf/closed/wall,
-/area/station/science/xenobiology)
 "ukj" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -88102,7 +88098,7 @@ oco
 dmV
 dmV
 dmV
-ukg
+dEB
 gku
 evp
 gku
