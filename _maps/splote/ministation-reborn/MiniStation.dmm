@@ -2933,7 +2933,7 @@
 	name = "Holodeck Door"
 	},
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "bHk" = (
 /obj/effect/turf_decal/bot,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -3931,9 +3931,6 @@
 /obj/structure/closet/firecloset,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
-"ceg" = (
-/turf/closed/wall,
-/area/station/holodeck/rec_center)
 "ceG" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
@@ -5413,7 +5410,7 @@
 	},
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "cTW" = (
 /obj/structure/chair/office{
 	dir = 1
@@ -14752,7 +14749,7 @@
 	cycle_id = "holodeck"
 	},
 /turf/open/floor/iron,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "hYB" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
@@ -16949,7 +16946,7 @@
 "jlY" = (
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
-/area/station/holodeck/rec_center)
+/area/station/commons/fitness/recreation)
 "jmh" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/button/door{
@@ -214868,18 +214865,18 @@ ugk
 ugk
 ojW
 wna
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 hYy
 jlY
 jlY
 cTw
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 wzv
 vhx
 vhx
@@ -215639,7 +215636,7 @@ xoz
 ami
 wna
 ojW
-ceg
+euR
 iIn
 oIi
 oIi
@@ -215650,7 +215647,7 @@ waK
 oIi
 oIi
 oIi
-ceg
+euR
 wzv
 vhx
 vhx
@@ -216667,7 +216664,7 @@ wzv
 lbv
 lwm
 kpY
-ceg
+euR
 oIi
 oIi
 oIi
@@ -216678,7 +216675,7 @@ oIi
 oIi
 oIi
 plm
-ceg
+euR
 wzv
 wzv
 wzv
@@ -217438,18 +217435,18 @@ wzv
 lbv
 wna
 ojW
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 bHi
 jlY
 jlY
 bHi
-ceg
+euR
 jlY
 jlY
-ceg
+euR
 wzv
 wzv
 wzv
