@@ -10944,6 +10944,10 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/central)
+"gah" = (
+/obj/machinery/computer/cryopod/directional/north,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "gak" = (
 /obj/machinery/light/directional/north,
 /turf/open/misc/grass/jungle/station,
@@ -28664,6 +28668,11 @@
 	},
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/command/heads_quarters/hop)
+"pmS" = (
+/obj/structure/reagent_dispensers/watertank/high,
+/obj/machinery/computer/cryopod/directional/north,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "pmW" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	dir = 9
@@ -137223,7 +137232,7 @@ uHe
 fQl
 wqA
 uUQ
-eLH
+pmS
 qmZ
 rpU
 qrb
@@ -204044,7 +204053,7 @@ dXZ
 dXZ
 dXZ
 dXZ
-wna
+gah
 hjs
 jJZ
 vnT
