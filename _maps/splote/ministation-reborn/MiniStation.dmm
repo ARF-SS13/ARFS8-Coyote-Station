@@ -22807,6 +22807,10 @@
 /obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/white,
 /area/station/medical/virology)
+"mqu" = (
+/obj/machinery/computer/cryopod/directional/north,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "mqx" = (
 /obj/effect/mapping_helpers/burnt_floor,
 /obj/machinery/conveyor_switch/oneway{
@@ -29383,6 +29387,11 @@
 /obj/effect/spawner/random/techstorage/medical_all,
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/engineering/storage/tech)
+"pFU" = (
+/obj/structure/reagent_dispensers/watertank/high,
+/obj/machinery/computer/cryopod/directional/north,
+/turf/open/floor/stone,
+/area/station/service/hydroponics/park)
 "pFY" = (
 /obj/machinery/computer/shuttle/mining{
 	dir = 8
@@ -32377,11 +32386,15 @@
 /turf/open/floor/wood/large,
 /area/station/commons/dorms/apartment1)
 "rej" = (
-/obj/effect/turf_decal/trimline/blue/filled/line{
-	dir = 4
-	},
 /obj/machinery/power/apc/auto_name/directional/east,
 /obj/structure/cable,
+/obj/machinery/shower/directional/west,
+/obj/machinery/duct,
+/obj/structure/drain,
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/delivery,
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/central)
 "rek" = (
@@ -137223,7 +137236,7 @@ uHe
 fQl
 wqA
 uUQ
-eLH
+pFU
 qmZ
 rpU
 qrb
@@ -204044,7 +204057,7 @@ dXZ
 dXZ
 dXZ
 dXZ
-wna
+mqu
 hjs
 jJZ
 vnT
