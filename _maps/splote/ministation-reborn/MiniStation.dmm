@@ -14461,6 +14461,7 @@
 	},
 /obj/structure/cable,
 /obj/structure/table/glass,
+/obj/item/circuitboard/machine/self_actualization_device,
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/science/research)
 "hSf" = (
