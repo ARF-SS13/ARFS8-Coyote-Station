@@ -29,7 +29,7 @@
 	///Item slots that are available for this corgi to equip stuff into
 	var/list/strippable_inventory_slots = list()
 	///can this mob breed?
-	var/can_breed = TRUE
+	var/can_breed = BAF_CIVILIAN|BAF_ENGINEERING
 
 /mob/living/basic/pet/dog/corgi/Initialize(mapload)
 	. = ..()
