@@ -105,7 +105,7 @@
 	var/unsuitable_heat_damage = 1
 
 	/// access flags, for ease of IDing
-	var/basic_access_flags = NONE
+	var/basic_access_flags = BAF_CIVILIAN|BAF_ENGINEERING
 
 /mob/living/basic/Initialize(mapload)
 	. = ..()
