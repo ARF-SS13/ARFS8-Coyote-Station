@@ -78,6 +78,13 @@
 		ready = PLAYER_NOT_READY
 		return FALSE
 
+	if(GLOB.ultra_hardcore_lockdown?.locked)
+		to_chat(src, span_alert("Sorry, the game is locked to the lobby for now. Reason: [GLOB.ultra_hardcore_lockdown?.why]"))
+		if(check_rights(R_ADMIN, FALSE))
+			to_chat(src, span_green("However, you're an admin! You can observe though!"))
+		else
+			return
+
 	var/less_input_message
 	if(SSlag_switch.measures[DISABLE_DEAD_KEYLOOP])
 		less_input_message = " - Notice: Observer freelook is currently disabled."

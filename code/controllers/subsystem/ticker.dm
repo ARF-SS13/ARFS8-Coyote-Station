@@ -364,6 +364,8 @@ SUBSYSTEM_DEF(ticker)
 	return TRUE
 
 /datum/controller/subsystem/ticker/proc/CheckLockdown()
+	if(!GLOB.ultra_hardcore_lockdown)
+		return
 	if(ultra_hardcore_lockdown_ticker_state == GLOB.ultra_hardcore_lockdown.locked)
 		return
 	if(GLOB.ultra_hardcore_lockdown.locked)
