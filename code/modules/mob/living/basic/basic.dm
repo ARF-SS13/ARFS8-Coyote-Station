@@ -104,6 +104,9 @@
 	///This damage is taken when the body temp is too hot. Set both this and unsuitable_cold_damage to 0 to avoid adding the body_temp_sensitive element.
 	var/unsuitable_heat_damage = 1
 
+	/// access flags, for ease of IDing
+	var/basic_access_flags = NONE
+
 /mob/living/basic/Initialize(mapload)
 	. = ..()
 
@@ -123,6 +126,8 @@
 	if(LAZYLEN(speak_emote))
 		speak_emote = string_list(speak_emote)
 	damage_coeff = string_assoc_list(damage_coeff)
+
+	setup_access()
 
 	///We need to wait for SSair to be initialized before we can check atmos/temp requirements.
 	if(PERFORM_ALL_TESTS(focus_only/atmos_and_temp_requirements) && mapload && !SSair.initialized)
@@ -150,6 +155,27 @@
 	if((unsuitable_cold_damage == 0 && unsuitable_heat_damage == 0) || (minimum_survivable_temperature <= 0 && maximum_survivable_temperature >= INFINITY))
 		return
 	AddElement(/datum/element/body_temp_sensitive, minimum_survivable_temperature, maximum_survivable_temperature, unsuitable_cold_damage, unsuitable_heat_damage, mapload)
+
+/mob/living/basic/proc/setup_access()
+	if(basic_access_flags == NONE)
+		return
+	if(basic_access_flags & BAF_ALL_ACCESS)
+		innate_access = SSid_access.get_region_access_list(list(REGION_ALL_GLOBAL))
+		return
+	innate_access ||= list()
+	if(basic_access_flags & BAF_CIVILIAN)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_GENERAL))
+	if(basic_access_flags & BAF_SECURITY)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_SECURITY))
+	if(basic_access_flags & BAF_MEDICAL)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_MEDBAY))
+	if(basic_access_flags & BAF_CARGO)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_SUPPLY))
+	if(basic_access_flags & BAF_ENGINEERING)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_ENGINEERING))
+	if(basic_access_flags & BAF_SCIENCE)
+		innate_access |= SSid_access.get_region_access_list(list(REGION_ACCESS_RESEARCH))
+
 
 /// Ensures that this mob can be slowed from taking stamina damage
 /mob/living/basic/proc/make_stamina_slowable()

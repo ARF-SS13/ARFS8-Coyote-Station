@@ -242,3 +242,16 @@
 // Used to hold state without making bigass lists
 /// For /datum/ai_behavior/find_potential_targets, what if any field are we using currently
 #define BB_FIND_TARGETS_FIELD(type) "bb_find_targets_field_[type]"
+
+/// The patrol area assigned to this mob
+#define BB_BASIC_MOB_PATROL_AREA "BB_basic_mob_patrol_area"
+/// The next time at which this mob should roll for a new patrol area
+#define BB_BASIC_MOB_PATROL_AREA_ROLL_NEXT "BB_basic_mob_patrol_area_roll_next"
+/// The list of desired patrol areas for this mob
+#define BB_BASIC_MOB_PATROL_AREA_DESIRED "BB_basic_mob_patrol_area_desired"
+/// the above list has been typecached properly
+#define BB_BASIC_MOB_PATROL_AREA_DESIRED_TYPECACHED "BB_basic_mob_patrol_area_desired_typecached"
+/// The next time at which this mob should roll for a new patrol area
+#define BB_BASIC_MOB_FIND_NEW_AREA_TO_PATROL_COOLDOWN "BB_basic_mob_find_new_area_to_patrol_cooldown"
+#define BB_BASIC_MOB_PATROL_AREA_TARGET_TURF "BB_basic_mob_patrol_area_target_turf"
+

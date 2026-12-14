@@ -5,6 +5,6 @@ AI_CONTROLLER_SUBSYSTEM_DEF(ai_idle_controllers)
 	dependencies = list(
 		/datum/controller/subsystem/ai_controllers,
 	)
-	wait = 5 SECONDS
+	wait = 0.25 SECONDS
 	runlevels = RUNLEVEL_GAME
 	planning_status = AI_STATUS_IDLE

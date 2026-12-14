@@ -235,7 +235,7 @@
 		leaving.Bump(src)
 		return COMPONENT_ATOM_BLOCK_EXIT
 
-/obj/machinery/door/window/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/window/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(!density)
 		return TRUE
 
@@ -284,7 +284,7 @@
 	// Shit's fucked, let's just check parent real fast.
 	return ..()
 
-/obj/machinery/door/window/close(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/window/close(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(density)
 		return TRUE
 
@@ -451,7 +451,7 @@
 /obj/machinery/door/window/interact(mob/user) //for sillycones
 	try_to_activate_door(user)
 
-/obj/machinery/door/window/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE)
+/obj/machinery/door/window/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE, mob/doer)
 	. = ..()
 	if(.)
 		autoclose = FALSE
@@ -540,7 +540,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/door/window/brigdoor/security/holding
 */
 /obj/machinery/door/window/instant
 
-/obj/machinery/door/window/instant/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/window/instant/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(!density || operating || !try_to_force_door_open(forced))
 		return FALSE
 
@@ -555,7 +555,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/door/window/brigdoor/security/holding
 
 	return TRUE
 
-/obj/machinery/door/window/instant/close(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/window/instant/close(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(density || operating || !try_to_force_door_shut(forced))
 		return FALSE
 

@@ -531,7 +531,7 @@
 	boltslocked = !boltslocked
 	return ITEM_INTERACT_SUCCESS
 
-/obj/machinery/door/firedoor/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE)
+/obj/machinery/door/firedoor/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE, mob/doer)
 	return
 
 /obj/machinery/door/firedoor/try_to_weld_secondary(obj/item/weldingtool/W, mob/user)
@@ -688,7 +688,7 @@
 		INVOKE_ASYNC(src, PROC_REF(open))
 		return
 
-/obj/machinery/door/firedoor/open()
+/obj/machinery/door/firedoor/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(welded)
 		return
 	var/old_activity = active
@@ -696,7 +696,7 @@
 	if(old_activity != active) //Something changed while we were sleeping
 		correct_state() //So we should re-evaluate our state
 
-/obj/machinery/door/firedoor/close()
+/obj/machinery/door/firedoor/close(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(HAS_TRAIT(loc, TRAIT_FIREDOOR_STOP))
 		return
 	var/old_activity = active
@@ -749,7 +749,7 @@
 	)
 	AddElement(/datum/element/connect_loc, loc_connections)
 
-/obj/machinery/door/firedoor/border_only/close()
+/obj/machinery/door/firedoor/border_only/close(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	. = ..()
 	flags_1 &= ~PREVENT_CLICK_UNDER_1
 

@@ -1856,7 +1856,14 @@
  * Returns the access list for this mob, most mobs don't have any access.
  */
 /mob/proc/get_access() as /list
-	return list()
+	. = list()
+	if(LAZYLEN(innate_access))
+		. |= innate_access
+	if(ispath(innate_trim))
+		var/datum/id_trim/trim = SSid_access.trim_singletons_by_path[innate_trim]
+		if(trim && LAZYLEN(trim.access))
+			. |= trim.access
+	return .
 
 /mob/living/var/checkout_next_allowed = 0
 

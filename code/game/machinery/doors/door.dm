@@ -277,11 +277,11 @@
 		if(!density || (I.w_class < WEIGHT_CLASS_NORMAL && !LAZYLEN(I.GetAccess())))
 			return
 		if(requiresID() && check_access(I))
-			open()
+			open(doer = I)
 		else if(unrestricted_side(I) && !delayed_unres_open)
-			open()
+			open(doer = I)
 		else
-			run_animation(DOOR_DENY_ANIMATION)
+			run_animation(DOOR_DENY_ANIMATION, doer = I)
 		return
 
 /obj/machinery/door/Move()
@@ -299,7 +299,7 @@
 		return !opacity
 
 /obj/machinery/door/proc/bumpopen(mob/user)
-	try_to_activate_door(user, access_bypass = FALSE, bumped = TRUE)
+	try_to_activate_door(user, access_bypass = FALSE, bumped = TRUE, doer = user)
 
 /obj/machinery/door/attack_hand(mob/user, list/modifiers)
 	. = ..()
@@ -315,14 +315,14 @@
 		return
 	if(try_safety_unlock(user))
 		return
-	return try_to_activate_door(user)
+	return try_to_activate_door(user, access_bypass = FALSE, bumped = FALSE, doer = user)
 
 /obj/machinery/door/attack_tk(mob/user)
 	if(requiresID() && !allowed(null))
 		return
 	return ..()
 
-/obj/machinery/door/proc/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE)
+/obj/machinery/door/proc/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE, atom/doer)
 	add_fingerprint(user)
 	if(operating || (obj_flags & EMAGGED))
 		return
@@ -352,13 +352,13 @@
 
 	if(access_check)
 		if(density)
-			open()
+			open(doer = doer)
 		else
-			close()
+			close(doer = doer)
 		return TRUE
 
 	else if(!operating && density)
-		run_animation(DOOR_DENY_ANIMATION)
+		run_animation(DOOR_DENY_ANIMATION, doer = doer)
 
 /// Allows for specific side of airlocks to be unrestricted (IE, can exit maint freely, but need access to enter)
 /obj/machinery/door/proc/unrestricted_side(mob/opener)
@@ -561,15 +561,15 @@
 			return 0.6 SECONDS
 
 /// Override this to do misc tasks on animation start
-/obj/machinery/door/proc/animation_effects(animation, force_type = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/proc/animation_effects(animation, force_type = DEFAULT_DOOR_CHECKS, atom/doer)
 	return
 
 /// Used to start a new animation
 /// Accepts the animation to start as an arg
-/obj/machinery/door/proc/run_animation(animation, force_type = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/proc/run_animation(animation, force_type = DEFAULT_DOOR_CHECKS, atom/doer)
 	set_animation(animation)
 	addtimer(CALLBACK(src, PROC_REF(set_animation), null), animation_length(animation), TIMER_UNIQUE|TIMER_OVERRIDE)
-	animation_effects(animation, force_type)
+	animation_effects(animation, force_type, doer)
 
 // React to our animation changing
 /obj/machinery/door/proc/set_animation(animation)
@@ -578,14 +578,14 @@
 
 /// Public proc that simply handles opening the door. Returns TRUE if the door was opened, FALSE otherwise.
 /// Use argument "forced" in conjunction with try_to_force_door_open if you want/need additional checks depending on how sorely you need the door opened.
-/obj/machinery/door/proc/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/proc/open(forced = DEFAULT_DOOR_CHECKS, atom/doer)
 	if(!density)
 		return TRUE
 	if(operating)
 		return FALSE
 	operating = TRUE
 	use_energy(active_power_usage)
-	run_animation(DOOR_OPENING_ANIMATION)
+	run_animation(DOOR_OPENING_ANIMATION, doer = doer)
 	set_opacity(FALSE)
 	var/passable_delay = animation_segment_delay(DOOR_OPENING_PASSABLE)
 	SLEEP_NOT_DEL(passable_delay)
@@ -609,7 +609,7 @@
 
 /// Public proc that simply handles closing the door. Returns TRUE if the door was closed, FALSE otherwise.
 /// Use argument "forced" in conjuction with try_to_force_door_shut if you want/need additional checks depending on how sorely you need the door closed.
-/obj/machinery/door/proc/close(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/proc/close(forced = DEFAULT_DOOR_CHECKS, atom/doer)
 	if(density)
 		return TRUE
 	if(operating || welded)
@@ -623,7 +623,7 @@
 
 	operating = TRUE
 
-	run_animation(DOOR_CLOSING_ANIMATION)
+	run_animation(DOOR_CLOSING_ANIMATION, doer = doer)
 	layer = closingLayer
 	var/unpassable_delay = animation_segment_delay(DOOR_CLOSING_UNPASSABLE)
 	SLEEP_NOT_DEL(unpassable_delay)
@@ -652,9 +652,10 @@
 	return TRUE // the base "door" can always be forced shut
 
 /obj/machinery/door/proc/CheckForMobs()
-	if(locate(/mob/living) in get_turf(src))
+	var/mob/living/m = locate(/mob/living) in get_turf(src)
+	if(m)
 		sleep(0.1 SECONDS)
-		open()
+		open(doer = m)
 
 /obj/machinery/door/proc/crush()
 	for(var/turf/checked_turf in locs)
