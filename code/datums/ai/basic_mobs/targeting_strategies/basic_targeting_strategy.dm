@@ -42,6 +42,9 @@
 	if(isturf(the_target.loc) && living_mob.z != the_target.z) // z check will always fail if target is in a mech or pawn is shapeshifted or jaunting
 		return FALSE
 
+	if(override_checks(living_mob, the_target))
+		return TRUE
+
 	if(isliving(the_target)) //Targeting vs living mobs
 		var/mob/living/living_target = the_target
 		if(faction_check(our_controller, living_mob, living_target))
@@ -76,6 +79,10 @@
 	if (controller.blackboard[BB_ALWAYS_IGNORE_FACTION] || controller.blackboard[BB_TEMPORARILY_IGNORE_FACTION])
 		return FALSE
 	return living_mob.faction_check_atom(the_target, exact_match = check_factions_exactly)
+
+/// Returns true if any override checks pass for the given mob and target
+/datum/targeting_strategy/basic/proc/override_checks(mob/living/living_mob, mob/living/the_target)
+	return FALSE
 
 /// Subtype more forgiving for items.
 /// Careful, this can go wrong and keep a mob hyper-focused on an item it can't lose aggro on

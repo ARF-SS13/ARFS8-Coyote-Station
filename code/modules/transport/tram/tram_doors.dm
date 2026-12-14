@@ -29,7 +29,7 @@
 	if(!id_tag)
 		id_tag = assign_random_name()
 
-/obj/machinery/door/airlock/tram/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/airlock/tram/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(welded || locked || seal)
 		return FALSE
 
@@ -63,7 +63,7 @@
 
 	return TRUE
 
-/obj/machinery/door/airlock/tram/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE)
+/obj/machinery/door/airlock/tram/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE, mob/doer)
 	retry_counter++
 	if(retry_counter >= 3 || force_crush || forced == BYPASS_DOOR_CHECKS)
 		try_to_close(forced = BYPASS_DOOR_CHECKS)

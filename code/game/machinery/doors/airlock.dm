@@ -658,7 +658,7 @@
 					floorlight.pixel_z = 0
 			. += floorlight
 
-/obj/machinery/door/airlock/run_animation(animation, force_type = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/airlock/run_animation(animation, force_type = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(animation == DOOR_DENY_ANIMATION)
 		if(machine_stat)
 			return
@@ -666,7 +666,7 @@
 
 	return ..()
 
-/obj/machinery/door/airlock/animation_effects(animation, force_type = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/airlock/animation_effects(animation, force_type = DEFAULT_DOOR_CHECKS, atom/doer)
 	if(force_type == BYPASS_DOOR_CHECKS)
 		playsound(src, soundin = 'sound/machines/airlock/airlockforced.ogg', vol = 30, vary = TRUE)
 		return
@@ -680,7 +680,12 @@
 			playsound(src, soundin = doorClose, vol = 30, vary = TRUE)
 		if(DOOR_DENY_ANIMATION)
 			if(feedback)
+				if(istype(doer, /mob/living/basic))
+					var/mob/living/basic/basic_doer = doer
+					if(!basic_doer.client)
+						goto FUCKING_SIMPLEMOBS
 				playsound(src, soundin = doorDeni, vol = 50, vary = FALSE, extrarange = 3)
+			FUCKING_SIMPLEMOBS:
 			addtimer(CALLBACK(src, PROC_REF(handle_deny_end)), AIRLOCK_DENY_ANIMATION_TIME)
 
 /obj/machinery/door/airlock/proc/handle_deny_end()
@@ -1326,7 +1331,7 @@
 	if(density && !open(BYPASS_DOOR_CHECKS))
 		to_chat(user, span_warning("Despite your attempts, [src] refuses to open."))
 
-/obj/machinery/door/airlock/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/airlock/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	if(cycle_pump && !operating && !welded && !seal && locked && density)
 		cycle_pump.airlock_act(src)
 		return FALSE // The rest will be handled by the pump
@@ -1407,7 +1412,7 @@
 	// If we got here, shit's fucked, hope parent can help us out here
 	return ..()
 
-/obj/machinery/door/airlock/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE)
+/obj/machinery/door/airlock/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE, mob/doer)
 	if(operating || welded || locked || seal)
 		return FALSE
 	if(density)
@@ -2551,7 +2556,7 @@
 	greyscale_config = /datum/greyscale_config/material_airlock
 	assemblytype = /obj/structure/door_assembly/door_assembly_material
 
-/obj/machinery/door/airlock/material/close(forced, force_crush)
+/obj/machinery/door/airlock/material/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE, mob/doer)
 	. = ..()
 	if(!.)
 		return
@@ -2610,14 +2615,14 @@
 
 // set_density on both open and close procs has a check and return builtin.
 
-/obj/machinery/door/airlock/instant/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/airlock/instant/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	SEND_SIGNAL(src, COMSIG_AIRLOCK_OPEN, forced)
 	operating = TRUE
 	set_density(FALSE)
 	set_airlock_state(AIRLOCK_OPEN, animated = FALSE)
 	return TRUE
 
-/obj/machinery/door/airlock/instant/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE)
+/obj/machinery/door/airlock/instant/close(forced = DEFAULT_DOOR_CHECKS, force_crush = FALSE, mob/doer)
 	SEND_SIGNAL(src, COMSIG_AIRLOCK_CLOSE, forced)
 	operating = TRUE
 	set_density(TRUE)

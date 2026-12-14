@@ -29,7 +29,7 @@
  * You will probably need /datum/element/ai_retaliate to take advantage of this unless you're populating the blackboard yourself
  */
 /datum/ai_behavior/target_from_retaliate_list
-	action_cooldown = 2 SECONDS
+	action_cooldown = 0.2 SECONDS
 	/// How far can we see stuff?
 	var/vision_range = 9
 

@@ -693,6 +693,9 @@
 /mob/living/get_access()
 	var/list/access_list = list()
 	SEND_SIGNAL(src, COMSIG_MOB_RETRIEVE_ACCESS, access_list)
+	. = ..()
+	if(LAZYLEN(.))
+		access_list |= .
 	return access_list
 
 /mob/living/proc/get_id_in_hand()

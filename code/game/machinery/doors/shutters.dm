@@ -71,11 +71,11 @@
 	fire = 100
 	acid = 70
 
-/obj/machinery/door/poddoor/shutters/radiation/open()
+/obj/machinery/door/poddoor/shutters/radiation/open(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	. = ..()
 	rad_insulation = RAD_NO_INSULATION
 
-/obj/machinery/door/poddoor/shutters/radiation/close()
+/obj/machinery/door/poddoor/shutters/radiation/close(forced = DEFAULT_DOOR_CHECKS, mob/doer)
 	. = ..()
 	rad_insulation = RAD_EXTREME_INSULATION
 

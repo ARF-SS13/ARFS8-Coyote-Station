@@ -219,3 +219,8 @@
 
 	/// A ref of the area we're taking our ambient loop from.
 	var/area/ambience_tracked_area
+
+	/// accesses this mob has
+	var/list/innate_access
+	/// *PATH* to the trim this mob has, innately
+	var/datum/id_trim/innate_trim

@@ -13,6 +13,7 @@
 	collar_icon_state = "corgi"
 	cult_icon_state = "narsian"
 	ai_controller = /datum/ai_controller/basic_controller/dog/corgi
+	basic_access_flags = BAF_ALL_ACCESS
 	///Access card for the corgi.
 	var/obj/item/card/id/access_card = null
 	///Can this corgi be shaved by an electric razor?
@@ -270,7 +271,8 @@
 ///Handler for COMSIG_MOB_RETRIEVE_ACCESS
 /mob/living/basic/pet/dog/corgi/proc/retrieve_access(mob/accessor, list/player_access)
 	SIGNAL_HANDLER
-	player_access += access_card.GetAccess()
+	if(access_card)
+		player_access += access_card.GetAccess()
 
 ///Handles updating any existing overlays for the corgi (such as fashion items) when it changes how it appears, as in, dead or alive.
 /mob/living/basic/pet/dog/corgi/proc/on_appearance_change()
