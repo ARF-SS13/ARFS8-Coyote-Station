@@ -1,10 +1,10 @@
 /// Undefined phase, before the round starts
 #define ROUND_PHASE_0 0
 /// Startup peacetime, sparse only minor issues, light foreshadowing of the main threat.
-/// Episode-agnostic generic phase; the real episode is only picked at ROUND_PHASE_2
+/// No active episode untiul like 10 minutes into the round
 /// From 0 to 30 minutes
 #define ROUND_PHASE_1 1
-/// Early game, the actual episode is chosen here, minor issues start to appear, but the main threat is not yet active
+/// Early game, minor issues start to appear, but the main threat is not yet active
 /// From 30 minutes to 1 hour
 #define ROUND_PHASE_2 2
 /// The main threats get ready, foreshadowing is in full swing
@@ -19,13 +19,6 @@
 /// Late game, continuation of the main threat
 /// From 2.5 to end
 #define ROUND_PHASE_6 6
-
-/// A 'good' population peaks at this many active players (only the peak is counted, not the current count)
-#define NARRATIVE_GOOD_POP_PEAK 10
-/// How many players in the episode's desired departments (or overall, if no department is specified)
-/// counts as enough of them being on for the episode to be considered viable
-#define NARRATIVE_GOOD_POP_DEPARTMENT 2
-
 
 #define RW_LOGPATH "data/ratwiggle/log.txt"
 #define RW_LOGLVL_DEBUG 1

@@ -23,48 +23,59 @@
 	var/rw_ignore_cooldowns_hostiles = FALSE
 
 /datum/episode_event/threadded/ratwiggle_modifier/run_event(force)
+	var/scalar = get_population_scalar()
+	var/cooldown_target = get_scaled_target(rw_cooldown_percent_target, scalar)
+	var/budget_target = get_scaled_target(rw_budget_percent_target, scalar)
 	if(rw_cooldown_percent_change)
 		SSratwiggle.cooldown_percent = drift_towards_by(
 			SSratwiggle.cooldown_percent,
-			rw_cooldown_percent_target,
+			cooldown_target,
 			rw_cooldown_percent_change)
 	if(rw_budget_percent_change)
 		SSratwiggle.budget_percent = drift_towards_by(
 			SSratwiggle.budget_percent,
-			rw_budget_percent_target,
+			budget_target,
 			rw_budget_percent_change)
 
-	SSratwiggle.hostile_weight = rw_hostile_weighting
-	SSratwiggle.can_spawn_superhostile = rw_super_hostile
-	SSratwiggle.ignore_max_spawnable = rw_ignore_max_spawnable
-	SSratwiggle.ignore_cooldowns = rw_ignore_cooldowns
-	SSratwiggle.only_hostiles = rw_only_hostiles
-	SSratwiggle.can_spawn_superhostile = rw_super_hostile
-	SSratwiggle.ignore_cooldowns_hostiles = rw_ignore_cooldowns_hostiles
-	SSratwiggle.ignore_max_spawnable_hostiles = rw_ignore_max_spawnable_hostiles
+	SSratwiggle.hostile_weight = get_scaled_hostile_weight(scalar)
+	SSratwiggle.can_spawn_superhostile = rw_super_hostile && scalar >= 1
+	SSratwiggle.ignore_max_spawnable = rw_ignore_max_spawnable && scalar >= 1
+	SSratwiggle.ignore_cooldowns = rw_ignore_cooldowns && scalar >= 1
+	SSratwiggle.only_hostiles = rw_only_hostiles && scalar >= 1
+	SSratwiggle.ignore_cooldowns_hostiles = rw_ignore_cooldowns_hostiles && scalar >= 1
+	SSratwiggle.ignore_max_spawnable_hostiles = rw_ignore_max_spawnable_hostiles && scalar >= 1
+
+/datum/episode_event/threadded/ratwiggle_modifier/proc/get_scaled_target(target, severity)
+	return target > 100 ? 100 + (target - 100) * severity : target
+
+/datum/episode_event/threadded/ratwiggle_modifier/proc/get_scaled_hostile_weight(scalar)
+	return rw_hostile_weighting > 1 ? 1 + (rw_hostile_weighting - 1) * scalar : rw_hostile_weighting
 
 /datum/episode_event/threadded/ratwiggle_modifier/is_finished(force)
 	. = ..()
 	if(.)
 		return TRUE
+	var/scalar = get_population_scalar()
 	// we're finished when ssratwiggle has reached its desired state
 	if(rw_cooldown_percent_change != 0)
-		if(!IS_WITHIN_TOLERANCE(SSratwiggle.cooldown_percent, rw_cooldown_percent_target, rw_cooldown_percent_change))
+		if(!IS_WITHIN_TOLERANCE(SSratwiggle.cooldown_percent, get_scaled_target(rw_cooldown_percent_target, scalar), rw_cooldown_percent_change))
 			return FALSE
 	if(rw_budget_percent_change != 0)
-		if(!IS_WITHIN_TOLERANCE(SSratwiggle.budget_percent, rw_budget_percent_target, rw_budget_percent_change))
+		if(!IS_WITHIN_TOLERANCE(SSratwiggle.budget_percent, get_scaled_target(rw_budget_percent_target, scalar), rw_budget_percent_change))
 			return FALSE
 	if(!isnull(rw_hostile_weighting))
-		if(!IS_WITHIN_TOLERANCE(SSratwiggle.hostile_weight, rw_hostile_weighting, 0))
+		if(!IS_WITHIN_TOLERANCE(SSratwiggle.hostile_weight, get_scaled_hostile_weight(scalar), 0))
 			return FALSE
-	if(SSratwiggle.can_spawn_superhostile != rw_super_hostile)
+	if(SSratwiggle.can_spawn_superhostile != (rw_super_hostile && scalar >= 1))
 		return FALSE
-	if(SSratwiggle.ignore_max_spawnable != rw_ignore_max_spawnable)
+	if(SSratwiggle.ignore_max_spawnable != (rw_ignore_max_spawnable && scalar >= 1))
 		return FALSE
-	if(SSratwiggle.ignore_cooldowns != rw_ignore_cooldowns)
+	if(SSratwiggle.ignore_cooldowns != (rw_ignore_cooldowns && scalar >= 1))
 		return FALSE
-	if(SSratwiggle.ignore_cooldowns_hostiles != rw_ignore_cooldowns_hostiles)
+	if(SSratwiggle.only_hostiles != (rw_only_hostiles && scalar >= 1))
 		return FALSE
-	if(SSratwiggle.ignore_max_spawnable_hostiles != rw_ignore_max_spawnable_hostiles)
+	if(SSratwiggle.ignore_cooldowns_hostiles != (rw_ignore_cooldowns_hostiles && scalar >= 1))
+		return FALSE
+	if(SSratwiggle.ignore_max_spawnable_hostiles != (rw_ignore_max_spawnable_hostiles && scalar >= 1))
 		return FALSE
 	return TRUE

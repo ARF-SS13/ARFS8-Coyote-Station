@@ -4,19 +4,20 @@
 	unlock_phase = 1
 
 	bridge_mail = TRUE
-	bridge_mail_label = "ARFS Shift-Change Maintenance Report"
-	bridge_mail_header = "ARFS Shift-Change Maintenance Report"
+	bridge_mail_label = "ARFS Shift-Change Maintenance Addendum"
+	bridge_mail_header = "ARFS Shift-Change Maintenance Addendum"
 	bridge_mail_sender = "Nix Isia, Delta-Shift Maintenance Lead"
 	bridge_mail_message = "\
-		Delta-Shift's maintenance check has been completed successfully, as per ARFS protocols. She's all yours!<br>\
+		Addendum to Delta-Shift's handover report. I'm off the clock now, but I forgot to put a couple of things in the \
+		first one and the paperwork won't let me sleep until I do.<br><br>\
 		We had some issues with the environmental control systems earlier in the shift, nothing major, just some extra \
 		back pressure fluctuations, but everything has been stabilized now. It was likely the deep-station fauna getting \
 		a little restless during the shift again, nothing to worry about for you guys though.<br><br>\
 		Though, you may want to keep some bug spray and mouse traps handy, just in case the little critters decide to \
 		be a bit bolder than usual.<br><br>\
-		Other than that, everything is running within normal parameters. Power generation is at a cold stop, as per protocol. \
+		Other than that, everything was running within normal parameters when I handed her over. Power generation is at a cold stop, as per protocol. \
 		Environmental controls are stable, and all systems are nominal.<br><br>\
-		Have a nice shift! And do try to leave some of the station intact for me this time. :3<br>"
+		Anyway, enjoy the shift! And do try to leave some of the station intact for me this time. :3<br>"
 
 /datum/episode_event/threadded/information/station_infestation_information/phase_2
 	unlock_phase = 2

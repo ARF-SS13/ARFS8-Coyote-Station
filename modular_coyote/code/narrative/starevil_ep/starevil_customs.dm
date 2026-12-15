@@ -44,12 +44,13 @@
 	if(blackout(radio_data))
 		return
 	anonymize(radio_data)
+	var/popscalar = get_population_scalar()
 	cool_radio_scramble(
 		radio_data[SATA_MESSAGE_SPOKEN],
-		corruption_chance,
-		word_corruption_chance,
-		letter_corruption_chance,
-		letter_light_corruption_chance,
+		corruption_chance * popscalar,
+		word_corruption_chance * popscalar,
+		letter_corruption_chance * popscalar,
+		letter_light_corruption_chance * popscalar,
 		radio_data,
 		force = FALSE,
 		blackout = SSnarrative.radio_blackout
@@ -64,7 +65,7 @@
 	return TRUE
 
 /datum/episode_event/threadded/radio_interference/proc/anonymize(list/radio_data, force = FALSE, blackout = FALSE)
-	if(!prob(anonymize_chance) && !force && !blackout)
+	if(!prob(anonymize_chance * get_population_scalar()) && !force && !blackout)
 		return
 	var/static/list/anonynames = list(
 		"Staticky Voice",
@@ -86,20 +87,22 @@
 		return
 	if(SSnarrative.blackout_cooldown_until > world.time)
 		return
-	if(!prob(blackout_chance))
+	var/popscalar = get_population_scalar()
+	if(!prob(blackout_chance * popscalar))
 		return
 	var/blackout_dur = rand(blackout_min_duration, blackout_max_duration)
 	var/blackout_cooldown_dur = rand(blackout_min_cooldown, blackout_max_cooldown)
-	SSnarrative.blackout_active_until = world.time + (SSnarrative.timescale_cooldown(blackout_dur) * (SSnarrative.get_action_scalar() || 1))
+	SSnarrative.blackout_active_until = world.time + (SSnarrative.timescale_cooldown(blackout_dur) * (SSnarrative.get_action_scalar() || 1) * popscalar)
 	SSnarrative.radio_blackout = TRUE
-	SSnarrative.blackout_cooldown_until = world.time + (SSnarrative.timescale_cooldown(blackout_cooldown_dur) * (SSnarrative.get_action_scalar(TRUE) || 1))
+	SSnarrative.blackout_cooldown_until = world.time + (SSnarrative.timescale_cooldown(blackout_cooldown_dur) * (SSnarrative.get_action_scalar(TRUE) || 1) / popscalar)
 	SSnarrative.radios_need_update = TRUE
 
 /datum/episode_event/threadded/radio_interference/proc/update_current_interference_level()
-	SSnarrative.anonymize_chance = anonymize_chance
-	SSnarrative.word_corruption_chance = word_corruption_chance
-	SSnarrative.letter_corruption_chance = letter_corruption_chance
-	SSnarrative.letter_light_corruption_chance = letter_light_corruption_chance
+	var/popscalar = get_population_scalar()
+	SSnarrative.anonymize_chance = anonymize_chance * popscalar
+	SSnarrative.word_corruption_chance = word_corruption_chance * popscalar
+	SSnarrative.letter_corruption_chance = letter_corruption_chance * popscalar
+	SSnarrative.letter_light_corruption_chance = letter_light_corruption_chance * popscalar
 	if(SSnarrative.current_interference_level != interference_level)
 		SSnarrative.radios_need_update = TRUE
 	SSnarrative.current_interference_level = interference_level
@@ -224,13 +227,14 @@
 /datum/episode_event/threadded/lightfucker_pro/run_event(force, delay)
 	if(max_infected_lights <= 0)
 		return
+	var/popscalar = get_population_scalar()
 	if(next_infect == 0)
-		next_infect = world.time + (SSnarrative.timescale_cooldown(rand(min_infect_cooldown, max_infect_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1))
-	if(LAZYLEN(SSmachines.overloading_lights) >= max_infected_lights)
+		next_infect = world.time + (SSnarrative.timescale_cooldown(rand(min_infect_cooldown, max_infect_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1) / popscalar)
+	if(LAZYLEN(SSmachines.overloading_lights) >= get_scaled_light_limit())
 		return
 	if(world.time < next_infect)
 		return
-	next_infect = world.time + (SSnarrative.timescale_cooldown(rand(min_infect_cooldown, max_infect_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1))
+	next_infect = world.time + (SSnarrative.timescale_cooldown(rand(min_infect_cooldown, max_infect_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1) / popscalar)
 	var/obj/machinery/light/did = null
 	// find a valadable light
 	var/list/lights = SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/light)
@@ -257,9 +261,12 @@
 		return TRUE
 	if(max_infected_lights <= 0)
 		return TRUE
-	if(LAZYLEN(SSmachines.overloading_lights) >= max_infected_lights)
+	if(LAZYLEN(SSmachines.overloading_lights) >= get_scaled_light_limit())
 		return TRUE
 	return FALSE
+
+/datum/episode_event/threadded/lightfucker_pro/proc/get_scaled_light_limit()
+	return max(1, round(max_infected_lights * get_population_scalar()))
 
 /datum/episode_event/threadded/lightfucker_pro/starevil/phase_1
 	unlock_phase = 1
@@ -320,11 +327,12 @@
 /datum/episode_event/threadded/coronal_mass_ejection/run_event(force, delay)
 	if(!LAZYLEN(cme_stock))
 		return
+	var/popscalar = get_population_scalar()
 	if(next_cme_strike == 0)
-		next_cme_strike = world.time + (SSnarrative.timescale_cooldown(rand(min_cme_cooldown, max_cme_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1))
+		next_cme_strike = world.time + (SSnarrative.timescale_cooldown(rand(min_cme_cooldown, max_cme_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1) / popscalar)
 	if(world.time < next_cme_strike)
 		return
-	next_cme_strike = world.time + (SSnarrative.timescale_cooldown(rand(min_cme_cooldown, max_cme_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1))
+	next_cme_strike = world.time + (SSnarrative.timescale_cooldown(rand(min_cme_cooldown, max_cme_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1) / popscalar)
 	// Adjust the CME time, based on how messed up the radio communication is
 	// cus these can cause some serious damage if not found, and the announcement is kinda important
 	var/extramod = 0
@@ -335,7 +343,7 @@
 	if(SSnarrative.letter_corruption_chance > 50)
 		extramod += 1
 	// pick a CME
-	var/scalar = SSnarrative.get_action_scalar()
+	var/scalar = SSnarrative.get_action_scalar() * popscalar
 	var/min_spawn_modded = min_cme_spawns_per_fire * scalar
 	var/max_spawn_modded = max_cme_spawns_per_fire * scalar
 	var/max_spawn_frac = fract(max_spawn_modded)
@@ -496,7 +504,7 @@
 		var/area/A = T.loc
 		if(!istype(A, /area/space))
 			return // not in space, probably
-	if(!prob(damage_chance))
+	if(!prob(damage_chance * get_population_scalar()))
 		return
 	// damage sector
 	// too messed up?
@@ -518,7 +526,7 @@
 		var/brute_dps = rand(min_brute_dps, max_brute_dps)
 		var/burn_dps = rand(min_burn_dps, max_burn_dps)
 		var/tox_dps = rand(min_tox_dps, max_tox_dps)
-		var/overall_mult = 1
+		var/overall_mult = get_population_scalar()
 		if(space_suited)
 			overall_mult *= 0.5
 		burn_dps *= max(uninsulation, 0.05)

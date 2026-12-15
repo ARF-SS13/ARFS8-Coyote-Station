@@ -34,9 +34,10 @@ SUBSYSTEM_DEF(narrative)
 	var/datum/episode/starter_episode = null
 	/// the real episode, chosen at phase 2 once the round has settled and the pop is known
 	var/datum/episode/main_episode = null
-	/// the type of episode that is being forced, if any
+	/// The episode type or instance being forced, if any.
 	var/datum/episode/forced_episode = null
 	var/datum/narrative_vote_option/cool_storryteller = null
+	var/datum/narrative_vote_option/voted_storyteller = null
 	var/action_episode_mode = FALSE
 	var/ignore_pop_count = FALSE
 	// ╔═══════ population tracking ═══════════╗
@@ -72,7 +73,10 @@ SUBSYSTEM_DEF(narrative)
 	var/blackout_active_until = 0
 	var/blackout_cooldown_until = 0
 
+	/// if no episodes score at least a 1 by this time, we select something anyway
 	var/choose_main_episode_at = 10 MINUTES
+	var/min_pop_for_tizzy = 10
+
 	var/phase_1_start = 0
 	var/phase_2_start = 30 MINUTES
 	var/phase_3_start = 1 HOURS
@@ -116,7 +120,8 @@ SUBSYSTEM_DEF(narrative)
 			starter_episode = pick(all_episodes)
 			stack_trace("No filler episodes available to select as the starter episode!")
 	// fire is gonna be called after the game begins!
-	if(vote_in_progress)
+	track_population()
+	if(awaiting_vote)
 		check_da_vote()
 		return
 	if(forced_episode)
@@ -132,11 +137,9 @@ SUBSYSTEM_DEF(narrative)
 	// roundstart players have usually trickled in), swap in the actual main episode
 	if(!main_episode)
 		select_main_episode()
-	if(main_episode)
-		track_population()
-		var/scalar = get_population_intensity_scalar()
-		if(scalar < 1)
-			main_episode.apply_pop_intensity(scalar)
+	if(cool_storryteller && cool_storryteller.force_filler)
+		starter_episode.fire()
+	else if(main_episode)
 		main_episode.fire()
 	else if(starter_episode)
 		starter_episode.fire()
@@ -184,6 +187,15 @@ SUBSYSTEM_DEF(narrative)
 			if(prob((1 - fractio) * 100))
 				numbor -= 1
 	numbor = clamp(numbor, 1, 3)
+	if(numbor == 3) // okay since people keep voting badly, we gotta make sure we dont Tizzy the server on lowpop unless they *really* want it!
+		track_population()
+		if(pop_peak >= min_pop_for_tizzy)
+			goto okitsfine
+		if(votie.voted_3 > votie.voted_1 + votie.voted_2)
+			goto okitsfine
+		message_admins("Narrative vote: 3 was chosen but population peak [pop_peak] is below minimum [min_pop_for_tizzy] and majority is insufficient, downgrading to 2")
+		numbor = 2
+	okitsfine:
 	switch(numbor)
 		if(1)
 			action_episode_mode = AEM_NO_ACTION
@@ -191,8 +203,9 @@ SUBSYSTEM_DEF(narrative)
 			action_episode_mode = AEM_ACTION_IF_POPULATED
 		if(3)
 			action_episode_mode = AEM_ACTION_FORCED
-			ignore_pop_count = TRUE
-	cool_storryteller = get_option_for_numbor(numbor)
+	voted_storyteller = get_option_for_numbor(numbor)
+	if(!cool_storryteller)
+		cool_storryteller = voted_storyteller
 	message_admins("Narrative vote: [numbor], action_episode_mode=[action_episode_mode], ignore_pop_count=[ignore_pop_count]")
 
 /datum/controller/subsystem/narrative/proc/build_episode_list()
@@ -227,79 +240,81 @@ SUBSYSTEM_DEF(narrative)
 	return cool_storryteller.action_scalar
 
 /// called at phase 2 (by which time roundstart players have usually trickled in): picks the main
-/// episode, filters out ones the population cant support, and dials intensity down when the pop is thin
+/// episode using the population observed throughout phase 1.
 /datum/controller/subsystem/narrative/proc/select_main_episode()
 	if(main_episode)
 		return
 	if(!cool_storryteller)
 		return
-	track_population() // final peak sample before the decision
-	// we make a main episode decision when one of a few things happens:
-	// 1. its Tizzy, pick a random actiony 'crisis' episode
-	// 2. its Mia, pick a random filler episode
-	// 3. the population is high enough to support at least one actiony episode
-	// 4. gametime passes choose_main_episode_at threshold
-	// this locks in the main episode choice, could be crisis, could be filler
+	track_population(force = TRUE) // final peak sample before the decision
+	if(forced_episode)
+		var/forced_type = ispath(forced_episode) ? forced_episode : forced_episode.type
+		for(var/datum/episode/ep as anything in all_episodes)
+			if(ep.type == forced_type)
+				main_episode = ep
+				break
+		if(!main_episode)
+			stack_trace("Forced narrative episode [forced_episode] is not available.")
+			forced_episode = null
+			return
+		goto done_selecting
+
 	var/list/filler_eps = list()
 	var/list/crisis_eps = list()
+	var/best_crisis_scalar = 0
 	for(var/datum/episode/ep as anything in all_episodes)
 		if(ep.is_actiony)
-			crisis_eps += ep
+			var/scalar = ep.get_population_scalar()
+			if(scalar <= 0)
+				continue
+			crisis_eps[ep] = round(scalar * 100)
+			best_crisis_scalar = max(best_crisis_scalar, scalar)
 		else
 			filler_eps += ep
 
 	if(!LAZYLEN(filler_eps) && !LAZYLEN(crisis_eps))
 		CRASH("No filler or crisis episodes available! What the hell kind of content library is this?")
 
-	if(action_episode_mode == AEM_NO_ACTION || !LAZYLEN(crisis_eps))
-		main_episode = pick(filler_eps)
-		goto done_selecting
-	if(action_episode_mode == AEM_ACTION_FORCED || !LAZYLEN(filler_eps))
-		main_episode = pick(crisis_eps)
-		goto done_selecting
-
-	// ok, at this point, its not Tizzy, its not Mia.
-	// check time or population thresholds, whichever comes first
-	// filter down to episodes the population can actually support
-	var/list/popular_episodes = list()
-	for(var/datum/episode/ep as anything in crisis_eps)
-		if(!is_pop_viable_for(ep))
-			crisis_eps -= ep
-
-	// the playercount supports at least one viable crisis episode!
-	if(LAZYLEN(crisis_eps))
-		main_episode = pick(crisis_eps)
-		goto done_selecting
-	if(get_scaled_time() < choose_main_episode_at)
+	var/gametime = get_scaled_time()
+	if(best_crisis_scalar < 1 && gametime < choose_main_episode_at)
+		// not enough actiony episodes have scored well yet, and it's not time to force a choice
 		return
+
+	// pick where to go!
+	if(!LAZYLEN(crisis_eps))
+		goto pick_filler
+	switch(action_episode_mode)
+		if(AEM_NO_ACTION)
+			goto pick_filler
+		if(AEM_ACTION_FORCED)
+			goto pick_crisis
+	// its likely Anna!
+	if(prob(best_crisis_scalar * 50))
+		goto pick_crisis
+	goto pick_filler
+
+	pick_filler:
 	main_episode = pick(filler_eps)
 	goto done_selecting
-
+	pick_crisis:
+	main_episode = pick_weight(crisis_eps)
+	goto done_selecting
 	done_selecting:
 	main_episode.start_episode(cool_storryteller)
-	var/scalar = get_population_intensity_scalar()
-	if(scalar < 1)
-		main_episode.apply_pop_intensity(scalar)
 	message_admins("Narrative episode selected at phase 2: [main_episode.name] ([main_episode::type]), \
 		pop_peak=[pop_peak], peak departments=[json_encode(pop_peaks_by_department)], \
-		intensity scalar=[scalar], ignore_pop_count=[ignore_pop_count]")
+		intensity scalar=[main_episode.get_population_scalar()], ignore_pop_count=[ignore_pop_count]")
 
 /// refreshes the peak population trackers. Only peaks are ever counted, never current counts:
 /// we dont know who's on until after the round starts, and often not for 15-20 minutes, so a
 /// late surge or a lull should not rewrite history. Same deal for department counts.
-/datum/controller/subsystem/narrative/proc/track_population()
-	if(world.time < last_pop_scan + 30 SECONDS)
+/datum/controller/subsystem/narrative/proc/track_population(force = FALSE)
+	if(!force && world.time < last_pop_scan + 30 SECONDS)
 		return
 	last_pop_scan = world.time
 	var/total = 0
 	var/list/dep_counts = list()
-	for(var/mob/player_mob as anything in GLOB.player_list)
-		if(!player_mob?.client)
-			continue
-		if(isnewplayer(player_mob))
-			continue
-		if(isobserver(player_mob) && !player_mob.mind)
-			continue // ghosts that never actually played
+	for(var/mob/player_mob as anything in get_active_player_list(alive_check = TRUE, afk_check = TRUE))
 		total++
 		var/flag = player_mob.mind?.assigned_role?.departments_bitflags
 		if(!flag)
@@ -312,7 +327,10 @@ SUBSYSTEM_DEF(narrative)
 		))
 			if(flag & bitflag)
 				dep_counts["[bitflag]"] += 1
-				break // count each player under their first matching department only
+	record_population_peaks(total, dep_counts)
+
+/// Record simultaneous samples, retaining the highest observed total and department counts.
+/datum/controller/subsystem/narrative/proc/record_population_peaks(total, list/dep_counts)
 	for(var/key in dep_counts)
 		var/peak = pop_peaks_by_department[key]
 		pop_peaks_by_department[key] = max(isnull(peak) ? 0 : peak, dep_counts[key])
@@ -323,35 +341,6 @@ SUBSYSTEM_DEF(narrative)
 /datum/controller/subsystem/narrative/proc/get_peak_department_count(flag)
 	var/peak = pop_peaks_by_department["[flag]"]
 	return isnull(peak) ? 0 : peak
-
-/// is the population good enough for this episode to run as intended?
-/// 'good' means a peak of NARRATIVE_GOOD_POP_PEAK active players, or NARRATIVE_GOOD_POP_DEPARTMENT
-/// players in one of the episode's desired departments (or that many overall, if the episode
-/// wants no specific department). ignore_pop_count (high-intensity vote) bypasses the check.
-/datum/controller/subsystem/narrative/proc/is_pop_viable_for(datum/episode/ep)
-	if(ignore_pop_count)
-		return TRUE
-	if(pop_peak >= NARRATIVE_GOOD_POP_PEAK)
-		return TRUE
-	var/list/depflags = ep.get_recommended_department_flags()
-	if(!LAZYLEN(depflags))
-		return pop_peak >= NARRATIVE_GOOD_POP_DEPARTMENT
-	for(var/flag in depflags)
-		if(get_peak_department_count(flag) >= NARRATIVE_GOOD_POP_DEPARTMENT)
-			return TRUE
-	return FALSE
-
-/// intensity scalar for the main episode: 1 normally, scaled down when the population is thin,
-/// so crises are less frequent and hit softer on a quiet round
-/datum/controller/subsystem/narrative/proc/get_population_intensity_scalar()
-	if(ignore_pop_count)
-		return 1
-	if(pop_peak >= NARRATIVE_GOOD_POP_PEAK)
-		return 1
-	if(pop_peak <= 2)
-		return 0.5
-	// linear ramp from 0.5 at peak 2 up to 1 at peak 10
-	return 0.5 + 0.5 * ((pop_peak - 2) / (NARRATIVE_GOOD_POP_PEAK - 2))
 
 // make these check the main episode for the spider and ratboy chances instead of using static values
 /datum/controller/subsystem/narrative/proc/GetSpiderChance()
@@ -448,6 +437,9 @@ SUBSYSTEM_DEF(narrative)
 	var/vote_result = null
 	/// The list of individual votes cast
 	var/list/votes = list()
+	var/voted_1 = 0
+	var/voted_2 = 0
+	var/voted_3 = 0
 	/// is the vote going?
 	var/vote_active = FALSE
 
@@ -473,7 +465,15 @@ SUBSYSTEM_DEF(narrative)
 	// average out the votes to determine the most popular choice
 	var/votevalue_sum = 0
 	for(var/ckey in votes)
-		votevalue_sum += votes[ckey]
+		var/voteval = votes[ckey]
+		votevalue_sum += voteval
+		switch(voteval)
+			if(1)
+				voted_1 += 1
+			if(2)
+				voted_2 += 1
+			if(3)
+				voted_3 += 1
 	vote_result = votevalue_sum / LAZYLEN(votes)
 	just_end_it:
 	vote_active = FALSE
@@ -487,6 +487,7 @@ SUBSYSTEM_DEF(narrative)
 	var/action_scalar_inverse = 1
 	var/action_scalar_min = 1
 	var/action_scalar_max = 1
+	var/force_filler = FALSE
 
 /datum/narrative_vote_option/New()
 	action_scalar = rand(action_scalar_min*1000, action_scalar_max*1000) / 1000 // cus rand does ints, and i want decimales
@@ -496,7 +497,7 @@ SUBSYSTEM_DEF(narrative)
 	option_name = "Tizzy, the Dizzy Fennec"
 	option_description = \
 		"Vote for Tizzy the Dizzy Fennec as our storyteller. This energetic critter has some serious zoomies! \
-		More events with higher intensity, chaos is all but guaranteed!"
+		Expect some kind of crisis to unfold with heightened intensity. Make sure there are enough capable crew members!"
 	option_value = 3
 	action_scalar_min = 1.5
 	action_scalar_max = 1.75
@@ -516,9 +517,55 @@ SUBSYSTEM_DEF(narrative)
 		"Vote for Mia the Eepy Vixen as our storyteller. Mia's a little low-energy, she'd like a bit less intensity if that's \
 		alright with you. Things will still happen, just at a more relaxed pace."
 	option_value = 1
-	action_scalar_min = 0.65
-	action_scalar_max = 0.75
+	action_scalar_min = 0.75
+	action_scalar_max = 0.80
+
+/datum/narrative_vote_option/admin_extended
+	option_name = "Evelyn, the Event Host"
+	option_description = \
+		"Not a votable option. This shows up when an admin wants to run an event, and dont want wierd stuff to roll."
+	option_value = -1
+	action_scalar_min = 0.2
+	action_scalar_max = 0.2
+	force_filler = TRUE
+
+/datum/narrative_vote_option/admin_extended/chiara
+	option_name = "Chiara, the Chubby Nowak"
+	option_description = \
+		"Not a votable option. This shows up when Chiaras running some kind of event, and don't want weird stuff to roll."
+
+ADMIN_VERB(set_narrative_storyteller, R_ADMIN, "Set Narrative Storyteller", "Manually set the narrative storyteller for the round.", ADMIN_CATEGORY_EVENTS)
+	var/list/vote_options = list()
+	for(var/datum/narrative_vote_option/option as anything in subtypesof(/datum/narrative_vote_option))
+		vote_options[option::option_name] = option
+	var/datum/narrative_vote_option/voted_storyteller = SSnarrative.voted_storyteller
+	var/msg = "Change the round's current storyteller! The ones listed here that are not found on the vote options list \
+		are for admins wanting to do events without crisis episodes or event spam getting in the way.\n\n\
+		The voted for storyteller was: [voted_storyteller ? voted_storyteller.option_name : "not voted for yet!"]"
+	var/what_want = input(user, msg, "Who's running this thing?") as null|anything in vote_options
+	if(!what_want)
+		to_chat(user, span_alert("Okay nevermind!!"))
+		return
+	to_chat(user, span_green("You have selected [what_want] as the narrative storyteller!"))
+	SSnarrative.cool_storryteller = what_want
+
+ADMIN_VERB(set_narrative_episode, R_ADMIN, "Set Narrative Episode", "Manually set the narrative episode for the round.", ADMIN_CATEGORY_EVENTS)
+	var/list/episode_options = list()
+	for(var/datum/episode/option in SSnarrative.all_episodes)
+		episode_options[option::name] = option
+	var/datum/episode/main_episode = SSnarrative.main_episode
+	var/msg = "Change the round's current episode! The ones listed here are all available episodes.\n\n\
+		Note that changing the episode mid-round may cause it to spam events until it catches up to the current phase!\n\n\
+		The current episode is: [main_episode ? main_episode.name : "not set yet!"]"
+	var/what_want = input(user, msg, "Which episode?") as null|anything in episode_options
+	if(!what_want)
+		to_chat(user, span_alert("Okay nevermind!!"))
+		return
+	to_chat(user, span_green("You have selected [what_want] as the narrative episode!"))
+	SSnarrative.main_episode = what_want
 
 /datum/comfy_tracker
 	var/user_ckey = ""
 	var/last_meaningful_action = 0
+
+

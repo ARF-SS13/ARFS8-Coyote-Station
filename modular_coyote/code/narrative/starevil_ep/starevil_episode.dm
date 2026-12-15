@@ -21,6 +21,7 @@
 	)
 	desc = "The sun enters a phase of catastrophic brilliance, unleashing its wrath upon the station and all who dwell within. \
 		Electronics and other systems are at risk of being fried by the intense solar activity, will the crew's phones and such survive?"
+	recommended_sci = 2
 	main_events = list()
 
 	event_threads = list(
@@ -35,11 +36,6 @@
 		/datum/episode_event/aurora,
 		/datum/episode_event/radiation_leak,
 	)
-
-/datum/episode/New()
-	. = ..()
-	if(!GLOB.meteor_direction)
-		GLOB.meteor_direction = pick(GLOB.cardinals)
 
 ///
 /datum/episode_thread/starevil_radio_interference

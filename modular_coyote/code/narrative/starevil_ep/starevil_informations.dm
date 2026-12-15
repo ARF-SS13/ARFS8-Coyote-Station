@@ -22,19 +22,20 @@
 	unlock_phase = 1
 
 	bridge_mail = TRUE
-	bridge_mail_label = "ARFS Shift-Change Maintenance Report"
-	bridge_mail_header = "ARFS Shift-Change Maintenance Report"
+	bridge_mail_label = "ARFS Shift-Change Maintenance Addendum"
+	bridge_mail_header = "ARFS Shift-Change Maintenance Addendum"
 	bridge_mail_sender = "Nix Isia, Delta-Shift Maintenance Lead"
 	bridge_mail_message = "\
-		Delta-Shift's maintenance check has been completed successfully, as per ARFS protocols. She's all yours!<br><br>\
-		Heads up though, we got a couple strange transmissions earlier from someone or something calling themselves 'Celestia', \
+		Addendum to Delta-Shift's handover report. I'm off the clock now, but I forgot to put a couple of things in the \
+		first one and the paperwork won't let me sleep until I do.<br><br>\
+		Heads up, we got a couple strange transmissions earlier from someone or something calling themselves 'Celestia', \
 		rambling on about some kind of 'star-evil' and that our sun is pregnant or in heat or something. Well yeah its in heat, its a fuckin star. \
 		Couldn't trace the source, though I'm like 90% sure its just some prank calls from a passing vessel or rogue signal. \
 		Spooked the hell out of Arlo though!<br><br>\
 		Oh also our Sun's been going through one of its solar flare cycles recently. Normal stuff, happens now and then, just the price of \
 		settling around such an active star. Stay inside, its really hot out there! On the upside, the solar panels are extra spicy today!<br><br>\
-		Oh yeah Arlo'll probably want to talk to you guys.<br><br>\
-		Stay safe out there!"
+		Oh yeah Arlo'll probably want to talk to you guys about all this. Don't let her spook you, she always gets like this.<br><br>\
+		Stay safe out there! I'll be asleep, so please don't wake me."
 
 /datum/episode_event/threadded/information/starevil_information/phase_1_part_2
 	unlock_phase = 1
