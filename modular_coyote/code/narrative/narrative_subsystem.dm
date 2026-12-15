@@ -517,8 +517,8 @@ SUBSYSTEM_DEF(narrative)
 		"Vote for Mia the Eepy Vixen as our storyteller. Mia's a little low-energy, she'd like a bit less intensity if that's \
 		alright with you. Things will still happen, just at a more relaxed pace."
 	option_value = 1
-	action_scalar_min = 0.75
-	action_scalar_max = 0.80
+	action_scalar_min = 1
+	action_scalar_max = 1
 
 /datum/narrative_vote_option/admin_extended
 	option_name = "Evelyn, the Event Host"
