@@ -48,6 +48,11 @@
 	var/event_fire_variance_min = 10 SECONDS
 	var/event_fire_variance_max = 15 MINUTES
 
+	/// multiplied into event fire variance when the round population is thin, see apply_pop_intensity
+	var/pop_intensity_variance_mult = 1
+	/// multiplied into event cooldowns when the round population is thin, see apply_pop_intensity
+	var/pop_intensity_cooldown_mult = 1
+
 	// timer things
 	var/background_cooldown_min_phase_1 = 20 MINUTES
 	var/background_cooldown_max_phase_1 = 25 MINUTES
@@ -225,6 +230,44 @@
 
 /datum/episode/proc/main_event_fired(event)
 	main_event_status = 1
+
+/// the department bitflags this episode wants staffed; empty means "any crew is fine"
+/datum/episode/proc/get_recommended_department_flags()
+	var/list/flags = list()
+	if(recommended_engis > 0)
+		flags += DEPARTMENT_BITFLAG_ENGINEERING
+	if(recommended_sec > 0)
+		flags += DEPARTMENT_BITFLAG_SECURITY
+	if(recommended_med > 0)
+		flags += DEPARTMENT_BITFLAG_MEDICAL
+	if(recommended_sci > 0)
+		flags += DEPARTMENT_BITFLAG_SCIENCE
+	return flags
+
+/// softens this episode's pacing by the given scalar (lower = calmer). Called by the
+/// narrative subsystem at phase 2 when the round's peak population is thin, so crises
+/// are less likely and less intense on a quiet round.
+/datum/episode/proc/apply_pop_intensity(scalar)
+	if(pop_intensity_applied)
+		return
+	if(isnull(scalar) || scalar >= 1)
+		return
+	scalar = clamp(scalar, 0.1, 1)
+	pop_intensity_applied = TRUE
+	// cooldowns longer = events fire less frequently
+	pop_intensity_cooldown_mult = 1 / scalar
+	// wider fire variance window = events more spread out
+	pop_intensity_variance_mult = 1 / scalar
+	// bump the underlying game events' player requirements so they are less likely to fire
+	pop_intensity_player_req_mult = 1 / scalar
+	for(var/datum/episode_event/ev as anything in main_events)
+		ev.apply_pop_intensity_mods(src)
+	for(var/datum/episode_event/ev as anything in misc_events)
+		ev.apply_pop_intensity_mods(src)
+	for(var/datum/episode_event/ev as anything in background_events)
+		ev.apply_pop_intensity_mods(src)
+	for(var/datum/episode_thread/thread as anything in event_threads)
+		thread.apply_pop_intensity_mods(scalar)
 
 /datum/episode/proc/OnRadioMessageReceived(
 	atom/movable/hearer,

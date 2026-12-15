@@ -37,6 +37,10 @@
 	var/banned_area_flags = NARRATIVE_AREA_FLAG_ERP_ZONES | NARRATIVE_AREA_FLAG_RUINS
 	/// hook into the narrative subsystem's life effects signal for progressive events that need to react to living mob updates
 	var/does_life_effects = FALSE
+	/// base min_players of the underlying round_event_control, saved so pop scaling is reversible
+	var/base_min_players = null
+	/// bumped by the episode's pop-intensity scaling on low-pop rounds
+	var/pop_min_players_bump = 0
 
 /datum/episode_event/New(datum/episode/our_episode)
 	parent = our_episode
@@ -58,6 +62,11 @@
 	if(run_event(force, SSnarrative.timescale_cooldown(delay) * (SSnarrative.get_action_scalar(TRUE) || 1)))
 		do_post_run(force)
 	return TRUE
+
+/// lets the parent episode scale this event down on low-pop rounds: the underlying game
+/// event demands more players than it normally would, so crises trigger less often
+/datum/episode_event/proc/apply_pop_intensity_mods(datum/episode/ep)
+	return
 
 /// often overridden by specific event types to implement custom run clawgic
 /datum/episode_event/proc/run_event(force, delay)

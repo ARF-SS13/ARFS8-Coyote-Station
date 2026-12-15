@@ -30,11 +30,24 @@ SUBSYSTEM_DEF(narrative)
 	var/wait_override
 
 	var/list/all_episodes = list()
-	var/datum/episode/current_episode = null
+	/// the generic, episode-agnostic starter episode that runs during phase 1
+	var/datum/episode/starter_episode = null
+	/// the real episode, chosen at phase 2 once the round has settled and the pop is known
+	var/datum/episode/main_episode = null
+	/// the type of episode that is being forced, if any
 	var/datum/episode/forced_episode = null
-	var/datum/narrative_vote_option/winning_option = null
-	var/action_episode_wanted = FALSE
+	var/datum/narrative_vote_option/cool_storryteller = null
+	var/action_episode_mode = FALSE
 	var/ignore_pop_count = FALSE
+	// ╔═══════ population tracking ═══════════╗
+	// we dont know who's actually on until after the round starts, and often not for the next
+	// 15-20 minutes, so phase 1 is generic and the actual episode gets picked at phase 2 instead
+	/// peak active player count seen so far; only the peak counts, not the current count
+	var/pop_peak = 0
+	/// peak active player count per department bitflag, same peak-only rule
+	var/list/pop_peaks_by_department = list()
+	/// time at which we last refreshed the population trackers
+	var/last_pop_scan = 0
 	// so people who are fucking each other's brains out wont count towards the pop
 	var/list/comfy_trackers = list()
 	var/spider_chance = 50
@@ -59,6 +72,7 @@ SUBSYSTEM_DEF(narrative)
 	var/blackout_active_until = 0
 	var/blackout_cooldown_until = 0
 
+	var/choose_main_episode_at = 10 MINUTES
 	var/phase_1_start = 0
 	var/phase_2_start = 30 MINUTES
 	var/phase_3_start = 1 HOURS
@@ -90,13 +104,45 @@ SUBSYSTEM_DEF(narrative)
 		to_chat(world, span_boldnotice("Initialized [LAZYLEN(all_episodes)] distinct potential episodes! [pick(thingse)]"))
 
 /datum/controller/subsystem/narrative/fire(resumed)
-	if(!current_episode)
-		if(awaiting_vote)
-			awaiting_vote = check_da_vote()
-			return
-		check_tv_guide()
+	if(!starter_episode)
+		var/list/fillers = list()
+		for(var/datum/episode/ep as anything in all_episodes)
+			if(ep.is_actiony)
+				continue
+			fillers += ep
+		if(LAZYLEN(fillers))
+			starter_episode = pick(fillers)
+		else
+			starter_episode = pick(all_episodes)
+			stack_trace("No filler episodes available to select as the starter episode!")
+	// fire is gonna be called after the game begins!
+	if(vote_in_progress)
+		check_da_vote()
 		return
-	current_episode.fire()
+	if(forced_episode)
+		// admins forced an episode: skip the generic phase and run it right away
+		for(var/datum/episode/ep as anything in all_episodes)
+			if(ep.type == forced_episode::type)
+				main_episode = ep
+				ep.start_episode(cool_storryteller)
+				return
+
+
+	// phase 1 is the generic starter episode; once we hit phase 2 (by which time
+	// roundstart players have usually trickled in), swap in the actual main episode
+	if(!main_episode)
+		select_main_episode()
+	if(main_episode)
+		track_population()
+		var/scalar = get_population_intensity_scalar()
+		if(scalar < 1)
+			main_episode.apply_pop_intensity(scalar)
+		main_episode.fire()
+	else if(starter_episode)
+		starter_episode.fire()
+	update_timescale()
+
+/datum/controller/subsystem/narrative/proc/update_timescale()
 	if(timescale_factor == 1)
 		wait = initial(wait)
 		return
@@ -119,12 +165,6 @@ SUBSYSTEM_DEF(narrative)
 	return votie.vote_active
 
 /datum/controller/subsystem/narrative/proc/check_da_vote()
-	if(current_episode)
-		return
-	if(!votie)
-		return
-	if(forced_episode)
-		return
 	if(!votie.vote_active)
 		return
 	// is it over? as in, is game playing now yet?
@@ -146,15 +186,14 @@ SUBSYSTEM_DEF(narrative)
 	numbor = clamp(numbor, 1, 3)
 	switch(numbor)
 		if(1)
-			action_episode_wanted = FALSE
+			action_episode_mode = AEM_NO_ACTION
 		if(2)
-			action_episode_wanted = prob(50)
+			action_episode_mode = AEM_ACTION_IF_POPULATED
 		if(3)
-			action_episode_wanted = TRUE
+			action_episode_mode = AEM_ACTION_FORCED
 			ignore_pop_count = TRUE
-	winning_option = get_option_for_numbor(numbor)
-	message_admins("Narrative vote: [numbor], action_episode_wanted=[action_episode_wanted], ignore_pop_count=[ignore_pop_count]")
-	check_tv_guide()
+	cool_storryteller = get_option_for_numbor(numbor)
+	message_admins("Narrative vote: [numbor], action_episode_mode=[action_episode_mode], ignore_pop_count=[ignore_pop_count]")
 
 /datum/controller/subsystem/narrative/proc/build_episode_list()
 	for(var/datum/episode/ep as anything in subtypesof(/datum/episode))
@@ -181,39 +220,140 @@ SUBSYSTEM_DEF(narrative)
 		if(inverted)
 			return 1 / action_scalar_override
 		return action_scalar_override
-	if(!winning_option)
+	if(!cool_storryteller)
 		return 1
 	if(inverted)
-		return winning_option.action_scalar_inverse
-	return winning_option.action_scalar
+		return cool_storryteller.action_scalar_inverse
+	return cool_storryteller.action_scalar
 
-/// spends the first couple minutes of the round checking the player count and such for
-/// which episodes may be a good idea to do. or just picks one at random cus i gotta get this damn thing done at some point
-/datum/controller/subsystem/narrative/proc/check_tv_guide()
-	if(forced_episode)
-		for(var/datum/episode/ep as anything in all_episodes)
-			if(ep.type == forced_episode::type)
-				current_episode = ep
-				return
-	if(LAZYLEN(all_episodes))
-		var/list/potential_episodes = list()
-		for(var/datum/episode/ep as anything in all_episodes)
-			if(!action_episode_wanted && !ep.is_actiony)
-				potential_episodes += ep
-				continue
-			else if(action_episode_wanted && ep.is_actiony)
-				potential_episodes += ep
-		if(LAZYLEN(potential_episodes))
-			current_episode = pick(potential_episodes)
+/// called at phase 2 (by which time roundstart players have usually trickled in): picks the main
+/// episode, filters out ones the population cant support, and dials intensity down when the pop is thin
+/datum/controller/subsystem/narrative/proc/select_main_episode()
+	if(main_episode)
+		return
+	if(!cool_storryteller)
+		return
+	track_population() // final peak sample before the decision
+	// we make a main episode decision when one of a few things happens:
+	// 1. its Tizzy, pick a random actiony 'crisis' episode
+	// 2. its Mia, pick a random filler episode
+	// 3. the population is high enough to support at least one actiony episode
+	// 4. gametime passes choose_main_episode_at threshold
+	// this locks in the main episode choice, could be crisis, could be filler
+	var/list/filler_eps = list()
+	var/list/crisis_eps = list()
+	for(var/datum/episode/ep as anything in all_episodes)
+		if(ep.is_actiony)
+			crisis_eps += ep
 		else
-			current_episode = pick(all_episodes)
-	else
-		CRASH("No episodes available to pick from! Screw you!")
-	if(current_episode)
-		current_episode.start_episode(winning_option)
+			filler_eps += ep
 
+	if(!LAZYLEN(filler_eps) && !LAZYLEN(crisis_eps))
+		CRASH("No filler or crisis episodes available! What the hell kind of content library is this?")
 
-// make these check the current episode for the spider and ratboy chances instead of using static values
+	if(action_episode_mode == AEM_NO_ACTION || !LAZYLEN(crisis_eps))
+		main_episode = pick(filler_eps)
+		goto done_selecting
+	if(action_episode_mode == AEM_ACTION_FORCED || !LAZYLEN(filler_eps))
+		main_episode = pick(crisis_eps)
+		goto done_selecting
+
+	// ok, at this point, its not Tizzy, its not Mia.
+	// check time or population thresholds, whichever comes first
+	// filter down to episodes the population can actually support
+	var/list/popular_episodes = list()
+	for(var/datum/episode/ep as anything in crisis_eps)
+		if(!is_pop_viable_for(ep))
+			crisis_eps -= ep
+
+	// the playercount supports at least one viable crisis episode!
+	if(LAZYLEN(crisis_eps))
+		main_episode = pick(crisis_eps)
+		goto done_selecting
+	if(get_scaled_time() < choose_main_episode_at)
+		return
+	main_episode = pick(filler_eps)
+	goto done_selecting
+
+	done_selecting:
+	main_episode.start_episode(cool_storryteller)
+	var/scalar = get_population_intensity_scalar()
+	if(scalar < 1)
+		main_episode.apply_pop_intensity(scalar)
+	message_admins("Narrative episode selected at phase 2: [main_episode.name] ([main_episode::type]), \
+		pop_peak=[pop_peak], peak departments=[json_encode(pop_peaks_by_department)], \
+		intensity scalar=[scalar], ignore_pop_count=[ignore_pop_count]")
+
+/// refreshes the peak population trackers. Only peaks are ever counted, never current counts:
+/// we dont know who's on until after the round starts, and often not for 15-20 minutes, so a
+/// late surge or a lull should not rewrite history. Same deal for department counts.
+/datum/controller/subsystem/narrative/proc/track_population()
+	if(world.time < last_pop_scan + 30 SECONDS)
+		return
+	last_pop_scan = world.time
+	var/total = 0
+	var/list/dep_counts = list()
+	for(var/mob/player_mob as anything in GLOB.player_list)
+		if(!player_mob?.client)
+			continue
+		if(isnewplayer(player_mob))
+			continue
+		if(isobserver(player_mob) && !player_mob.mind)
+			continue // ghosts that never actually played
+		total++
+		var/flag = player_mob.mind?.assigned_role?.departments_bitflags
+		if(!flag)
+			continue
+		for(var/bitflag in list(
+			DEPARTMENT_BITFLAG_MEDICAL,
+			DEPARTMENT_BITFLAG_ENGINEERING,
+			DEPARTMENT_BITFLAG_SECURITY,
+			DEPARTMENT_BITFLAG_SCIENCE,
+		))
+			if(flag & bitflag)
+				dep_counts["[bitflag]"] += 1
+				break // count each player under their first matching department only
+	for(var/key in dep_counts)
+		var/peak = pop_peaks_by_department[key]
+		pop_peaks_by_department[key] = max(isnull(peak) ? 0 : peak, dep_counts[key])
+	if(total > pop_peak)
+		pop_peak = total
+
+/// how many players have been on, at peak, in the given department
+/datum/controller/subsystem/narrative/proc/get_peak_department_count(flag)
+	var/peak = pop_peaks_by_department["[flag]"]
+	return isnull(peak) ? 0 : peak
+
+/// is the population good enough for this episode to run as intended?
+/// 'good' means a peak of NARRATIVE_GOOD_POP_PEAK active players, or NARRATIVE_GOOD_POP_DEPARTMENT
+/// players in one of the episode's desired departments (or that many overall, if the episode
+/// wants no specific department). ignore_pop_count (high-intensity vote) bypasses the check.
+/datum/controller/subsystem/narrative/proc/is_pop_viable_for(datum/episode/ep)
+	if(ignore_pop_count)
+		return TRUE
+	if(pop_peak >= NARRATIVE_GOOD_POP_PEAK)
+		return TRUE
+	var/list/depflags = ep.get_recommended_department_flags()
+	if(!LAZYLEN(depflags))
+		return pop_peak >= NARRATIVE_GOOD_POP_DEPARTMENT
+	for(var/flag in depflags)
+		if(get_peak_department_count(flag) >= NARRATIVE_GOOD_POP_DEPARTMENT)
+			return TRUE
+	return FALSE
+
+/// intensity scalar for the main episode: 1 normally, scaled down when the population is thin,
+/// so crises are less frequent and hit softer on a quiet round
+/datum/controller/subsystem/narrative/proc/get_population_intensity_scalar()
+	if(ignore_pop_count)
+		return 1
+	if(pop_peak >= NARRATIVE_GOOD_POP_PEAK)
+		return 1
+	if(pop_peak <= 2)
+		return 0.5
+	// linear ramp from 0.5 at peak 2 up to 1 at peak 10
+	return 0.5 + 0.5 * ((pop_peak - 2) / (NARRATIVE_GOOD_POP_PEAK - 2))
+
+// make these check the main episode for the spider and ratboy chances instead of using static values
 /datum/controller/subsystem/narrative/proc/GetSpiderChance()
 	return spider_chance
 
@@ -221,12 +361,12 @@ SUBSYSTEM_DEF(narrative)
 	return ratboy_chance
 
 /datum/controller/subsystem/narrative/proc/get_episode_title(capspls)
-	if(current_episode)
-		if(current_episode.noname)
+	if(main_episode)
+		if(main_episode.noname)
 			return null
 		if(capspls)
-			return uppertext(current_episode.name)
-		return current_episode.name
+			return uppertext(main_episode.name)
+		return main_episode.name
 	return null
 
 /datum/controller/subsystem/narrative/proc/handle_life_effects(mob/living/them, seconds_per_tick)
@@ -243,14 +383,14 @@ SUBSYSTEM_DEF(narrative)
 	list/radio_data,
 	obj/item/radio/best_radio
 )
-	if(!current_episode)
+	if(!main_episode)
 		return
 	if(!isliving(hearer))
 		return
 	var/mob/living/hearer_living = hearer
 	if(!hearer_living.client)
 		return
-	current_episode.OnRadioMessageReceived(hearer_living, frequency, data, spans, radio_data, best_radio)
+	main_episode.OnRadioMessageReceived(hearer_living, frequency, data, spans, radio_data, best_radio)
 
 /datum/controller/subsystem/narrative/proc/get_round_phase(override)
 	var/round_phase = 1
@@ -339,11 +479,6 @@ SUBSYSTEM_DEF(narrative)
 	vote_active = FALSE
 	message_admins("Narrative vote concluded with result: [vote_result]")
 
-
-
-
-
-
 /datum/narrative_vote_option
 	var/option_name = ""
 	var/option_description = ""
@@ -384,30 +519,6 @@ SUBSYSTEM_DEF(narrative)
 	action_scalar_min = 0.65
 	action_scalar_max = 0.75
 
-
-
-
-
-
-
-
-
-
 /datum/comfy_tracker
 	var/user_ckey = ""
 	var/last_meaningful_action = 0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

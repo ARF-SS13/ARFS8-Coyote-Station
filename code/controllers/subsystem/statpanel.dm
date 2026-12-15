@@ -43,8 +43,8 @@ SUBSYSTEM_DEF(statpanels)
 		var/round_started = SSautotransfer.GetRoundStartTime()
 		var/round_should_end_on = SSautotransfer.GetProjectedRoundEndTime()
 		var/storyteller_override
-		if(SSnarrative.winning_option)
-			storyteller_override = SSnarrative.winning_option.option_name
+		if(SSnarrative.cool_storryteller)
+			storyteller_override = SSnarrative.cool_storryteller.option_name
 		// BUBBER EDIT ADDITION END - Extra stat panel info
 
 		global_data += list(
