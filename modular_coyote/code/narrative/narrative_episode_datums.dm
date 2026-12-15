@@ -39,8 +39,8 @@
 
 	var/main_event_status = 0 // 1 for runned
 
-	// main events happen guaranteed
-	// as are storyline events, they are guaranteed to happen in order, so no need for a chance value
+	// Main events are normally guaranteed; thin populations can suppress them.
+	// Storyline events happen in order.
 
 	var/background_next_allowed = 0
 	var/misc_next_allowed = 0
@@ -95,16 +95,19 @@
 	var/action_scalar = 1
 
 	// the recommended numbers for this episode!
-	var/recommended_players = 0
+	var/recommended_players = 10
 	var/recommended_engis = 0
 	var/recommended_sec = 0
 	var/recommended_med = 0
 	var/recommended_sci = 0
 
 /datum/episode/New()
+	. = ..()
 	if(!noname)
 		if(LAZYLEN(names))
 			name = pick(names)
+	if(!GLOB.meteor_direction)
+		GLOB.meteor_direction = pick(GLOB.cardinals)
 	// init the events
 	for(var/datum/episode_event/main_event        as anything in main_events)
 		main_events -= main_event
@@ -134,7 +137,7 @@
 /datum/episode/proc/fire()
 	var/phase = SSnarrative.get_round_phase()
 	// find us something to fire, if needed!
-	// main events are guaranteed, so we check if we need to fire one
+	// Check whether the episode's main event should run.
 	try_main_event(phase)
 	// try to advance the storyline
 	fire_threads(phase)
@@ -173,7 +176,7 @@
 
 	if(!LAZYLEN(eventlist))
 		return
-	var/iance = rand(event_fire_variance_min, event_fire_variance_max)
+	var/iance = rand(event_fire_variance_min, event_fire_variance_max) / get_population_scalar()
 	var/datum/episode_event/event_to_fire = get_random_valid_event(eventlist)
 	if(!event_to_fire)
 		return
@@ -221,10 +224,56 @@
 	var/lowest = vars[low_varname]
 	var/highest = vars[high_varname]
 	var/vale = rand(lowest, highest)
-	return SSnarrative.timescale_cooldown(vale) * SSnarrative.get_action_scalar(TRUE)
+	return SSnarrative.timescale_cooldown(vale) * SSnarrative.get_action_scalar(TRUE) / get_population_scalar()
 
 /datum/episode/proc/main_event_fired(event)
 	main_event_status = 1
+
+/// the department bitflags this episode wants staffed; empty means "any crew is fine"
+/datum/episode/proc/get_recommended_department_flags()
+	var/list/flags = list()
+	if(recommended_engis > 0)
+		flags += DEPARTMENT_BITFLAG_ENGINEERING
+	if(recommended_sec > 0)
+		flags += DEPARTMENT_BITFLAG_SECURITY
+	if(recommended_med > 0)
+		flags += DEPARTMENT_BITFLAG_MEDICAL
+	if(recommended_sci > 0)
+		flags += DEPARTMENT_BITFLAG_SCIENCE
+	return flags
+
+/datum/episode/proc/get_population_scalar(zero_is_ok = FALSE, for_pick_episode)
+	if(SSnarrative.ignore_pop_count)
+		return 1
+	if(!is_actiony)
+		return 1 // nothings going on anyway!
+	var/prop = 0
+	var/prop_count = 0
+	if(recommended_players)
+		prop += SSnarrative.pop_peak / recommended_players
+		prop_count++
+	if(recommended_engis != 0)
+		prop += SSnarrative.get_peak_department_count(DEPARTMENT_BITFLAG_ENGINEERING) / recommended_engis
+		prop_count++
+	if(recommended_sec != 0)
+		prop += SSnarrative.get_peak_department_count(DEPARTMENT_BITFLAG_SECURITY) / recommended_sec
+		prop_count++
+	if(recommended_med != 0)
+		prop += SSnarrative.get_peak_department_count(DEPARTMENT_BITFLAG_MEDICAL) / recommended_med
+		prop_count++
+	if(recommended_sci != 0)
+		prop += SSnarrative.get_peak_department_count(DEPARTMENT_BITFLAG_SCIENCE) / recommended_sci
+		prop_count++
+	if(prop_count > 0)
+		prop /= prop_count
+	if(prop > 1)
+		prop = min(prop, 1.75)
+	if(!for_pick_episode)
+		if(prop > 0 && prop < 0.5)
+			prop = 0.5
+	if(!zero_is_ok && prop == 0)
+		return 0.5
+	return prop
 
 /datum/episode/proc/OnRadioMessageReceived(
 	atom/movable/hearer,

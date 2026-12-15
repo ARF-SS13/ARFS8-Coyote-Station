@@ -4,19 +4,20 @@
 	unlock_phase = 1
 
 	bridge_mail = TRUE
-	bridge_mail_label = "ARFS Shift-Change Maintenance Report"
-	bridge_mail_header = "ARFS Shift-Change Maintenance Report"
+	bridge_mail_label = "ARFS Shift-Change Maintenance Addendum"
+	bridge_mail_header = "ARFS Shift-Change Maintenance Addendum"
 	bridge_mail_sender = "Nix Isia, Delta-Shift Maintenance Lead"
 	bridge_mail_message = "\
-		Delta-Shift's maintenance check has been completed successfully, as per ARFS protocols. She's all yours!<br><br>\
-		It wasn't easy! Another comet hit Elizabeth*, which ejected a shitload of debris into orbit, which pelted us for \
+		Addendum to Delta-Shift's handover report. I'm off the clock now, but I forgot to put a couple of things in the \
+		first one and the paperwork won't let me sleep until I do.<br><br>\
+		I should mention, another comet hit Elizabeth*, which ejected a shitload of debris into orbit, which pelted us for \
 		the greater part of the shift. It was a real mess, tore up the solar panels and nearly tore open the hull. \
 		Of course, nothing Delta-Shift can't handle! We fixed everything and swept up the dust, so whatever state the \
-		station ends up most certainly cannot be blamed on us!<br><br>\
-		Heads up though, our astrotechs predict that the station will likely orbit through another patch of debris soon into \
-		your shift. Likely just a bunch of dust and sand, nothing too catastrophic, but it is still likely to cause a lot \
-		of damage to the station. Watch the windows and weaker walls closely during your shift!<br><br>\
-		Stay safe out there!<br><br><br>\
+		station ends up in most certainly cannot be blamed on us!<br><br>\
+		Heads up though, our astrotechs predict that the station will likely orbit through another patch of debris before \
+		this shift's out. Likely just a bunch of dust and sand, nothing too catastrophic, but it is still likely to cause a lot \
+		of damage to the station. Watch the windows and weaker walls closely!<br><br>\
+		Stay safe out there! I'll be asleep, so please don't wake me.<br><br><br>\
 		* The moon orbiting Emma**<br>\
 		** The planet we're both*** orbiting<br>\
 		*** This station and Elizabeth*"

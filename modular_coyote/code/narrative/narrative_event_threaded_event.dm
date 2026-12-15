@@ -37,7 +37,7 @@
 	times_ran += 1
 	last_ran = world.time
 	try_to_finish(phase)
-	if(!is_finished(phase))
+	if(does_life_effects && !is_finished(phase))
 		SSnarrative.life_active_events |= src
 
 /datum/episode_event/threadded/can_run(phase, force, delay_doesnt_block)

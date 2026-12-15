@@ -20,6 +20,7 @@
 	)
 	desc = "The station suffers an ecological catastrophe, with waves of critters crawling out of the vents \
 		and infesting every corner of the station! Can the crew survive the worst infestation in station history?"
+	recommended_sec = 2
 	main_events = list(
 		/datum/episode_event/spider_infestation/station_infestation,
 	)

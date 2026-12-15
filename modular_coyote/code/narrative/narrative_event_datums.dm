@@ -55,9 +55,15 @@
 	var/list/happencode = list()
 	if(!can_run(phase, force, happencode))
 		return FALSE
-	if(run_event(force, SSnarrative.timescale_cooldown(delay) * (SSnarrative.get_action_scalar(TRUE) || 1)))
-		do_post_run(force)
+	if(!run_event(force, SSnarrative.timescale_cooldown(delay) * (SSnarrative.get_action_scalar(TRUE) || 1)))
+		return FALSE
+	do_post_run(force)
 	return TRUE
+
+/datum/episode_event/proc/get_population_scalar()
+	if(!parent)
+		return 1
+	return parent.get_population_scalar()
 
 /// often overridden by specific event types to implement custom run clawgic
 /datum/episode_event/proc/run_event(force, delay)
@@ -83,7 +89,7 @@
 	return TRUE
 
 /datum/episode_event/proc/get_cooldown()
-	return SSnarrative.timescale_cooldown(rand(min_cooldown, max_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1)
+	return SSnarrative.timescale_cooldown(rand(min_cooldown, max_cooldown)) * (SSnarrative.get_action_scalar(TRUE) || 1) / get_population_scalar()
 
 /datum/episode_event/proc/OnRadioMessageReceived(
 	atom/movable/hearer,

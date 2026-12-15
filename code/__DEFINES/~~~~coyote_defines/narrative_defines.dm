@@ -1,6 +1,7 @@
 /// Undefined phase, before the round starts
 #define ROUND_PHASE_0 0
-/// Startup peacetime, sparse only minor issues, light foreshadowing of the main threat
+/// Startup peacetime, sparse only minor issues, light foreshadowing of the main threat.
+/// No active episode untiul like 10 minutes into the round
 /// From 0 to 30 minutes
 #define ROUND_PHASE_1 1
 /// Early game, minor issues start to appear, but the main threat is not yet active
@@ -18,7 +19,6 @@
 /// Late game, continuation of the main threat
 /// From 2.5 to end
 #define ROUND_PHASE_6 6
-
 
 #define RW_LOGPATH "data/ratwiggle/log.txt"
 #define RW_LOGLVL_DEBUG 1
@@ -42,3 +42,6 @@
 
 #define COMSIG_NARRATIVE_LIFE_EFFECTS "narrative_life_effects"
 
+#define AEM_NO_ACTION 0
+#define AEM_ACTION_IF_POPULATED 1
+#define AEM_ACTION_FORCED 2

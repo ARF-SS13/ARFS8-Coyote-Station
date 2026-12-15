@@ -19,8 +19,9 @@ GLOBAL_VAR(meteor_direction)
 		return FALSE
 	if(!GLOB.meteor_direction)
 		GLOB.meteor_direction = pick(GLOB.cardinals)
-	var/number_of_meteors = rand(min_meteors, max_meteors)
-	var/dley = SSnarrative.timescale_cooldown(rand(meteor_interval_min, meteor_interval_max)) * (SSnarrative.get_action_scalar(TRUE) || 1)
+	var/scalar = get_population_scalar()
+	var/number_of_meteors = max(1, round(rand(min_meteors, max_meteors) * scalar))
+	var/dley = SSnarrative.timescale_cooldown(rand(meteor_interval_min, meteor_interval_max)) * (SSnarrative.get_action_scalar(TRUE) || 1) / scalar
 	var/timespread = dley / max(number_of_meteors, 1)
 	var/curr = 0
 	for(var/i in 1 to number_of_meteors)

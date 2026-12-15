@@ -26,6 +26,7 @@
 	)
 	desc = "A massive sand storm engulfs the station, bringing with it a hailstorm of sand and debris that threatens \
 		to erode the station down to an airless nub! Will the crew survive the rocky onslaught?"
+	recommended_engis = 2
 	main_events = list()
 
 	event_threads = list(
@@ -39,11 +40,6 @@
 		/datum/episode_event/threadded/meteors/dust/resource,
 		/datum/episode_event/threadded/meteors/sand/resource,
 	)
-
-/datum/episode/New()
-	. = ..()
-	if(!GLOB.meteor_direction)
-		GLOB.meteor_direction = pick(GLOB.cardinals)
 
 ///
 /datum/episode_thread/dust_storm
