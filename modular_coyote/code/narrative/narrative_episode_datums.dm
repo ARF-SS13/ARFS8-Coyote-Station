@@ -242,7 +242,7 @@
 		flags += DEPARTMENT_BITFLAG_SCIENCE
 	return flags
 
-/datum/episode/proc/get_population_scalar(zero_is_ok = FALSE)
+/datum/episode/proc/get_population_scalar(zero_is_ok = FALSE, for_pick_episode)
 	if(SSnarrative.ignore_pop_count)
 		return 1
 	if(!is_actiony)
@@ -267,9 +267,12 @@
 	if(prop_count > 0)
 		prop /= prop_count
 	if(prop > 1)
-		prop = max(prop, 1.5)
+		prop = min(prop, 1.75)
+	if(!for_pick_episode)
+		if(prop > 0 && prop < 0.5)
+			prop = 0.5
 	if(!zero_is_ok && prop == 0)
-		return 0.01
+		return 0.5
 	return prop
 
 /datum/episode/proc/OnRadioMessageReceived(

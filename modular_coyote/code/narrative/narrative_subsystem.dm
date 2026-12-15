@@ -264,7 +264,7 @@ SUBSYSTEM_DEF(narrative)
 	var/best_crisis_scalar = 0
 	for(var/datum/episode/ep as anything in all_episodes)
 		if(ep.is_actiony)
-			var/scalar = ep.get_population_scalar()
+			var/scalar = ep.get_population_scalar(TRUE, TRUE)
 			if(scalar <= 0)
 				continue
 			crisis_eps[ep] = round(scalar * 100)
@@ -303,7 +303,7 @@ SUBSYSTEM_DEF(narrative)
 	main_episode.start_episode(cool_storryteller)
 	message_admins("Narrative episode selected at phase 2: [main_episode.name] ([main_episode::type]), \
 		pop_peak=[pop_peak], peak departments=[json_encode(pop_peaks_by_department)], \
-		intensity scalar=[main_episode.get_population_scalar()], ignore_pop_count=[ignore_pop_count]")
+		intensity scalar=[main_episode.get_population_scalar(TRUE, TRUE)], ignore_pop_count=[ignore_pop_count]")
 
 /// refreshes the peak population trackers. Only peaks are ever counted, never current counts:
 /// we dont know who's on until after the round starts, and often not for 15-20 minutes, so a
