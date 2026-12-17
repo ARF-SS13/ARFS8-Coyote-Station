@@ -336,3 +336,7 @@
 	using = new /atom/movable/screen/ai/add_multicam(null, src)
 	using.screen_loc = ui_ai_add_multicam
 	static_inventory += using
+
+//Consent intent
+	consent_intent = new /atom/movable/screen/shats_toggle(null, src)
+	static_inventory += consent_intent

@@ -156,6 +156,9 @@
 	floor_change.screen_loc = ui_borg_floor_changer
 	static_inventory += floor_change
 
+	consent_intent = new /atom/movable/screen/shats_toggle(null, src)
+	static_inventory += consent_intent
+
 //Health
 	healths = new /atom/movable/screen/healths/robot(null, src)
 	infodisplay += healths
