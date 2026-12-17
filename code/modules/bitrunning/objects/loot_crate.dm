@@ -95,6 +95,7 @@
 		if(amount <= 0)
 			continue
 		amount = rand(amount * 0.5, amount * 1.1) * rewards_multiplier
+		amount = ceil(amount)
 		new ore_type(src, amount)
 
 	// new /obj/item/stack/ore/iron(src, calculate_loot(reward_points, rewards_multiplier, ORE_MULTIPLIER_IRON))
