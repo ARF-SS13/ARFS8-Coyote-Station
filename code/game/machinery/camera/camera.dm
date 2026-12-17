@@ -33,7 +33,7 @@
 	active_power_usage = CAMERA_POWER_CONSUMPTION
 	layer = WALL_OBJ_LAYER
 	resistance_flags = FIRE_PROOF
-	damage_deflection = 12
+	damage_deflection = 0 // Originally 12, fuck you. ~CS Changes
 	armor_type = /datum/armor/machinery_camera
 	max_integrity = 100
 	integrity_failure = 0.5

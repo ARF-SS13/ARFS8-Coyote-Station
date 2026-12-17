@@ -70,8 +70,9 @@
 #define AIRLOCK_INTEGRITY_MULTIPLIER 1.5 // How much reinforced doors health increases
 /// How much extra health airlocks get when braced with a seal
 #define AIRLOCK_SEAL_MULTIPLIER  2
-#define AIRLOCK_DAMAGE_DEFLECTION_N  21  // Normal airlock damage deflection
-#define AIRLOCK_DAMAGE_DEFLECTION_R  30  // Reinforced airlock damage deflection
+#define AIRLOCK_DAMAGE_DEFLECTION_N  10  // Normal airlock damage deflection //Originally 21- CS Changes
+#define AIRLOCK_DAMAGE_DEFLECTION_R  15  // Reinforced airlock damage deflection //Originally 30- CS Changes
+// These deflections were changed so that players can react more aggressively to doors they don't have access to.
 
 #define AIRLOCK_DENY_ANIMATION_TIME (0.6 SECONDS) /// The amount of time for the airlock deny animation to show
 
@@ -2416,7 +2417,7 @@
 	explosion_block = 2
 	normal_integrity = 500
 	security_level = 1
-	damage_deflection = 30
+	damage_deflection = 15 //Orinally 30- CS Changes
 
 // Shuttle Airlocks
 

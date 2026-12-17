@@ -6,7 +6,7 @@
 	max_integrity = 250
 	armor_type = /datum/armor/closet_secure_closet
 	secure = TRUE
-	damage_deflection = 20
+	damage_deflection = 10 // Originally 20, modified so that lockers can be broken into more reliably - CS Changes
 	material_drop_amount = 5
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 5, /datum/material/glass = SMALL_MATERIAL_AMOUNT * 0.5)
 	tracking_category = CATTRACK_SECURE_LOCKERS

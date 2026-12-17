@@ -91,7 +91,7 @@
 	obj_flags = CONDUCTS_ELECTRICITY
 	armor_type = /datum/armor/secure_safe
 	max_integrity = 300
-	damage_deflection = 21
+	damage_deflection = 14
 	custom_materials = list(
 		/datum/material/alloy/plasteel = SHEET_MATERIAL_AMOUNT*5,
 		/datum/material/titanium = SHEET_MATERIAL_AMOUNT*3,
@@ -160,14 +160,13 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/secure_safe, 32)
  */
 /obj/structure/secure_safe/caps_spare
 	name = "captain's spare ID safe"
-	desc = "In case of emergency, do not break glass. All Captains and Acting Captains are provided with codes to access this safe. \
-		It is made out of the same material as the station's Black Box and is designed to resist all conventional weaponry. \
-		There appears to be a small amount of surface corrosion. It doesn't look like it could withstand much of an explosion.\
+	desc = "In case of emergency, smash this thing open. Or use the safe code all heads of staff should have handy. If no such heads are available, \
+		you can blast it open with some kind of laser gun. Go ask / rob security for one! \
 		Due to the expensive material, it was made incredibly small to cut corners, leaving only enough room to fit something as slim as an ID card."
 	icon_state = "spare_safe"
 	base_icon_state = "spare_safe"
 	armor_type = /datum/armor/safe_caps_spare
-	damage_deflection = 30 // prevents stealing the captain's spare using null rods/lavaland monsters/AP projectiles
+	damage_deflection = 19 // prevents stealing the captain's spare using null rods/lavaland monsters/AP projectiles  // Dear goofball.  Stop being boring.  Love, Fenny.
 	density = TRUE
 	anchored_tabletop_offset = 6
 	custom_materials = list(
@@ -176,11 +175,16 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/secure_safe, 32)
 	)
 	material_flags = MATERIAL_EFFECTS
 
+
+//The datum blow is an example of baby proofing.  It's also why your codebase is so fucking boring.  ~Fenny
+// When I got here the first four were set to 100, along with a massive damage deflection.  If you don't want players to have an item this is not the way to go about it.______qdel_list_wrapper(list/L)
+// Our game is built off the concept of immersive interactivity and for all intents and purposes you have made a gay baby jail for the spare.  You should be ashamed.
+
 /datum/armor/safe_caps_spare
-	melee = 100
-	bullet = 100
-	laser = 100
-	energy = 100
+	melee = 75
+	bullet = 75
+	laser = 75
+	energy = 75
 	bomb = 70
 	fire = 80
 	acid = 70
