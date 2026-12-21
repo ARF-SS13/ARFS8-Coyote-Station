@@ -42253,7 +42253,6 @@
 /area/station/cargo/bitrunning/den)
 "wjt" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/trimline/purple/filled/line,
 /turf/closed/wall/r_wall,
 /area/station/science/ordnance/freezerchamber)
 "wjv" = (
@@ -211481,13 +211480,13 @@ wzv
 wzv
 wzv
 wzv
-oBO
-oBO
-oBO
+oMa
+oMa
+oMa
 tBn
 qsT
-oBO
-oBO
+oMa
+oMa
 oMa
 oMa
 oMa
