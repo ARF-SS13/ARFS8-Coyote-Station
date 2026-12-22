@@ -19,19 +19,13 @@
 	/// Events that happen in the background, usually low-impact and frequent
 	/// usually unrelated to the main storyline (shuttle crash, random anomalies, etc)
 	var/list/misc_events = list(
-		/datum/episode_event/aurora,
-		/datum/episode_event/camera_failure,
-		/datum/episode_event/bureaucratic_error,
-		/datum/episode_event/shuttle_catastrophe,
-		/datum/episode_event/shuttle_insurance,
-		/datum/episode_event/shuttle_loan,
-		/datum/episode_event/stray_cargo,
-		/datum/episode_event/stray_cargo_syndicate,
 		/datum/episode_event/anomaly/easy,
 		/datum/episode_event/bitrunning_glitch,
-		// /datum/episode_event/brain_trauma,
-		// /datum/episode_event/grey_tide,
-		/datum/episode_event/grid_check,
+		/datum/episode_event/cluster_schedule/annoying_misc,
+		/datum/episode_event/cluster_schedule/electronic_annoyances,
+		/datum/episode_event/cluster_schedule/vent_stuff,
+		/datum/episode_event/cluster_schedule/annoying_critters,
+		/datum/episode_event/cluster_schedule/dangerous_critters,
 		/datum/episode_event/mass_hallucination,
 		/datum/episode_event/mice_migration,
 		/datum/episode_event/wormholes,
@@ -194,8 +188,9 @@
 	if(!list_of_events || !LAZYLEN(list_of_events))
 		return null
 	var/list/candidates = list()
+	var/currphase = SSnarrative.get_round_phase()
 	for(var/datum/episode_event/event in list_of_events)
-		if(event.can_run(SSnarrative.get_round_phase(), FALSE))
+		if(event.can_run(currphase, FALSE))
 			candidates[event] = event.weight
 	if(LAZYLEN(candidates))
 		return pick_weight(candidates)

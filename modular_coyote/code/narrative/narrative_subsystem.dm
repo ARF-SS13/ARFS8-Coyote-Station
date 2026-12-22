@@ -488,6 +488,8 @@ SUBSYSTEM_DEF(narrative)
 	var/action_scalar_min = 1
 	var/action_scalar_max = 1
 	var/force_filler = FALSE
+	var/is_tizzy = FALSE
+	var/is_mia = FALSE
 
 /datum/narrative_vote_option/New()
 	action_scalar = rand(action_scalar_min*1000, action_scalar_max*1000) / 1000 // cus rand does ints, and i want decimales
@@ -501,6 +503,7 @@ SUBSYSTEM_DEF(narrative)
 	option_value = 3
 	action_scalar_min = 1.5
 	action_scalar_max = 1.75
+	is_tizzy = TRUE
 
 /datum/narrative_vote_option/medium_intensity
 	option_name = "Anna, the Active Vulpine"
@@ -519,6 +522,7 @@ SUBSYSTEM_DEF(narrative)
 	option_value = 1
 	action_scalar_min = 1
 	action_scalar_max = 1
+	is_mia = TRUE
 
 /datum/narrative_vote_option/admin_extended
 	option_name = "Evelyn, the Event Host"

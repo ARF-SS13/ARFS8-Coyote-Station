@@ -1,12 +1,6 @@
 /// abstract!!
 
 
-
-
-
-
-
-
 /datum/episode_event/aurora
 	event = /datum/round_event_control/aurora_caelus
 
@@ -15,8 +9,6 @@
 
 /datum/episode_event/bureaucratic_error
 	event = /datum/round_event_control/bureaucratic_error
-
-
 
 /datum/episode_event/communications_blackout
 	event = /datum/round_event_control/communications_blackout
@@ -152,6 +144,7 @@
 /datum/episode_event/wormholes
 	event = /datum/round_event_control/wormholes
 	unlock_phase = 3
+	max_runs = 1
 
 /datum/episode_event/rabbitrelease
 	quiet = TRUE

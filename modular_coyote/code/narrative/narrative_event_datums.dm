@@ -37,6 +37,8 @@
 	var/banned_area_flags = NARRATIVE_AREA_FLAG_ERP_ZONES | NARRATIVE_AREA_FLAG_RUINS
 	/// hook into the narrative subsystem's life effects signal for progressive events that need to react to living mob updates
 	var/does_life_effects = FALSE
+	var/allowed_on_mia = TRUE
+	var/only_on_tizzy = FALSE
 
 /datum/episode_event/New(datum/episode/our_episode)
 	parent = our_episode
@@ -55,7 +57,7 @@
 	var/list/happencode = list()
 	if(!can_run(phase, force, happencode))
 		return FALSE
-	if(!run_event(force, SSnarrative.timescale_cooldown(delay) * (SSnarrative.get_action_scalar(TRUE) || 1)))
+	if(!run_event(force))
 		return FALSE
 	do_post_run(force)
 	return TRUE
@@ -69,6 +71,8 @@
 /datum/episode_event/proc/run_event(force, delay)
 	if(!event)
 		return FALSE
+	if(isnull(delay))
+		delay = get_cooldown()
 	SSgamemode.schedule_event(event, delay, passed_ignore = TRUE, passed_announce = !quiet)
 	return TRUE
 
@@ -79,6 +83,12 @@
 /datum/episode_event/proc/can_run(phase, force)
 	if(force)
 		return TRUE
+	var/datum/narrative_vote_option/foxxo = SSnarrative.cool_storryteller
+	if(foxxo)
+		if(only_on_tizzy && !foxxo.is_tizzy)
+			return FALSE
+		if(!allowed_on_mia && foxxo.is_mia)
+			return FALSE
 	if(max_runs != -1 && times_ran >= max_runs)
 		return FALSE
 	if(last_ran + min_cooldown > world.time)
