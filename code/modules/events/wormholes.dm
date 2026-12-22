@@ -49,7 +49,12 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 /datum/round_event/wormholes/start()
 	var/list/maintsturfs = get_area_turfs(/area/station/maintenance, null, TRUE)
 	for(var/turf/open/floor/valid in maintsturfs)
+		for(var/atom/thing as anything in valid.contents)
+			if(thing.density)
+				goto next_turf
 		pick_turfs |= valid
+		next_turf:
+		continue
 
 	if(!LAZYLEN(pick_turfs))
 		var/static/list/badareas = list()
