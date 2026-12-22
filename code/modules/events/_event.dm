@@ -205,6 +205,7 @@ Runs the event
 	var/fakeable = TRUE
 	/// Whether a admin wants this event to be cancelled
 	var/cancel_event = FALSE
+	var/over_when_i_say_so = FALSE
 
 //Called first before processing.
 //Allows you to setup your event, such as randomly
@@ -286,20 +287,21 @@ Runs the event
 		announce(FALSE)
 		processing = TRUE
 
-	if(start_when < activeFor && activeFor < end_when)
+	if(start_when < activeFor && (activeFor < end_when || over_when_i_say_so))
 		processing = FALSE
 		tick()
 		processing = TRUE
 
-	if(activeFor == end_when)
-		processing = FALSE
-		end()
-		processing = TRUE
+	if(!over_when_i_say_so)
+		if(activeFor == end_when)
+			processing = FALSE
+			end()
+			processing = TRUE
 
-	// Everything is done, let's clean up.
-	if(activeFor >= end_when && activeFor >= announce_when && activeFor >= start_when)
-		processing = FALSE
-		kill()
+		// Everything is done, let's clean up.
+		if(activeFor >= end_when && activeFor >= announce_when && activeFor >= start_when)
+			processing = FALSE
+			kill()
 
 	activeFor++
 

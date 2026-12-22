@@ -7,7 +7,19 @@
 // asoundout: soundfile to play after teleportation
 // no_effects: disable the default effectin/effectout of sparks
 // forced: whether or not to ignore no_teleport
-/proc/do_teleport(atom/movable/teleatom, atom/destination, precision=null, datum/effect_system/effectin=null, datum/effect_system/effectout=null, asoundin=null, asoundout=null, no_effects=FALSE, channel=TELEPORT_CHANNEL_BLUESPACE, forced = FALSE)
+/proc/do_teleport(
+	atom/movable/teleatom,
+	atom/destination,
+	precision,
+	datum/effect_system/effectin,
+	datum/effect_system/effectout,
+	asoundin,
+	asoundout,
+	no_effects = FALSE,
+	channel = TELEPORT_CHANNEL_BLUESPACE,
+	forced = FALSE,
+	openonly = FALSE,
+	)
 	// teleporting most effects just deletes them
 	var/static/list/delete_atoms = zebra_typecacheof(list(
 		/obj/effect = TRUE,
@@ -62,7 +74,7 @@
 
 	// perform the teleport
 	var/turf/curturf = get_turf(teleatom)
-	var/turf/destturf = get_teleport_turf(get_turf(destination), precision)
+	var/turf/destturf = get_teleport_turf(get_turf(destination), precision, openonly)
 
 	if(!destturf || !curturf || destturf.is_transition_turf())
 		return FALSE
@@ -222,20 +234,29 @@
 	// DING! You have passed the gauntlet, and are "probably" safe.
 	return TRUE
 
-/proc/get_teleport_turfs(turf/center, precision = 0)
+/proc/get_teleport_turfs(turf/center, precision = 0, openonly = FALSE)
 	if(!precision)
 		return list(center)
 	var/list/posturfs = list()
-	for(var/turf/T as anything in RANGE_TURFS(precision,center))
-		if(T.is_transition_turf())
-			continue // Avoid picking these.
-		var/area/A = T.loc
-		if(!(A.area_flags & NOTELEPORT))
-			posturfs.Add(T)
+	brap:
+		for(var/turf/T as anything in RANGE_TURFS(precision,center))
+			if(T.is_transition_turf())
+				continue // Avoid picking these.
+			if(openonly)
+				if(!isopenturf(T))
+					continue
+				for(var/atom/thing as anything in T)
+					if(thing.density)
+						continue brap
+			var/area/A = T.loc
+			if(!(A.area_flags & NOTELEPORT))
+				posturfs.Add(T)
+	if(!LAZYLEN(posturfs))
+		return list(center)
 	return posturfs
 
-/proc/get_teleport_turf(turf/center, precision = 0)
-	var/list/turfs = get_teleport_turfs(center, precision)
+/proc/get_teleport_turf(turf/center, precision = 0, openonly = FALSE)
+	var/list/turfs = get_teleport_turfs(center, precision, openonly)
 	if (length(turfs))
 		return pick(turfs)
 
