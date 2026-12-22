@@ -83,7 +83,7 @@ SUBSYSTEM_DEF(ratwiggle)
 	var/cd = spawnwave_rate * (100 / cooldown_percent) * (param.spawn_rate_percent / 100)
 	next_wave = world.time + cd
 
-	var/list/wiggles = FilterWiggleSpawners(wiggle_spawners, round_phase) // /datum = number
+	var/list/wiggles = FilterWiggleSpawners(round_phase) // /datum = number
 
 	// pick one! weighted~
 	var/list/spawned = list()
@@ -126,8 +126,9 @@ SUBSYSTEM_DEF(ratwiggle)
 	DEBUG_LOG("Safety counter left: [safety] / 20", RW_LOGLVL_DEBUG)
 
 /// Filters the list of wiggle spawners based on the current round phase, spawnable status, and cooldowns.
-/datum/controller/subsystem/ratwiggle/proc/FilterWiggleSpawners(list/wiggle_spawners, round_phase)
+/datum/controller/subsystem/ratwiggle/proc/FilterWiggleSpawners(round_phase)
 	var/list/wiggles = list()
+	round_phase ||= SSnarrative.get_round_phase()
 	for(var/faze in wiggle_spawners)
 		var/datum/rw_spawner/spawner = wiggle_spawners[faze]
 		if(round_phase < spawner.min_phase || round_phase > spawner.max_phase)
