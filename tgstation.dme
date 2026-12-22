@@ -7089,6 +7089,7 @@
 #include "modular_coyote\code\narrative\narrative_episode_datums.dm"
 #include "modular_coyote\code\narrative\narrative_episode_thread.dm"
 #include "modular_coyote\code\narrative\narrative_event_announcement.dm"
+#include "modular_coyote\code\narrative\narrative_event_cluster_schedule.dm"
 #include "modular_coyote\code\narrative\narrative_event_datums.dm"
 #include "modular_coyote\code\narrative\narrative_event_gameevent_datums.dm"
 #include "modular_coyote\code\narrative\narrative_event_ratwiggle_datums.dm"
