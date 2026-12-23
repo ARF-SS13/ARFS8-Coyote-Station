@@ -334,12 +334,6 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/prison)
 "asR" = (
-/mob/living/basic/crab{
-	ai_controller = null;
-	pixel_x = 16;
-	pixel_y = 21;
-	name = "Pinchy"
-	},
 /obj/structure/flora/coconuts{
 	pixel_x = 18;
 	pixel_y = 25
@@ -78404,10 +78398,10 @@ fQU
 fQU
 fQU
 fQU
-fQU
-fQU
-fQU
 xJv
+fQU
+fQU
+fQU
 fQU
 fQU
 fQU
