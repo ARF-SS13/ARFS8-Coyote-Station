@@ -21765,8 +21765,7 @@
 	color = "#7fffd4"
 	},
 /obj/structure/railing/corner{
-	dir = 1;
-	layer = 5.02
+	dir = 1
 	},
 /turf/open/floor/iron/white/small,
 /area/centcom/interlink)
