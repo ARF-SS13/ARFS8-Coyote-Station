@@ -289,8 +289,7 @@
 	dir = 1
 	},
 /obj/structure/railing/corner/end/flip{
-	dir = 1;
-	layer = 5.02
+	dir = 1
 	},
 /turf/open/floor/iron/white/small,
 /area/centcom/interlink)
@@ -3261,8 +3260,7 @@
 "dHl" = (
 /obj/structure/railing/corner,
 /obj/structure/railing/corner{
-	dir = 4;
-	layer = 5.02
+	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{
 	dir = 8
@@ -4440,8 +4438,7 @@
 "eHq" = (
 /obj/item/toy/plush/fentalynn{
 	pixel_x = -9;
-	pixel_y = -15;
-	layer = 2.99
+	pixel_y = -15
 	},
 /turf/open/floor/carpet/red,
 /area/centcom/interlink)
@@ -6388,8 +6385,7 @@
 "gLq" = (
 /obj/structure/railing/corner{
 	dir = 4;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /obj/effect/spawner/liquids_spawner/shoulders,
 /turf/open/floor/iron/pool/cobble,
@@ -7040,8 +7036,7 @@
 /area/centcom/central_command_areas/evacuation/ship)
 "hxR" = (
 /obj/structure/railing/corner{
-	dir = 4;
-	layer = 5.02
+	dir = 4
 	},
 /obj/item/kirbyplants/random,
 /obj/machinery/light/directional/north,
@@ -7910,8 +7905,7 @@
 	},
 /obj/structure/railing/corner{
 	dir = 1;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /obj/item/kirbyplants/random/fullysynthetic,
 /turf/open/floor/wood/parquet,
@@ -8471,8 +8465,7 @@
 	},
 /obj/effect/turf_decal/tile/blue,
 /obj/structure/railing/corner{
-	dir = 4;
-	layer = 5.02
+	dir = 4
 	},
 /turf/open/floor/iron/white/small,
 /area/centcom/interlink)
@@ -8830,8 +8823,7 @@
 	dir = 8;
 	name = "stairs";
 	pixel_x = 0;
-	pixel_y = 8;
-	layer = 2.92
+	pixel_y = 8
 	},
 /obj/effect/spawner/liquids_spawner/shoulders,
 /turf/open/floor/iron/pool,
@@ -9053,8 +9045,7 @@
 	},
 /obj/structure/railing/corner{
 	dir = 1;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /turf/open/floor/wood/parquet,
 /area/centcom/interlink)
@@ -9546,8 +9537,7 @@
 	dir = 4
 	},
 /obj/structure/railing/corner/end{
-	dir = 1;
-	layer = 5.02
+	dir = 1
 	},
 /turf/open/floor/iron/white/small,
 /area/centcom/interlink)
@@ -9626,8 +9616,7 @@
 	},
 /obj/structure/railing/corner{
 	dir = 4;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /obj/item/kirbyplants/random/fullysynthetic,
 /turf/open/floor/wood/parquet,
@@ -10056,8 +10045,7 @@
 "kLz" = (
 /obj/structure/railing/corner{
 	dir = 1;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /obj/effect/spawner/liquids_spawner/shoulders,
 /turf/open/floor/iron/pool/cobble,
@@ -10201,14 +10189,12 @@
 "kRZ" = (
 /obj/item/toy/plush/incuboi{
 	pixel_x = -6;
-	pixel_y = 3;
-	layer = 2.99
+	pixel_y = 3
 	},
 /obj/item/toy/plush/lizard_plushie/space/green{
 	name = "Cuddles-The-Pile";
 	pixel_x = 11;
-	pixel_y = -5;
-	layer = 2.99
+	pixel_y = -5
 	},
 /turf/open/floor/carpet/red,
 /area/centcom/interlink)
@@ -10246,8 +10232,7 @@
 	dir = 8
 	},
 /obj/structure/railing/corner/end/flip{
-	dir = 1;
-	layer = 5.02
+	dir = 1
 	},
 /obj/effect/light_emitter/interlink,
 /turf/open/floor/stone,
@@ -14248,8 +14233,7 @@
 	},
 /obj/structure/railing/corner{
 	dir = 4;
-	color = "#683d21";
-	layer = 5.02
+	color = "#683d21"
 	},
 /turf/open/floor/wood/parquet,
 /area/centcom/interlink)
@@ -14385,8 +14369,7 @@
 	dir = 8;
 	name = "stairs";
 	pixel_x = 0;
-	pixel_y = 0;
-	layer = 2.91
+	pixel_y = 0
 	},
 /obj/effect/spawner/liquids_spawner/shoulders,
 /turf/open/floor/iron/pool,
@@ -14409,8 +14392,7 @@
 	dir = 4
 	},
 /obj/structure/railing/corner/end{
-	dir = 1;
-	layer = 5.02
+	dir = 1
 	},
 /obj/effect/light_emitter/interlink,
 /turf/open/floor/stone,
@@ -21476,16 +21458,6 @@
 /obj/structure/chair/sofa/corp/right,
 /obj/structure/window/spawner/directional/north,
 /turf/open/indestructible/carpet,
-/area/centcom/interlink)
-"wOK" = (
-/obj/structure/chair/sofa/bench{
-	dir = 1
-	},
-/obj/structure/chair/sofa/bench{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/wideplating_new,
-/turf/open/floor/iron/edge,
 /area/centcom/interlink)
 "wPl" = (
 /obj/item/kirbyplants/random,
@@ -65109,7 +65081,7 @@ fjY
 kwA
 jJv
 cCM
-wOK
+eby
 xmf
 lHi
 gcg
