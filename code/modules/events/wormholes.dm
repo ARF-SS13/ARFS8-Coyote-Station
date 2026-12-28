@@ -17,7 +17,14 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 
 	over_when_i_say_so = TRUE
 
-	var/list/pick_turfs = list()
+	var/trash_spawns_left = 0
+	var/loot_spawns_left = 0
+	var/mob_spawns_left = 0
+
+	var/next_trash_spawn = 0
+	var/next_loot_spawn = 0
+	var/next_mob_spawn = 0
+
 	var/list/wormholes = list()
 
 	var/next_spawnwave = 0
@@ -41,12 +48,23 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 		ROUND_PHASE_5 = list(30 SECONDS, 45 SECONDS),
 		ROUND_PHASE_6 = list(30 SECONDS, 45 SECONDS)
 	)
+	var/static/alist/wormhole_lifetimes = alist(
+		ROUND_PHASE_0 = list(2 MINUTES, 5 MINUTES),
+		ROUND_PHASE_1 = list(2 MINUTES, 5 MINUTES),
+		ROUND_PHASE_2 = list(5 MINUTES, 10 MINUTES),
+		ROUND_PHASE_3 = list(8 MINUTES, 15 MINUTES),
+		ROUND_PHASE_4 = list(10 MINUTES, 20 MINUTES),
+		ROUND_PHASE_5 = list(5 MINUTES, 10 MINUTES),
+		ROUND_PHASE_6 = list(2 MINUTES, 5 MINUTES)
+	)
 
 /datum/round_event/wormholes/setup()
 	announce_when = rand(0, 20)
 	end_when = rand(40, 80)
 
 /datum/round_event/wormholes/start()
+	var/list/pick_turfs = list()
+
 	var/list/maintsturfs = get_area_turfs(/area/station/maintenance, null, TRUE)
 	for(var/turf/open/floor/valid in maintsturfs)
 		for(var/atom/thing as anything in valid.contents)
@@ -67,8 +85,11 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 
 	var/maxholes = LAZYLEN(pick_turfs) * 0.25
 	var/minholes = maxholes * 0.5
+	trash_spawns_left = clamp(rand(minholes, maxholes) / 4, 10, 50)
+	loot_spawns_left = clamp(rand(minholes, maxholes) / 8, 20, 40)
+	mob_spawns_left = clamp(rand(minholes, maxholes) / 16, 10, 20)
 
-	var/list/cool_turfs = get_random_turfs(rand(minholes, maxholes))
+	var/list/cool_turfs = get_random_turfs(pick_turfs, rand(minholes, maxholes))
 	var/round_phase = SSnarrative.get_round_phase()
 	round_phase = clamp(round_phase, 1, 6)
 	for(var/turf/T in cool_turfs)
@@ -76,42 +97,38 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 		owo.link2event(src, round_phase) // links itself to us!
 		playsound(T, SFX_PORTAL_CREATED, 20, TRUE, SILENCED_SOUND_EXTRARANGE) // much much quieter
 	// setup the cooldowns
-	next_spawnwave = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
-	next_shift = world.time + rand(shift_cooldowns[round_phase][1], shift_cooldowns[round_phase][2])
+	next_spawnwave    = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	next_shift        = world.time + rand(shift_cooldowns[round_phase][1],     shift_cooldowns[round_phase][2])
+	next_trash_spawn  = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	next_loot_spawn   = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	next_mob_spawn    = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
 
-/datum/round_event/wormholes/proc/get_random_turfs(howmany)
-	var/static/list/indexes_available = list()
-	var/static/curr_index = 1
+/datum/round_event/wormholes/proc/get_random_turfs(list/cool_turfs, howmany)
 	var/list/turfs = list()
-	var/retriesleft = 3
-	for(var/i in 1 to howmany)
-		tryagain:
-		if(!LAZYLEN(indexes_available) || curr_index > LAZYLEN(indexes_available))
-			goto refresh_indexes
-		var/pull_index = LAZYACCESS(indexes_available, curr_index)
-		if(!pull_index)
-			goto refresh_indexes
-		var/turf/pulled = LAZYACCESS(pick_turfs, pull_index)
-		if(!isturf(pulled))
-			goto refresh_indexes
-		goto yeah_its_good
-
-		refresh_indexes:
-		indexes_available = list()
-		for(var/b in 1 to LAZYLEN(pick_turfs))
-			indexes_available += b
-		shuffle_inplace(indexes_available)
-		curr_index = 1
-		retriesleft--
-		if(retriesleft)
-			goto tryagain
-		else
-			break
-		yeah_its_good:
-		turfs |= pulled
-		curr_index++
-		continue
+	shuffle_inplace(cool_turfs)
+	for(var/i in 1 to min(LAZYLEN(cool_turfs), howmany))
+		if(!isopenturf(cool_turfs[i]))
+			continue
+		turfs |= cool_turfs[i]
 	return turfs
+
+/proc/get_random_unobstructed_turf_from_list(list/turfs)
+	if(!LAZYLEN(turfs))
+		return null
+	shuffle_inplace(turfs)
+	suggie:
+		for(var/turf/T in turfs)
+			if(!isopenturf(T))
+				continue
+			for(var/atom/A in T.contents)
+				if(istype(A, /obj/effect/portal/wormhole))
+					continue suggie
+				if(A.density)
+					continue suggie
+			return T
+	return null
+
+
 
 /datum/round_event/wormholes/announce(fake)
 	priority_announce(
@@ -135,63 +152,75 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 		end()
 		activeFor = end_when * 10
 		return
-	if(world.time > next_spawnwave)
-		spawn_stuff()
+	var/round_phase = SSnarrative.get_round_phase()
+	round_phase = clamp(round_phase, 1, 6)
+	var/list/holes = wormholes.Copy()
 	if(world.time > next_shift)
 		shift_stuff()
-	if(prob(25))
-		var/list/wormies = wormholes.Copy()
-		shuffle_inplace(wormies)
-		var/problems = 10
-		for(var/obj/effect/portal/wormhole/O in wormies)
-			if(prob(80))
+	if(world.time > next_trash_spawn)
+		var/numspawn = min(rand(1, 5), trash_spawns_left)
+		if(numspawn > 0)
+			for(var/i in 1 to numspawn)
+				var/obj/effect/portal/wormhole/O = pick_n_take(holes)
+				if(!O)
+					break
 				O.spew_trash(1)
-			else
+				trash_spawns_left--
+		next_trash_spawn = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	if(world.time > next_loot_spawn)
+		var/numspawn = min(rand(1, 5), loot_spawns_left)
+		if(numspawn > 0)
+			for(var/i in 1 to numspawn)
+				var/obj/effect/portal/wormhole/O = pick_n_take(holes)
+				if(!O)
+					break
 				O.spew_loot(1)
-			if(prob(problems))
-				break
-			problems += 10
+				loot_spawns_left--
+		next_loot_spawn = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	if(world.time > next_mob_spawn)
+		var/num2spawn = min(rand(1, 5), mob_spawns_left)
+		var/triesleft = 3
+		if(num2spawn > 0)
+			for(var/i in 1 to num2spawn)
+				triesleft = 3
+				next_iteration:
+				triesleft--
+				var/obj/effect/portal/wormhole/O = pick_n_take(holes)
+				if(!O)
+					break
+				if(!spawn_mobs(O))
+					if(!triesleft)
+						continue
+					goto next_iteration
+				mob_spawns_left--
+		next_mob_spawn = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
 
-/datum/round_event/wormholes/proc/spawn_stuff()
+/datum/round_event/wormholes/proc/spawn_mobs(obj/effect/portal/wormhole/fromthis)
 	var/round_phase = SSnarrative.get_round_phase()
 	round_phase = clamp(round_phase, 1, 6)
 	var/list/wiggles = SSratwiggle.FilterWiggleSpawners(round_phase)
-	var/num2spawn = rand(1, ceil(round_phase * 2))
-	for(var/i in 1 to num2spawn)
-		var/datum/rw_spawner/spawner = pick_weight(wiggles)
-		if(!spawner)
-			break
-		var/obj/effect/portal/wormhole/O = pick(wormholes)
-		if(!O)
-			break
-		var/triesleft = 3
-		pickemup:
-		var/list/openturfz = orange(2, O)
-		var/turf/hereem
-		shuffle_inplace(openturfz)
-		for(var/turf/open/floor/tof in openturfz)
-			for(var/atom/thing as anything in tof)
-				if(istype(thing, /obj/effect/portal))
-					continue
-				if(thing.density)
-					continue
-				hereem = tof
-				goto yay
-		if(!hereem)
-			if(triesleft)
-				triesleft--
-				goto pickemup
-			else
-				continue
-		yay:
-		var/mob/living/basic/cmere = pick_weight(spawner.spawn_types)
-		if(!ispath(cmere))
-			continue
-		cmere = new cmere(get_turf(hereem))
-		new /obj/effect/temp_visual/tele_residual(get_turf(cmere))
-		new /obj/effect/temp_visual/tele_swirl(get_turf(cmere))
-		playsound(get_turf(cmere), 'modular_coyote/sounds/cool_stuff/goon_telesci.ogg', 50, FALSE)
-	next_spawnwave = world.time + rand(spawnwave_cooldowns[round_phase][1], spawnwave_cooldowns[round_phase][2])
+	var/datum/rw_spawner/spawner = pick_weight(wiggles)
+	if(!spawner)
+		return FALSE
+	var/list/openturfz = orange(2, fromthis)
+	var/turf/hereem = get_random_unobstructed_turf_from_list(openturfz)
+	if(!hereem)
+		return FALSE
+	var/mob/living/basic/cmere = pick_weight(spawner.spawn_types)
+	if(!ispath(cmere))
+		return FALSE
+	cmere = new cmere(get_turf(hereem))
+	// and throw them really hard at a random direction!
+	cmere.safe_throw_at(
+		get_ranged_target_turf(
+			get_turf(cmere),
+			pick(GLOB.alldirs)),
+		10,
+		1)
+	new /obj/effect/temp_visual/tele_residual(get_turf(cmere))
+	new /obj/effect/temp_visual/tele_swirl(get_turf(cmere))
+	playsound(get_turf(cmere), 'modular_coyote/sounds/cool_stuff/goon_telesci.ogg', 50, FALSE)
+	return TRUE
 
 /datum/round_event/wormholes/proc/shift_stuff()
 	var/round_phase = SSnarrative.get_round_phase()
@@ -254,10 +283,10 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 
 /obj/effect/portal/wormhole/Destroy()
 	GLOB.all_wormholes -= src
-	if(my_event)
+	if(my_event && !QDELETED(my_event))
 		my_event.wormholes -= src
 		my_event = null
-	if(my_linked)
+	if(my_linked && !QDELETED(my_linked))
 		my_linked.my_linked = null
 		my_linked = null
 	if(die_timer)
@@ -269,8 +298,8 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 	if(!islist(my_event.wormholes))
 		my_event.wormholes = list()
 	my_event.wormholes += src
-	var/min_time = 5 MINUTES * (round_phase / 2)
-	var/max_time = 10 MINUTES * (round_phase / 2)
+	var/min_time = my_event.shift_cooldowns[round_phase][1]
+	var/max_time = my_event.shift_cooldowns[round_phase][2]
 	die_timer = addtimer(CALLBACK(src, PROC_REF(timer_expire)), rand(min_time, max_time), TIMER_STOPPABLE)
 
 // not neutralized or whatever, vanish and spread trash
@@ -290,7 +319,7 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 	qdel(src)
 
 /obj/effect/portal/wormhole/proc/spew_trash(amount = 1)
-	for(var/i in 1 to rand(1, 3))
+	for(var/i in 1 to rand(1, amount))
 		var/obj/item/spawned_item
 		if(length(GLOB.one_of_a_kind_loot) && prob(0.1)) //1 in 1000
 			spawned_item = pick_n_take(GLOB.one_of_a_kind_loot)
@@ -304,6 +333,9 @@ GLOBAL_LIST_EMPTY(all_wormholes) // So we can pick wormholes to teleport to
 	for(var/i in 1 to amount)
 		var/obj/item/spawned_item = pick_weight(GLOB.wormhole_loot)
 		spawned_item = new spawned_item(get_turf(src))
+		if(istype(spawned_item, /obj/item/stack))
+			var/obj/item/stack/mats = spawned_item
+			mats.add(max(round(rand(1, round(mats.max_amount / 5))), 1))
 		var/turf/throw_at = get_offset_target_turf(src, rand(-5, 5), rand(-5, 5))
 		spawned_item.safe_throw_at(throw_at, rand(2,4), rand(1,3), src, spin = TRUE)
 
@@ -365,14 +397,6 @@ GLOBAL_LIST_INIT(wormhole_loot, list(
 		if(!(ismecha(M) && mech_sized))
 			return
 
-	if(istype(M,/obj/item/anomaly_neutralizer))
-		audible_message(span_green("[M] obliterates [src]... and whatever it was linked to!"))
-		if(my_linked)
-			my_linked.neutralized_expire()
-		neutralized_expire()
-		qdel(M)
-		return
-
 	var/problem = 10
 	if(ismovable(M))
 		update_linked()
@@ -384,7 +408,7 @@ GLOBAL_LIST_INIT(wormhole_loot, list(
 			audible_message(span_green("[src] activates \the [newcore]!"))
 			problem = 100
 
-		if(my_linked)
+		if(my_linked && !QDELETED(my_linked))
 			hard_target = get_turf(my_linked)
 		else
 			hard_target = get_turf(src)
@@ -410,15 +434,22 @@ GLOBAL_LIST_INIT(wormhole_loot, list(
 				if(coolportal.hitpoints <= 0)
 					killotine = TRUE
 				else
-					coolportal.audible_message(span_red("[src] shudders! Looks like whatever passed through the wormhole caused some damage to it!"))
-				if(!buttlooped && my_linked)
+					coolportal.audible_message(span_red("[coolportal] shudders! Looks like whatever passed through the wormhole caused some damage to it!"))
+				if(!buttlooped && my_linked && !QDELETED(my_linked))
 					buttlooped = TRUE
 					coolportal = my_linked
 					goto buttloop
 				if(killotine)
-					if(my_linked)
+					if(my_linked && !QDELETED(my_linked))
 						my_linked.defeated_expire()
 					defeated_expire()
+					return
+
+		if(istype(M,/obj/item/anomaly_neutralizer) && !QDELETED(src))
+			audible_message(span_green("[M] obliterates [src]... and whatever it was linked to!"))
+			if(my_linked && !QDELETED(my_linked))
+				my_linked.neutralized_expire()
+			neutralized_expire()
 
 /obj/effect/portal/wormhole/proc/update_linked()
 	if(my_linked) // check if its still valid...ish
@@ -432,7 +463,7 @@ GLOBAL_LIST_INIT(wormhole_loot, list(
 
 	get_a_portal:
 	var/list/portal_pool = list()
-	if(my_event)
+	if(!QDELETED(my_event))
 		portal_pool = my_event.wormholes.Copy()
 	else
 		portal_pool = GLOB.all_wormholes.Copy()
@@ -460,5 +491,6 @@ GLOBAL_LIST_INIT(wormhole_loot, list(
 		return
 	// if we got here, all backups are invalid, just link to self
 	my_linked = src
+
 
 
